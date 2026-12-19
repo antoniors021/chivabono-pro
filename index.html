@@ -141,7 +141,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-bold text-base leading-tight">Chivabono Pro</h1>
-              <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v5 · Contraste</span>
+              <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v6 · Final</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400">● En línea</p>
           </div>
@@ -212,7 +212,7 @@
                 <option value="Actual">Actual</option>
                 <option value="Historico">Histórico</option>
               </select>
-              <input id="newCosto" type="number" placeholder="Costo MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
             </div>
             <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2.5 rounded-xl">Guardar Asiento</button>
           </div>
@@ -249,7 +249,7 @@
             <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><input id="anualPrecioPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><input id="anualPrecioPlay" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div class="col-span-2"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
           </div>
 
@@ -268,7 +268,7 @@
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
           <h3 class="font-bold text-red-800 text-base">⚠️ Escenarios Catastróficos (Colchones)</h3>
-          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-red-300 bg-red-50 font-bold text-base" /></div>
+          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-red-300 bg-red-50 font-bold text-base" /></div>
           <div class="grid grid-cols-2 gap-2.5">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 1 (Inv.)</div><div id="kpiCol1" class="text-xl font-bold text-red-700">0 bol.</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 2 (Renov.)</div><div id="kpiCol2" class="text-xl font-bold text-red-700">0 bol.</div></div>
@@ -343,7 +343,7 @@
               <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
               <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
               <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmMonto" type="number" placeholder="Monto MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
             </div>
             <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">+ Registrar Comprador</button>
           </div>
@@ -486,7 +486,7 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    const fmt = (n) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(Number(n) || 0);
+    const fmt = (n) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
 
     function normalizeJornada(j, idx) {
       return {
@@ -752,7 +752,8 @@
       const lista = state.asientos.filter(a => a.estatus === state.simOrigen);
       if (lista.length > 0) {
         state.anual.cant = lista.length;
-        state.anual.precio = Number((lista.reduce((s, a) => s + Number(a.costo || 0), 0) / lista.length).toFixed(2));
+        const sumCosto = lista.reduce((s, a) => s + Number(a.costo || 0), 0);
+        state.anual.precio = Math.round((sumCosto / lista.length) * 100) / 100;
       }
     }
 
