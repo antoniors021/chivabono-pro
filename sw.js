@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chivabono-pro-v5-dark';
+const CACHE_NAME = 'chivabono-pro-v6-contrast';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
