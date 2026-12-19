@@ -141,7 +141,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-bold text-base leading-tight">Chivabono Pro</h1>
-              <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v6 · Final</span>
+              <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v1</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400">● En línea</p>
           </div>
@@ -212,7 +212,7 @@
                 <option value="Actual">Actual</option>
                 <option value="Historico">Histórico</option>
               </select>
-              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" / inputmode="decimal">
             </div>
             <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2.5 rounded-xl">Guardar Asiento</button>
           </div>
@@ -242,14 +242,14 @@
           </div>
 
           <div class="grid grid-cols-2 gap-3 mb-4">
-            <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><input id="anualPrecio" type="number" step="any" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><input id="anualPrecio" type="number" step="any" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
             <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><input id="anualPrecioPlay" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><input id="anualPrecioPlay" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
             <div class="col-span-2"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
           </div>
 
@@ -268,7 +268,7 @@
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
           <h3 class="font-bold text-red-800 text-base">⚠️ Escenarios Catastróficos (Colchones)</h3>
-          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-red-300 bg-red-50 font-bold text-base" /></div>
+          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-red-300 bg-red-50 font-bold text-base" / inputmode="decimal"></div>
           <div class="grid grid-cols-2 gap-2.5">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 1 (Inv.)</div><div id="kpiCol1" class="text-xl font-bold text-red-700">0 bol.</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 2 (Renov.)</div><div id="kpiCol2" class="text-xl font-bold text-red-700">0 bol.</div></div>
@@ -278,7 +278,7 @@
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
           <h3 class="font-bold text-slate-900 text-base">Modelo Semestral (Piloto Sin Jersey)</h3>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs text-slate-600">Precio Semestral</label><input id="semPrecio" type="number" step="any" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Precio Semestral</label><input id="semPrecio" type="number" step="any" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
             <div><label class="text-xs text-slate-600">Abonos</label><input id="semCant" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs text-slate-600">Inflación (%)</label><input id="semInf" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs text-slate-600">Rendimiento (%)</label><input id="semRend" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
@@ -343,7 +343,7 @@
               <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
               <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
               <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" / inputmode="decimal">
             </div>
             <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">+ Registrar Comprador</button>
           </div>
@@ -363,9 +363,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="fFecha" type="date" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
               <input id="fConcepto" type="text" placeholder="Concepto (ej. J1 vs América)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" / inputmode="decimal">
+              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" / inputmode="decimal">
+              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-2.5 rounded-xl border border-slate-300 bg-white" / inputmode="decimal">
             </div>
             <button onclick="agregarFlujo()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">Agregar Movimiento</button>
           </div>
@@ -427,12 +427,12 @@
             <button onclick="presetExpress('semestral')" class="flex-1 text-xs font-bold py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">Preset Semestral</button>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-semibold text-slate-600">Costo Abono</label><input id="exCosto" type="number" step="0.01" value="8182" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Costo Abono</label><input id="exCosto" type="number" step="0.01" value="8182" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
             <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="exCant" type="number" value="4" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">% Ganancia</label><input id="exGan" type="number" value="30" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">% Inflación</label><input id="exInf" type="number" value="11" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Partidos a Vender</label><input id="exPartidos" type="number" value="13" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Playeras ($)</label><input id="exPlay" type="number" value="4320" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Playeras ($)</label><input id="exPlay" type="number" value="4320" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
           </div>
           <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2.5">
             <div class="grid grid-cols-2 gap-2 text-sm border-b border-slate-700 pb-2.5">
@@ -801,12 +801,30 @@
       });
     }
 
+    function setInputIfNotFocused(el, val) {
+      if (!el || document.activeElement === el) return;
+      const next = String(val ?? '');
+      if (el.value !== next) el.value = next;
+    }
+    function parseDecimalMX(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      const clean = String(val ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+      const n = Number(clean);
+      return Number.isFinite(n) ? n : 0;
+    }
     function renderSimulador() {
-      simOrigen.value = state.simOrigen;
+      setInputIfNotFocused(simOrigen, state.simOrigen);
       const a = state.anual;
-      anualPrecio.value = a.precio; anualCant.value = a.cant; anualInf.value = a.inf; anualRend.value = a.rend;
-      anualPartidos.value = a.partidos; anualAsistir.value = a.asistir; anualPlayeras.value = a.playeras;
-      anualPrecioPlay.value = a.precioPlay; anualDescPlay.value = a.descPlay; anualCons.value = a.cons;
+      setInputIfNotFocused(anualPrecio, a.precio);
+      setInputIfNotFocused(anualCant, a.cant);
+      setInputIfNotFocused(anualInf, a.inf);
+      setInputIfNotFocused(anualRend, a.rend);
+      setInputIfNotFocused(anualPartidos, a.partidos);
+      setInputIfNotFocused(anualAsistir, a.asistir);
+      setInputIfNotFocused(anualPlayeras, a.playeras);
+      setInputIfNotFocused(anualPrecioPlay, a.precioPlay);
+      setInputIfNotFocused(anualDescPlay, a.descPlay);
+      setInputIfNotFocused(anualCons, a.cons);
       const c = calcAnual();
       kpiInv.textContent = fmt(c.inv); kpiRenov.textContent = fmt(c.renov); kpiGan.textContent = fmt(c.gan);
       kpiMeta.textContent = fmt(c.meta); kpiPlay.textContent = `${fmt(c.ingPlay)} · Base: ${fmt(c.baseBol)}`;
@@ -814,8 +832,12 @@
       kpiCol1.textContent = `${c.col1} bol.`; kpiCol2.textContent = `${c.col2} bol.`;
 
       const s = state.semestral;
-      semPrecio.value = s.precio; semCant.value = s.cant; semInf.value = s.inf; semRend.value = s.rend;
-      semPartidos.value = s.partidos; semAsistir.value = s.asistir;
+      setInputIfNotFocused(semPrecio, s.precio);
+      setInputIfNotFocused(semCant, s.cant);
+      setInputIfNotFocused(semInf, s.inf);
+      setInputIfNotFocused(semRend, s.rend);
+      setInputIfNotFocused(semPartidos, s.partidos);
+      setInputIfNotFocused(semAsistir, s.asistir);
       const sInv = s.precio * s.cant, sMeta = sInv * (1 + s.inf / 100) + sInv * (s.rend / 100), sBol = Math.max(1, (s.partidos - s.asistir) * s.cant);
       semInv.textContent = fmt(sInv); semMeta.textContent = fmt(sMeta); semPrecioReq.textContent = fmt(sMeta / sBol);
       if (!document.getElementById('tab-simulador').classList.contains('hidden')) renderCharts();
@@ -823,11 +845,11 @@
 
     window.actualizarAnual = () => {
       state.simOrigen = 'Manual';
-      state.anual = { precio: +anualPrecio.value||0, cant: +anualCant.value||0, inf: +anualInf.value||0, rend: +anualRend.value||0, partidos: +anualPartidos.value||0, asistir: +anualAsistir.value||0, playeras: +anualPlayeras.value||0, precioPlay: +anualPrecioPlay.value||0, descPlay: +anualDescPlay.value||0, cons: +anualCons.value||0 };
+      state.anual = { precio: parseDecimalMX(anualPrecio.value), cant: parseDecimalMX(anualCant.value), inf: parseDecimalMX(anualInf.value), rend: parseDecimalMX(anualRend.value), partidos: parseDecimalMX(anualPartidos.value), asistir: parseDecimalMX(anualAsistir.value), playeras: parseDecimalMX(anualPlayeras.value), precioPlay: parseDecimalMX(anualPrecioPlay.value), descPlay: parseDecimalMX(anualDescPlay.value), cons: parseDecimalMX(anualCons.value) };
       renderSimulador(); renderVentas(); guardarEnNube();
     };
     window.actualizarSemestral = () => {
-      state.semestral = { precio: +semPrecio.value||0, cant: +semCant.value||0, inf: +semInf.value||0, rend: +semRend.value||0, partidos: +semPartidos.value||0, asistir: +semAsistir.value||0 };
+      state.semestral = { precio: parseDecimalMX(semPrecio.value), cant: parseDecimalMX(semCant.value), inf: parseDecimalMX(semInf.value), rend: parseDecimalMX(semRend.value), partidos: parseDecimalMX(semPartidos.value), asistir: parseDecimalMX(semAsistir.value) };
       renderSimulador(); guardarEnNube();
     };
 
