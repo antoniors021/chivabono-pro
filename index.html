@@ -242,14 +242,14 @@
           </div>
 
           <div class="grid grid-cols-2 gap-3 mb-4">
-            <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><input id="anualPrecio" type="number" step="any" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
+            <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-amber-700 font-bold pointer-events-none">$</span><input id="anualPrecio" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" class="w-full pl-7 pr-14 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /><span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-800 pointer-events-none">MXN</span></div></div>
             <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><input id="anualPrecioPlay" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" / inputmode="decimal"></div>
+            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><div class="relative mt-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-amber-700 font-bold pointer-events-none">$</span><input id="anualPrecioPlay" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" class="w-full pl-7 pr-14 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /><span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-800 pointer-events-none">MXN</span></div></div>
             <div class="col-span-2"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
           </div>
 
@@ -806,23 +806,42 @@
       const next = String(val ?? '');
       if (el.value !== next) el.value = next;
     }
+    
+    function formatMoneyMXInput(el) {
+      if (!el) return;
+      const n = parseDecimalMX(el.value);
+      el.dataset.rawValue = String(n);
+      el.value = new Intl.NumberFormat('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+    }
+    function unformatMoneyMXInput(el) {
+      if (!el) return;
+      const raw = el.dataset.rawValue ?? String(parseDecimalMX(el.value));
+      el.value = raw === '0' && el.value === '' ? '' : String(parseDecimalMX(el.value));
+    }
+    
     function parseDecimalMX(val) {
       if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
-      const clean = String(val ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+      let clean = String(val ?? '').replace(/[^0-9.,-]/g, '').trim();
+      if (clean.includes(',') && clean.includes('.')) {
+        clean = clean.replace(/,/g, '');
+      } else if (clean.includes(',')) {
+        const parts = clean.split(',');
+        clean = parts[parts.length - 1].length <= 2 ? clean.replace(',', '.') : clean.replace(/,/g, '');
+      }
       const n = Number(clean);
       return Number.isFinite(n) ? n : 0;
     }
     function renderSimulador() {
       setInputIfNotFocused(simOrigen, state.simOrigen);
       const a = state.anual;
-      setInputIfNotFocused(anualPrecio, a.precio);
+      if (document.activeElement !== anualPrecio) { anualPrecio.dataset.rawValue = String(a.precio); anualPrecio.value = new Intl.NumberFormat('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(a.precio) || 0); }
       setInputIfNotFocused(anualCant, a.cant);
       setInputIfNotFocused(anualInf, a.inf);
       setInputIfNotFocused(anualRend, a.rend);
       setInputIfNotFocused(anualPartidos, a.partidos);
       setInputIfNotFocused(anualAsistir, a.asistir);
       setInputIfNotFocused(anualPlayeras, a.playeras);
-      setInputIfNotFocused(anualPrecioPlay, a.precioPlay);
+      if (document.activeElement !== anualPrecioPlay) { anualPrecioPlay.dataset.rawValue = String(a.precioPlay); anualPrecioPlay.value = new Intl.NumberFormat('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(a.precioPlay) || 0); }
       setInputIfNotFocused(anualDescPlay, a.descPlay);
       setInputIfNotFocused(anualCons, a.cons);
       const c = calcAnual();
