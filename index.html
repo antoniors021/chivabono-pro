@@ -139,6 +139,133 @@
       color: #0f172a !important;
       outline: none;
     }
+  
+  
+    /* Corrección definitiva de grid, contraste nocturno y formato MX sin encimados */
+    .grid-anual-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      align-items: start;
+    }
+    .grid-anual-inputs > div {
+      min-width: 0;
+    }
+    @media (max-width: 380px) {
+      .grid-anual-inputs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .money-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 0.75rem;
+      border: 1px solid #d97706;
+      background: #241b08;
+      color: #fef3c7;
+      box-sizing: border-box;
+    }
+    .money-wrap .money-sym {
+      font-weight: 800;
+      color: #fbbf24;
+      font-size: 0.95rem;
+      flex: 0 0 auto;
+    }
+    .money-wrap .money-tag {
+      font-weight: 700;
+      color: #fbbf24;
+      font-size: 0.72rem;
+      flex: 0 0 auto;
+      letter-spacing: 0.02em;
+    }
+    .money-wrap input {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: #fef3c7;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 40px;
+      padding: 4px 2px;
+      outline: none;
+    }
+    html.modo-claro .money-wrap {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #0f172a;
+    }
+    html.modo-claro .money-wrap .money-sym,
+    html.modo-claro .money-wrap .money-tag {
+      color: #92400e;
+    }
+    html.modo-claro .money-wrap input {
+      color: #0f172a;
+    }
+
+    html:not(.modo-claro) section .bg-white {
+      background-color: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    html:not(.modo-claro) section .bg-slate-50 {
+      background-color: var(--bg-soft);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    html:not(.modo-claro) section .text-slate-900,
+    html:not(.modo-claro) section .text-slate-800 {
+      color: var(--text-main);
+    }
+    html:not(.modo-claro) section .text-slate-700,
+    html:not(.modo-claro) section .text-slate-600,
+    html:not(.modo-claro) section .text-slate-500 {
+      color: var(--text-muted);
+    }
+    html:not(.modo-claro) section input:not(.money-wrap input),
+    html:not(.modo-claro) section select,
+    html:not(.modo-claro) section textarea {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    html:not(.modo-claro) .bg-amber-50 {
+      background-color: #241b08;
+      border-color: #b45309;
+      color: #fef3c7;
+    }
+    html:not(.modo-claro) .bg-red-50 {
+      background-color: #2a1014;
+      border-color: #dc2626;
+      color: #fecaca;
+    }
+    html:not(.modo-claro) .bg-emerald-50 {
+      background-color: #0c241b;
+      border-color: #059669;
+      color: #a7f3d0;
+    }
+    html:not(.modo-claro) .bg-emerald-100 {
+      background-color: #0f3326;
+      border-color: #10b981;
+      color: #d1fae5;
+    }
+    html:not(.modo-claro) #modalExpress > div {
+      background-color: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    html:not(.modo-claro) #modalExpress .bg-slate-100 {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
   </style>
 </head>
 <body class="pb-28 text-slate-800">
@@ -269,7 +396,7 @@
             </select>
           </div>
 
-          <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2.5 mb-4">
+          <div class="grid-anual-inputs mb-4">
             <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualPrecio" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" /><span class="money-tag">MXN</span></div></div>
             <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
@@ -703,6 +830,7 @@
       const claro = localStorage.getItem('chivabono_tema_claro') === '1';
       localStorage.setItem('chivabono_tema_claro', claro ? '0' : '1');
       aplicarTemaGuardado();
+      if (!document.getElementById('tab-simulador').classList.contains('hidden')) renderCharts();
     };
     function aplicarLetraGuardada() {
       aplicarTemaGuardado();
@@ -811,21 +939,31 @@
       const v = getVentasStats();
       const totalRec = v.acum + c.ingPlay;
       const restante = Math.max(0, c.meta - totalRec);
+      const isClaro = document.documentElement.classList.contains('modo-claro');
+      const tickColor = isClaro ? '#334155' : '#cbd5e1';
+      const gridColor = isClaro ? 'rgba(148,163,184,0.25)' : 'rgba(148,163,184,0.16)';
 
       const ctx1 = document.getElementById('chartMeta');
       if (chartMetaObj) chartMetaObj.destroy();
       chartMetaObj = new Chart(ctx1, {
         type: 'doughnut',
-        data: { labels: ['Generado', 'Faltante'], datasets: [{ data: [totalRec, restante], backgroundColor: ['#10b981', '#e2e8f0'] }] },
-        options: { plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Avance Meta Total' } }, maintainAspectRatio: false }
+        data: { labels: ['Generado', 'Faltante'], datasets: [{ data: [totalRec, restante], backgroundColor: ['#10b981', isClaro ? '#cbd5e1' : '#334155'], borderWidth: 0 }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12 } }, title: { display: true, text: 'Avance Meta Total', color: tickColor } }, maintainAspectRatio: false }
       });
 
       const ctx2 = document.getElementById('chartColchon');
       if (chartColchonObj) chartColchonObj.destroy();
       chartColchonObj = new Chart(ctx2, {
         type: 'bar',
-        data: { labels: ['Merma', 'Colchón 2', 'Colchón 1'], datasets: [{ label: 'Boletos', data: [v.merma, Math.max(0, c.col2), Math.max(0, c.col1)], backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6'] }] },
-        options: { plugins: { legend: { display: false }, title: { display: true, text: 'Semáforo de Merma' } }, scales: { y: { beginAtZero: true } }, maintainAspectRatio: false }
+        data: { labels: ['Merma', 'Colchón 2', 'Colchón 1'], datasets: [{ label: 'Boletos', data: [v.merma, Math.max(0, c.col2), Math.max(0, c.col1)], backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6'], borderRadius: 6 }] },
+        options: {
+          plugins: { legend: { display: false }, title: { display: true, text: 'Semáforo de Merma', color: tickColor } },
+          scales: {
+            x: { ticks: { color: tickColor, maxRotation: 0, autoSkip: false }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: tickColor }, grid: { color: gridColor } }
+          },
+          maintainAspectRatio: false
+        }
       });
     }
 
