@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es"><script id="externs" nonce="OY9uS6PSkBJ/8qrJZzyB5g==">//variables to add to the script to send back when needed
+
+window.HSASE_preventDataTypes = '';
+window.HSASE_detectDataTypes = '02e4384c-e895-4844-992f-6ed05d2780bd,02f54c04-df9c-4280-b91a-691db3aca4cc,04ce92bc-4498-4840-b975-e5cd685e7989,0b998c1f-890a-4e8d-8ced-0dbcc2f75c09,1466a561-5cf5-4b37-918d-8e633d38861a,1965a910-c443-414e-96b2-591e6987e764,1c8ca5a1-77b5-4f4b-be63-b81173a51685,1e545c98-fd1c-47c4-90ce-fa69bd4d8f7e,393b076f-6aaa-4b70-bf3b-ad7eed4a6f58,408f49a3-5612-4fdc-a3f0-a963a3878f64,425f036d-459d-4343-829f-f43e051dd339,500b039d-4cc1-41fd-9f27-856216448751,53a0d797-162a-40dc-ad30-f8b491018ab1,5f35d518-b573-439c-8771-e09ebe915212,5ff071dc-3ad5-440d-9fe4-9b0e88cb8103,61bc5986-d01f-4209-b113-d10359b90987,63347092-06ac-478d-b00c-560f270a7bad,79c416d7-1fce-4ca7-9a25-f9125a55569b,7e2c3cd0-8b42-4e34-a66d-827ea5095095,811e1c98-f60a-4c9f-8230-066ca9cbc448,886cd056-f1aa-4bca-b916-dbd18dba014f,9440fa48-1aff-4e09-9f57-44859c6b36e6,9aef21a8-691b-4536-a30f-16dea683e960,a451efb2-0202-4de5-b22f-1f7bc2742204,abfa306b-24f1-4db2-80b6-f65b8dd9fa59,af102131-e610-4815-b993-8655af73cc84,af7a2ba1-40e7-4613-8c70-7971cd923906,afd0f3c8-a324-46e2-9b35-4d8e7a4b3a45,b0f77f90-7702-4593-9e1c-945f06b095fe,b1dfe162-6df3-429e-8152-bfbed5b9e453,b9232399-1102-4a49-b7ac-634e8c1c666d,c28c95d9-6259-4880-93fb-aac92a7c7ac4,d2c4411f-dd0e-495b-b856-5686e68892b4,d335325c-1000-4858-8858-56d9a13d8d71,d6eaafab-bdda-4feb-8760-f4f43d73de18,db91e6e9-cd26-4ed5-b844-42aadfa257aa,e07e7b89-a59d-4ae0-bfcb-02ab1557630c,e0cfba45-184c-4b3e-8a04-cc425077519e,e37af9fa-ed18-4443-9b85-a94d94cc8986,ecdecb7e-b2da-4b7c-90ea-7b1e76230e3c,ed40705a-19e4-4752-8852-0269e646a280,edfa1d83-fc4d-46b9-9b9c-3af20731d625,f23d36da-ffc6-4820-9dbb-5e06f6fec2c6,f8c529d1-f2f2-41b3-a5f3-becc345f186e,fb4c2f11-af08-4bf1-8ad0-59f01e1ed900';
+window.HSASE_warnDataTypes = '';
+window.HSASE_FailType = 'open';
+window.HSASE_MinimalLikelihood = 'LIKELY';
+window.HSASE_Rules = '[{\"name\":\"ALL - Monitor\",\"id\":\"69a089c15d823f735ebb09da\",\"number\":\"1\",\"operation\":\"ACCEPT\",\"preventDataTypes\":null,\"detectDataTypes\":[\"02e4384c-e895-4844-992f-6ed05d2780bd\",\"02f54c04-df9c-4280-b91a-691db3aca4cc\",\"04ce92bc-4498-4840-b975-e5cd685e7989\",\"0b998c1f-890a-4e8d-8ced-0dbcc2f75c09\",\"1466a561-5cf5-4b37-918d-8e633d38861a\",\"1965a910-c443-414e-96b2-591e6987e764\",\"1c8ca5a1-77b5-4f4b-be63-b81173a51685\",\"1e545c98-fd1c-47c4-90ce-fa69bd4d8f7e\",\"393b076f-6aaa-4b70-bf3b-ad7eed4a6f58\",\"408f49a3-5612-4fdc-a3f0-a963a3878f64\",\"425f036d-459d-4343-829f-f43e051dd339\",\"500b039d-4cc1-41fd-9f27-856216448751\",\"53a0d797-162a-40dc-ad30-f8b491018ab1\",\"5f35d518-b573-439c-8771-e09ebe915212\",\"5ff071dc-3ad5-440d-9fe4-9b0e88cb8103\",\"61bc5986-d01f-4209-b113-d10359b90987\",\"63347092-06ac-478d-b00c-560f270a7bad\",\"79c416d7-1fce-4ca7-9a25-f9125a55569b\",\"7e2c3cd0-8b42-4e34-a66d-827ea5095095\",\"811e1c98-f60a-4c9f-8230-066ca9cbc448\",\"886cd056-f1aa-4bca-b916-dbd18dba014f\",\"9440fa48-1aff-4e09-9f57-44859c6b36e6\",\"9aef21a8-691b-4536-a30f-16dea683e960\",\"a451efb2-0202-4de5-b22f-1f7bc2742204\",\"abfa306b-24f1-4db2-80b6-f65b8dd9fa59\",\"af102131-e610-4815-b993-8655af73cc84\",\"af7a2ba1-40e7-4613-8c70-7971cd923906\",\"afd0f3c8-a324-46e2-9b35-4d8e7a4b3a45\",\"b0f77f90-7702-4593-9e1c-945f06b095fe\",\"b1dfe162-6df3-429e-8152-bfbed5b9e453\",\"b9232399-1102-4a49-b7ac-634e8c1c666d\",\"c28c95d9-6259-4880-93fb-aac92a7c7ac4\",\"d2c4411f-dd0e-495b-b856-5686e68892b4\",\"d335325c-1000-4858-8858-56d9a13d8d71\",\"d6eaafab-bdda-4feb-8760-f4f43d73de18\",\"db91e6e9-cd26-4ed5-b844-42aadfa257aa\",\"e07e7b89-a59d-4ae0-bfcb-02ab1557630c\",\"e0cfba45-184c-4b3e-8a04-cc425077519e\",\"e37af9fa-ed18-4443-9b85-a94d94cc8986\",\"ecdecb7e-b2da-4b7c-90ea-7b1e76230e3c\",\"ed40705a-19e4-4752-8852-0269e646a280\",\"edfa1d83-fc4d-46b9-9b9c-3af20731d625\",\"f23d36da-ffc6-4820-9dbb-5e06f6fec2c6\",\"f8c529d1-f2f2-41b3-a5f3-becc345f186e\",\"fb4c2f11-af08-4bf1-8ad0-59f01e1ed900\"],\"warnDataTypes\":null}]';
+window.HSASE_UploadURL = '/_cp_32a94697ca774284/dlp/upload';
+window.HSASE_BlockURL = '/_cp_32a94697ca774284/dlp/block';
+</script><script id="FilesDLP" nonce="OY9uS6PSkBJ/8qrJZzyB5g==" defer="defer" crossorigin="anonymous">(function(){const E="change",b="paste",P="drop",te=()=>{},G="self",T="parent";if(window.__dlp_owner)return;function A(e){document.readyState==="complete"||document.readyState==="interactive"?setTimeout(e,1):document.addEventListener("DOMContentLoaded",e)}let g=null;function u(){if(g)return g;let e=window;try{for(;e.parent&&e.parent!==e;){const r=e.parent;r.location.origin,r.document,e=r}}catch{}return g=e,g}function D(e){const r=window.HSASE_BlockURL;return e?`${r}?transactionReference=${encodeURIComponent(e)}`:r}function h(e){const r=u();let t;try{t=new URL(e,r.location.origin)}catch(i){console.error("[DLP] invalid block URL, not navigating:",e,i);return}if(t.origin!==r.location.origin||!t.pathname.startsWith("/_cp_")){console.error("[DLP] refusing to navigate to non-local-route block URL:",t.href);return}const n=r.CustomEvent||CustomEvent;r.dispatchEvent(new n("dlp:block",{detail:{url:t.href}})),r.location.href=t.href}function o(e,r,t){e.style.setProperty(r,t,"important")}function F(e){const r=u().document;if(!r.getElementById("__dlp_styles")){const i=r.createElement("style");i.id="__dlp_styles",i.textContent="@keyframes __dlp_spin{to{transform:rotate(360deg)}}",(r.head||r.documentElement).appendChild(i)}const t=r.createElement("div");o(t,"position","fixed"),o(t,"top","0"),o(t,"left","0"),o(t,"width","100%"),o(t,"height","100%"),o(t,"background","rgba(50,50,50,0.5)"),o(t,"z-index","2147483647"),o(t,"display","flex"),o(t,"align-items","center"),o(t,"justify-content","center");const n=r.createElement("div");return o(n,"background","#fff"),o(n,"border-radius","12px"),o(n,"padding","28px 36px"),o(n,"display","flex"),o(n,"flex-direction","column"),o(n,"align-items","center"),o(n,"gap","16px"),o(n,"box-shadow","0 8px 32px rgba(0,0,0,0.25)"),e&&o(n,"max-width",e),t.setAttribute("dir","ltr"),t.appendChild(n),{overlay:t,card:n}}function x(e){o(e,"margin","0"),o(e,"font-size","15px"),o(e,"color","#374151"),o(e,"text-align","center"),o(e,"font-family",'-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif')}function S(e,r){o(e,"padding","10px 24px"),o(e,"border-radius","6px"),o(e,"font-size","14px"),o(e,"cursor","pointer"),o(e,"font-family",'-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif'),r?(o(e,"border","none"),o(e,"background","#2563eb"),o(e,"color","#fff")):(o(e,"border","1px solid #d1d5db"),o(e,"background","#fff"),o(e,"color","#374151"))}function j(){const e=u(),r=e.document;if(!r.body)return function(){};if(e.__dlp_loadingCount=(e.__dlp_loadingCount||0)+1,!e.__dlp_loadingOverlay){const{overlay:t,card:n}=F("420px"),i=r.createElement("div");o(i,"width","36px"),o(i,"height","36px"),o(i,"border-radius","50%"),o(i,"border-width","4px"),o(i,"border-style","solid"),o(i,"border-color","#e5e7eb"),o(i,"border-top-color","#2563eb"),o(i,"animation","__dlp_spin 0.75s linear infinite");const a=r.createElement("p");a.textContent="Scanning content for sensitive data. This may take a moment.",x(a),n.appendChild(i),n.appendChild(a),r.body.appendChild(t),e.__dlp_loadingOverlay=t}return function(){if(e.__dlp_loadingCount-=1,!(e.__dlp_loadingCount>0)&&e.__dlp_loadingOverlay){try{e.__dlp_loadingOverlay.remove()}catch(n){console.error("[DLP] failed to remove loading overlay:",n)}e.__dlp_loadingOverlay=null}}}const L="allow",w="warn",f="prevent";async function I(e){const r=window.HSASE_Rules||"",t=Object.fromEntries(Object.entries({"CP-DLP":"1",preventDataTypes:window.HSASE_preventDataTypes,detectDataTypes:window.HSASE_detectDataTypes,warnDataTypes:window.HSASE_warnDataTypes,failType:window.HSASE_FailType,minimalLikelihood:window.HSASE_MinimalLikelihood,rules:r}).filter(([,c])=>c!==void 0)),n=new URL(window.HSASE_UploadURL,window.location.origin).href,i=await window.fetch(n,{method:"POST",headers:t,body:e});if(!i.ok)throw new Error(`DLP scan service error: ${i.status}`);const a=await i.json(),l=a?.verdict;if(l!==L&&l!==w&&l!==f)throw new Error(`DLP scan returned unknown verdict: ${l}`);const s=a?.transactionReference||"";return{verdict:l,transactionReference:s}}function k(){return new Promise(function(e){const r=u().document;if(!r.body){e(!1);return}const{overlay:t,card:n}=F("420px"),i=r.createElement("p");i.textContent="Sensitive data detected. Uploading this file may violate your organization's security policy. Do you want to proceed?",x(i);const a=r.createElement("div");o(a,"display","flex"),o(a,"gap","12px");const l=r.createElement("button");l.id="__dlp_warn_cancel",l.textContent="Cancel",S(l,!1);const s=r.createElement("button");s.id="__dlp_warn_proceed",s.textContent="Proceed",S(s,!0);function c(d){try{t.remove()}catch(p){console.error("[DLP] failed to remove warn dialog:",p)}e(d)}l.addEventListener("click",function(){c(!1)}),s.addEventListener("click",function(){c(!0)}),a.appendChild(l),a.appendChild(s),n.appendChild(i),n.appendChild(a),r.body.appendChild(t)})}function $(e,r){if(!e.target)return;const t=new DataTransfer;for(const i of r)t.items.add(i);let n;e.type===P?(n=new DragEvent(P,{bubbles:!0,cancelable:!0}),Object.defineProperty(n,"dataTransfer",{value:t,configurable:!0})):e.type===b?(n=new ClipboardEvent(b,{bubbles:!0,cancelable:!0}),Object.defineProperty(n,"clipboardData",{value:t,configurable:!0})):n=new Event(E,{bubbles:!0,cancelable:!0}),n.processed=!0,e.target.dispatchEvent(n)}async function v(e,r){e.preventDefault(),e.stopPropagation();const t=Array.from(r),{verdict:n,transactionReference:i}=await U(t);if(n===w){if(!await k()){e.target?.type==="file"&&(e.target.value="");return}$(e,t);return}if(n===f){h(D(i));return}$(e,t)}async function U(e){const r=e.filter(n=>n.size>0);if(r.length===0)return{verdict:L,transactionReference:""};const t=j();try{const n=new FormData;for(const a of r)n.append("file",a);return await I(n)}catch(n){return console.error("[DLP] upload check failed:",n),{verdict:window.HSASE_FailType==="close"?f:L,transactionReference:""}}finally{t()}}function O(e){if(e.target.type==="file"){if(e.processed||!e.target.files||e.target.files.length===0)return;v(e,e.target.files).catch(r=>console.error("[DLP] unhandled upload error:",r))}}function W(e){const r=e.createElement;e.createElement=function(t){const n=r.call(e,t);return t==="input"&&n.addEventListener(E,O,!0),n},e.addEventListener(E,O,!0)}const m=new WeakSet,_=new WeakSet;function M(e){if(!("showOpenFilePicker"in e))return;function r(n){return async function(i){let a;const l=n();let s,c;try{if(s=await l.call(e,i),c=await Promise.all(s.map(y=>y.getFile())),c.length===0)return s;const{verdict:d,transactionReference:p}=await U(c);if(d===f){h(D(p));return}if(d===w&&!await k())throw new e.DOMException("The user aborted a request.","AbortError");return s}catch(d){if(d?.name==="AbortError"||!s)throw d;if(console.error("[DLP] upload check failed:",d),window.HSASE_FailType==="close"){h(D(""));return}return s}}}const t=e.showOpenFilePicker;if(t){e.showOpenFilePicker=r(()=>t);return}try{Object.defineProperty(e,"showOpenFilePicker",{configurable:!0,enumerable:!0,get(){return t},set(n){n&&Object.defineProperty(e,"showOpenFilePicker",{value:r(()=>n),writable:!0,configurable:!0,enumerable:!0})}})}catch(n){console.error("[DLP] failed to install showOpenFilePicker accessor:",n)}}function N(e){const r=e.FileSystemFileHandle;if(!r?.prototype)return;const t=r.prototype;if(_.has(t))return;const n=t.getFile;if(typeof n!="function")return;async function i(){if(!m.has(this))return n.call(this);const a=await n.call(this),{verdict:l,transactionReference:s}=await U([a]);if(l===f){h(D(s));return}if(l===w&&!await k())throw new e.DOMException("The user aborted a request.","AbortError");return a}try{t.getFile=i,_.add(t)}catch(a){console.error("[DLP] failed to patch FileSystemFileHandle.prototype.getFile:",a)}}function V(e){if(!("showDirectoryPicker"in e))return;function r(n){return async function(i){const a=await n().call(e,i);return a&&typeof a=="object"&&m.add(a),a}}const t=e.showDirectoryPicker;if(t){e.showDirectoryPicker=r(()=>t);return}try{Object.defineProperty(e,"showDirectoryPicker",{configurable:!0,enumerable:!0,get(){return t},set(n){n&&Object.defineProperty(e,"showDirectoryPicker",{value:r(()=>n),writable:!0,configurable:!0,enumerable:!0})}})}catch(n){console.error("[DLP] failed to install showDirectoryPicker accessor:",n)}}function q(e){const r=e.FileSystemDirectoryHandle;if(!r?.prototype)return;const t=r.prototype;if(_.has(t))return;const n=(c,d)=>(d&&m.has(c)&&typeof d=="object"&&m.add(d),d),i=t.getFileHandle,a=t.getDirectoryHandle,l=t.entries,s=t.values;try{typeof i=="function"&&(t.getFileHandle=async function(c,d){return n(this,await i.call(this,c,d))}),typeof a=="function"&&(t.getDirectoryHandle=async function(c,d){return n(this,await a.call(this,c,d))}),typeof l=="function"&&(t.entries=async function*(){for await(const[c,d]of l.call(this))yield[c,n(this,d)]},t[Symbol.asyncIterator]=t.entries),typeof s=="function"&&(t.values=async function*(){for await(const c of s.call(this))yield n(this,c)}),_.add(t)}catch(c){console.error("[DLP] failed to patch FileSystemDirectoryHandle traversal:",c)}}function z(e){if(e.processed)return;const r=e.clipboardData||window.clipboardData;if(!r)return;const t=r.items;if(!t?.length)return;const n=Array.from(t).filter(i=>i.kind==="file").map(i=>i.getAsFile()).filter(Boolean);n.length&&v(e,n).catch(i=>console.error("[DLP] unhandled upload error:",i))}function J(e){e.processed||e.dataTransfer?.files?.length&&v(e,e.dataTransfer.files).catch(r=>console.error("[DLP] unhandled upload error:",r))}function K(e){W(e),e.addEventListener(P,J,!0),e.addEventListener(b,z,!0)}function Q(e){e.__dlp_domHooked||(e.__dlp_domHooked=!0,K(e))}function X(e){if(e.__dlp_observed)return;let r;try{r=e.querySelectorAll("iframe")}catch(t){console.error("[DLP] iframe sweep failed:",t);return}r.forEach(B),Y(e)}function R(e){M(e),V(e),N(e),q(e)}function C(e){Q(e),X(e)}function B(e){e.__dlp_loadHooked||(e.__dlp_loadHooked=!0,e.addEventListener("load",function(){H(e)})),H(e)}function H(e){let r,t;try{if(r=e.contentWindow,t=e.contentDocument,!r||!t)return;r.location.origin}catch{return}if(r.__dlp_owner!==G){if(!r.__dlp_owner){const n=typeof e.getAttribute=="function"?e.getAttribute("src"):null;if(n&&n!=="about:blank"&&r.location.href==="about:blank")return;r.__dlp_owner=T;try{R(r)}catch(i){console.error("[DLP] failed to install window hook into iframe:",i)}}C(t)}}function Y(e){if(e.__dlp_observed)return;const t=e.defaultView?.MutationObserver;if(typeof t!="function")return;e.__dlp_observed=!0;const n=new t(function(i){for(const a of i)for(const l of a.addedNodes)l.nodeType===1&&(l.tagName==="IFRAME"?B(l):typeof l.querySelectorAll=="function"&&l.querySelectorAll("iframe").forEach(B))});try{const i=e.body||e.documentElement||e;n.observe(i,{childList:!0,subtree:!0})}catch(i){console.error("[DLP] failed to observe document for iframes:",i)}}window.__dlp_owner=G,R(window),A(function(){C(document)})})();
+</script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Simulador Chivabono Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html { font-size: 16px; }
+    html.modo-grande { font-size: 21px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; overflow-x: hidden; }
+    .tab-active { color: #b91c1c; border-top: 4px solid #b91c1c; background: #fef2f2; }
+    input, select, button { min-height: 44px; max-width: 100%; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+    #bottomNav { min-height: 70px; }
+    #bottomNav button { min-height: 68px; font-size: 0.9rem; line-height: 1.15; padding: 8px 4px; }
+    html.modo-grande #bottomNav { min-height: 84px; }
+    html.modo-grande #bottomNav button { min-height: 82px; font-size: 1rem; }
+    html.modo-grande main { padding-bottom: 5.5rem; }
+    html.modo-grande .grid-cols-2, html.modo-grande .grid-cols-3, html.modo-grande .grid-cols-4 { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      #bottomNav button { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body class="pb-28 text-slate-800">
+
+  <!-- PANTALLA DE LOGIN PRIVADO -->
+  <div id="authScreen" class="fixed inset-0 bg-slate-950 text-white z-50 flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-5 shadow-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-red-700 mx-auto flex items-center justify-center font-extrabold text-3xl shadow-lg">C</div>
+      <div>
+        <h1 class="text-2xl font-bold">Chivabono Pro</h1>
+        <p class="text-xs text-slate-400 mt-1">Acceso privado sincronizado con Firebase</p>
+      </div>
+      <button id="btnLoginGoogle" class="w-full bg-white text-slate-900 hover:bg-slate-100 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-3 shadow transition">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google" />
+        Iniciar sesión con Google
+      </button>
+      <p id="authError" class="text-xs text-red-400 hidden"></p>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="appContainer" class="hidden">
+    <!-- Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-5xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center font-bold text-lg shadow shrink-0">C</div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-bold text-base leading-tight">Chivabono Pro</h1>
+              <span class="text-[10px] bg-emerald-700 px-1.5 py-0.5 rounded font-bold">PWA v2</span>
+            </div>
+            <p id="syncStatus" class="text-xs text-emerald-400">● En línea</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleLetraGrande()" id="btnLetra" title="Agrandar letra" class="px-2.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">A+</button>
+          <button onclick="abrirExpress()" title="Simulador Express (No afecta tus datos)" class="px-2.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow">⚡</button>
+          <button onclick="exportarJSON()" title="Exportar respaldo JSON" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">⬇️</button>
+          <label title="Importar respaldo JSON o Calendario JSON" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer flex items-center">
+            ⬆️<input type="file" accept=".json" onchange="importarJSON(event)" class="hidden" />
+          </label>
+          <button id="btnLogout" title="Cerrar sesión" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-red-800 text-sm">🚪</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 pt-4 space-y-4">
+
+      <!-- TAB 1: ASIENTOS -->
+      <section id="tab-asientos" class="space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-bold text-lg text-slate-900">Cartera de Asientos</h2>
+              <p class="text-xs text-slate-500">Actuales, Futuros e Históricos</p>
+            </div>
+            <button onclick="migrarFuturos()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl font-bold">Migrar Futuros → Actuales</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <div class="text-xs text-emerald-700 font-semibold">Actuales</div>
+              <div id="cntActuales" class="text-2xl font-bold text-emerald-900">0</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+              <div class="text-xs text-blue-700 font-semibold">Futuros</div>
+              <div id="cntFuturos" class="text-2xl font-bold text-blue-900">0</div>
+            </div>
+            <div class="bg-slate-100 border border-slate-200 rounded-xl p-3">
+              <div class="text-xs text-slate-600 font-semibold">Históricos</div>
+              <div id="cntHistoricos" class="text-2xl font-bold text-slate-800">0</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 space-y-2.5">
+            <div class="text-sm font-bold text-slate-700">+ Agregar Asiento</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="newZona" type="text" placeholder="Zona (ej. Lat. Sup. Pon.)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="newAsiento" type="text" placeholder="Asiento (ej. I-1)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="newTitular" type="text" placeholder="Cuenta (ej. Selene)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <select id="newTipo" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white">
+                <option value="Anual">Anual</option>
+                <option value="Semestral">Semestral</option>
+              </select>
+              <select id="newEstatus" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white">
+                <option value="Futuro">Futuro</option>
+                <option value="Actual">Actual</option>
+                <option value="Historico">Histórico</option>
+              </select>
+              <input id="newCosto" type="number" placeholder="Costo MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2.5 rounded-xl">Guardar Asiento</button>
+          </div>
+
+          <div id="listaAsientos" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SIMULADOR + GRÁFICAS -->
+      <section id="tab-simulador" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <h2 class="font-bold text-base text-slate-900">📈 Avance Financiero y Semáforo de Merma</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="h-44 flex items-center justify-center"><canvas id="chartMeta"></canvas></div>
+            <div class="h-44 flex items-center justify-center"><canvas id="chartColchon"></canvas></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-bold text-lg text-slate-900">Modelo Anual</h2>
+            <select id="simOrigen" onchange="cambiarOrigenSimulador()" class="text-sm border border-slate-300 rounded-xl px-3 py-1.5 bg-slate-50 font-semibold">
+              <option value="Futuro">Usar Asientos Futuros</option>
+              <option value="Actual">Usar Asientos Actuales</option>
+              <option value="Manual">Modo Manual</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><input id="anualPrecio" type="number" step="any" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Precio Playera</label><input id="anualPrecioPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div class="col-span-2"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Inversión Inicial</div><div id="kpiInv" class="font-bold text-base text-slate-900">$0.00</div></div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Fondo Renovación</div><div id="kpiRenov" class="font-bold text-base text-slate-900">$0.00</div></div>
+            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><div class="text-xs text-emerald-700">Ganancia Neta Libre</div><div id="kpiGan" class="font-bold text-base text-emerald-800">$0.00</div></div>
+            <div class="bg-emerald-100 p-3 rounded-xl border border-emerald-300"><div class="text-xs text-emerald-800 font-semibold">META TOTAL</div><div id="kpiMeta" class="font-bold text-base text-emerald-950">$0.00</div></div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 col-span-2"><div class="text-xs text-slate-500">Ingreso Playeras / Costo Base por Boleto</div><div id="kpiPlay" class="font-bold text-base text-slate-900">$0.00</div></div>
+            <div class="bg-red-50 p-3.5 rounded-xl border border-red-200 col-span-2 flex items-center justify-between">
+              <div><div class="text-xs text-red-700 font-bold">PRECIO LIBRE REQUERIDO</div><div id="kpiBolDisp" class="text-xs text-red-600">0 boletos disponibles</div></div>
+              <div id="kpiPrecioReq" class="font-extrabold text-red-800 text-2xl">$0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
+          <h3 class="font-bold text-red-800 text-base">⚠️ Escenarios Catastróficos (Colchones)</h3>
+          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-red-300 bg-red-50 font-bold text-base" /></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 1 (Inv.)</div><div id="kpiCol1" class="text-xl font-bold text-red-700">0 bol.</div></div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 2 (Renov.)</div><div id="kpiCol2" class="text-xl font-bold text-red-700">0 bol.</div></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="font-bold text-slate-900 text-base">Modelo Semestral (Piloto Sin Jersey)</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="text-xs text-slate-600">Precio Semestral</label><input id="semPrecio" type="number" step="any" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Abonos</label><input id="semCant" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Inflación (%)</label><input id="semInf" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Rendimiento (%)</label><input id="semRend" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Partidos</label><input id="semPartidos" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Estelares a Asistir</label><input id="semAsistir" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+          </div>
+          <div class="bg-slate-900 text-white p-3.5 rounded-xl flex justify-between items-center">
+            <div><div class="text-xs text-slate-300">Meta: <span id="semMeta" class="font-bold text-white">$0.00</span></div><div class="text-xs text-slate-300">Inversión: <span id="semInv">$0.00</span></div></div>
+            <div class="text-right"><div class="text-[11px] text-amber-300 font-semibold">PRECIO REQUERIDO</div><div id="semPrecioReq" class="text-xl font-bold text-emerald-400">$0.00</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VENTAS MULTI-MOTIVO + MERCADO + CLASIFICADOR A/B/C -->
+      <section id="tab-ventas" class="hidden space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <div class="text-xs text-slate-400">Torneo Activo</div>
+              <div id="vTorneoLabel" class="text-sm font-bold text-amber-300">Torneo General · 17 Jornadas</div>
+              <div class="text-xs text-slate-400 mt-1">Restante para Meta</div>
+              <div id="vRestante" class="text-2xl font-bold text-amber-400">$0.00</div>
+            </div>
+            <div class="text-right"><div class="text-xs text-slate-400">Nuevo Precio Exigido</div><div id="vNuevoPrecio" class="text-2xl font-bold text-emerald-400">$0.00</div></div>
+          </div>
+          <div class="w-full bg-slate-700 rounded-full h-3 overflow-hidden"><div id="vBarra" class="bg-emerald-500 h-3 transition-all" style="width: 0%"></div></div>
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-300">
+            <span>Acum: <strong id="vAcum">$0.00</strong></span>
+            <span>Restan: <strong id="vBolRest">0</strong> bol.</span>
+            <span>Merma: <strong id="vMerma" class="text-red-400">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Centro PC de Calendarios e Histórico de Mercado -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base text-slate-900">💻 Centro PC: Calendarios e Histórico de Mercado</h3>
+              <p class="text-xs text-slate-500">Importa calendarios JSON (como Clausura 2027), registra precios de mercado aunque asistas y exporta tu base histórica.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label class="text-xs bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 rounded-xl font-bold cursor-pointer flex items-center">
+                📂 Importar Calendario JSON
+                <input type="file" accept=".json" onchange="importarCalendarioJSON(event)" class="hidden" />
+              </label>
+              <button onclick="exportarHistoricoMercadoJSON()" class="text-xs bg-blue-700 hover:bg-blue-800 text-white px-3 py-2 rounded-xl font-bold">💾 Exportar Histórico JSON</button>
+              <button onclick="exportarHistoricoMercadoCSV()" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded-xl font-bold">📊 Exportar CSV</button>
+            </div>
+          </div>
+          <div id="importPreviewBox" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2 text-xs text-slate-800"></div>
+        </div>
+
+        <div id="listaJornadas" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- TAB 4: CRM COMPRADORES + FLUJO DE CAJA -->
+      <section id="tab-flujo" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <h2 class="font-bold text-lg text-slate-900">👥 Compradores Frecuentes (CRM)</h2>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmMonto" type="number" placeholder="Monto MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">+ Registrar Comprador</button>
+          </div>
+          <div id="listaCrm" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <h2 class="font-bold text-lg text-slate-900">💰 Cuenta de Inversión</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Aportado</div><div id="fAportado" class="font-bold text-base">$0.00</div></div>
+            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><div class="text-xs text-emerald-700">Rendimientos</div><div id="fRend" class="font-bold text-base text-emerald-800">$0.00</div></div>
+            <div class="bg-slate-900 text-white p-3 rounded-xl"><div class="text-xs text-slate-300">SALDO ACTUAL</div><div id="fSaldo" class="font-bold text-lg text-emerald-400">$0.00</div></div>
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="text-sm font-bold text-slate-700">+ Registrar Movimiento</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="fFecha" type="date" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fConcepto" type="text" placeholder="Concepto (ej. J1 vs América)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <button onclick="agregarFlujo()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">Agregar Movimiento</button>
+          </div>
+          <div id="listaFlujo" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HISTORIAL Y NOTAS -->
+      <section id="tab-notas" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h2 class="font-bold text-lg text-slate-900">Base Histórica Acumulada por Rival / Torneo</h2>
+              <p class="text-xs text-slate-500">Se alimenta automáticamente al guardar precios de mercado o movimientos en cada partido (incluso con Uso Propio).</p>
+            </div>
+            <button onclick="exportarHistoricoMercadoJSON()" class="text-xs bg-slate-900 text-white px-3 py-2 rounded-xl font-bold">Exportar Base JSON</button>
+          </div>
+          <div id="listaHistMercado" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold text-lg text-slate-900">Historial Anual</h2>
+            <button onclick="agregarTemporadaHist()" class="text-xs bg-slate-900 text-white px-3 py-2 rounded-xl font-bold">+ Temporada</button>
+          </div>
+          <div id="listaHistAnual" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold text-lg text-slate-900">Precios Oficiales</h2>
+            <button onclick="agregarPrecioOficial()" class="text-xs bg-slate-900 text-white px-3 py-2 rounded-xl font-bold">+ Año</button>
+          </div>
+          <div id="listaPreciosOficiales" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5 text-sm text-slate-700">
+          <h2 class="font-bold text-slate-900 text-base">Reglas Logísticas y Boletomóvil</h2>
+          <p>• <strong>Zonas objetivo:</strong> T2-04, T2-05, T2-06, T2-45, T2-46 y T2-47 (Lateral Superior Poniente, cero sol vespertino).</p>
+          <p>• <strong>Filas:</strong> De la Fila I hacia arriba (protección contra lluvia y viento).</p>
+          <p>• <strong>Plan B (Sin sol):</strong> Cabecera Superior Norte (T2-08 a T2-19).</p>
+          <p>• <strong>Boletomóvil:</strong> Límite 4 abonos por cuenta. Precio definido libre de comisión (Boletomóvil suma comisión e IVA al comprador); liquidación 72 h hábiles tras el evento.</p>
+          <p>• <strong>Regla anti-fraude:</strong> Nunca transferir en Boletomóvil hasta ver el SPEI liquidado en cuenta.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MODAL: SIMULADOR EXPRESS (AISLADO) -->
+    <div id="modalExpress" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+        <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+          <div><h3 class="font-bold text-base">⚡ Simulador Express</h3><p class="text-xs text-amber-300">Aislado · No guarda ni altera tus datos</p></div>
+          <button onclick="cerrarExpress()" class="text-white bg-slate-800 px-3 py-1.5 rounded-xl text-sm font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="flex gap-2">
+            <button onclick="presetExpress('anual')" class="flex-1 text-xs font-bold py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">Preset Anual</button>
+            <button onclick="presetExpress('semestral')" class="flex-1 text-xs font-bold py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">Preset Semestral</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="text-xs font-semibold text-slate-600">Costo Abono</label><input id="exCosto" type="number" step="0.01" value="8182" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="exCant" type="number" value="4" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">% Ganancia</label><input id="exGan" type="number" value="30" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">% Inflación</label><input id="exInf" type="number" value="11" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Partidos a Vender</label><input id="exPartidos" type="number" value="13" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Playeras ($)</label><input id="exPlay" type="number" value="4320" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2 text-sm border-b border-slate-700 pb-2.5">
+              <div><div class="text-xs text-slate-400">Inversión</div><div id="exResInv" class="font-bold text-white">$0.00</div></div>
+              <div><div class="text-xs text-slate-400">Renovación</div><div id="exResRenov" class="font-bold text-slate-200">$0.00</div></div>
+              <div><div class="text-xs text-emerald-400">Ganancia Libre</div><div id="exResGan" class="font-bold text-emerald-300">$0.00</div></div>
+              <div><div class="text-xs text-amber-300">Meta Total</div><div id="exResMeta" class="font-bold text-amber-300">$0.00</div></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div><div class="text-xs text-slate-300 font-bold">PRECIO POR BOLETO</div><div id="exResBol" class="text-xs text-slate-400">0 boletos</div></div>
+              <div id="exResPrecio" class="text-2xl font-extrabold text-emerald-400">$0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación Inferior -->
+    <nav id="bottomNav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-30 shadow-lg">
+      <div class="max-w-5xl mx-auto grid grid-cols-5 text-center font-bold text-slate-500">
+        <button onclick="showTab('asientos')" id="nav-asientos" class="py-2.5 tab-active">💺<br>Asientos</button>
+        <button onclick="showTab('simulador')" id="nav-simulador" class="py-2.5">📊<br>Simular</button>
+        <button onclick="showTab('ventas')" id="nav-ventas" class="py-2.5">🎟️<br>Ventas</button>
+        <button onclick="showTab('flujo')" id="nav-flujo" class="py-2.5">💰<br>CRM/Flujo</button>
+        <button onclick="showTab('notas')" id="nav-notas" class="py-2.5">📘<br>Historial</button>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCUw5k1yR83vDlKPISZNJu0ywxUZ-IAkJU",
+      authDomain: "chivabono-pro.firebaseapp.com",
+      projectId: "chivabono-pro",
+      storageBucket: "chivabono-pro.firebasestorage.app",
+      messagingSenderId: "70154167947",
+      appId: "1:70154167947:web:5cfcdfa636c427829e968e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    const docRef = doc(db, "chivabono", "estado_principal");
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const fmt = (n) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(Number(n) || 0);
+
+    function normalizeJornada(j, idx) {
+      return {
+        id: j.id ?? (idx + 1),
+        jornadaLabel: j.jornadaLabel || j.jornada || `J${j.id ?? (idx + 1)}`,
+        rival: j.rival || `Rival J${j.id ?? (idx + 1)}`,
+        date: j.date || '',
+        schedule: j.schedule || '',
+        tier: ['A', 'B', 'C'].includes(j.tier) ? j.tier : 'B',
+        items: Array.isArray(j.items) ? j.items : [],
+        market: {
+          suggestedMin: j.market?.suggestedMin ?? null,
+          suggestedMax: j.market?.suggestedMax ?? null,
+          myListedBasePrice: j.market?.myListedBasePrice ?? null,
+          observedMarketPrice: j.market?.observedMarketPrice ?? null,
+          notes: j.market?.notes ?? j.notes ?? ''
+        }
+      };
+    }
+
+    function getDefaultState() {
+      const jornadas = Array.from({ length: 17 }, (_, i) => normalizeJornada({
+        id: i + 1,
+        rival: `Rival J${i + 1}`,
+        tier: 'B',
+        items: []
+      }, i));
+      return {
+        tournamentMeta: {
+          id: 'general-17',
+          name: 'Torneo General',
+          seasonType: 'anual',
+          venue: 'Estadio Akron',
+          mode: 'control_y_prueba'
+        },
+        simOrigen: 'Futuro',
+        anual: { precio: 8182, cant: 4, inf: 11, rend: 50, partidos: 17, asistir: 4, playeras: 3, precioPlay: 1800, descPlay: 20, cons: 750 },
+        semestral: { precio: 4547.5, cant: 2, inf: 8, rend: 15, partidos: 8, asistir: 2 },
+        asientos: [
+          { id: 1, zona: 'Lateral Sup. Poniente', asiento: 'K-13', titular: 'Antonio', tipo: 'Semestral', estatus: 'Actual', costo: 4290 },
+          { id: 2, zona: 'Lateral Sup. Poniente', asiento: 'L-17', titular: 'Antonio', tipo: 'Semestral', estatus: 'Actual', costo: 4290 },
+          { id: 3, zona: 'Lat. Sup. Poniente (T2-05)', asiento: 'I-1', titular: 'Selene', tipo: 'Anual', estatus: 'Futuro', costo: 8182 },
+          { id: 4, zona: 'Lat. Sup. Poniente (T2-05)', asiento: 'I-2', titular: 'Selene', tipo: 'Anual', estatus: 'Futuro', costo: 8182 },
+          { id: 5, zona: 'Lat. Sup. Poniente (T2-05)', asiento: 'I-3', titular: 'Selene', tipo: 'Anual', estatus: 'Futuro', costo: 8182 },
+          { id: 6, zona: 'Lat. Sup. Poniente (T2-05)', asiento: 'I-4', titular: 'Selene', tipo: 'Anual', estatus: 'Futuro', costo: 8182 }
+        ],
+        jornadas,
+        marketHistory: [],
+        crm: [],
+        flujo: [],
+        histAnual: [{ temp: '2026/2027', inv: 32728, renov: 36328.08, ing: 52692.08 }],
+        preciosOficiales: [
+          { ciclo: '2023/2024', precio: 5885 },
+          { ciclo: '2024/2025', precio: 6530 },
+          { ciclo: '2025/2026', precio: 6630 },
+          { ciclo: '2026/2027', precio: 7365 },
+          { ciclo: '2027/2028', precio: 8181.48 }
+        ]
+      };
+    }
+
+    let state = getDefaultState();
+    let pendingCalendarImport = null;
+    let saveTimer = null;
+    let unsubFirestore = null;
+    let chartMetaObj = null;
+    let chartColchonObj = null;
+
+    function setSyncStatus(txt, cls) {
+      const el = document.getElementById('syncStatus');
+      el.textContent = txt;
+      el.className = 'text-xs ' + cls;
+    }
+
+    function guardarEnNube() {
+      setSyncStatus('● Guardando...', 'text-amber-400');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          await setDoc(docRef, { payload: JSON.stringify(state), updatedAt: new Date().toISOString() });
+          setSyncStatus('● Sincronizado', 'text-emerald-400');
+        } catch (err) {
+          setSyncStatus('● Sin permiso / Error', 'text-red-400');
+        }
+      }, 400);
+    }
+
+    function registrarEnHistoricoMercado(j) {
+      if (!Array.isArray(state.marketHistory)) state.marketHistory = [];
+      const tId = state.tournamentMeta?.id || 'general';
+      const tName = state.tournamentMeta?.name || 'Torneo';
+      const jLabel = j.jornadaLabel || `J${j.id}`;
+      const key = `${tId}__${jLabel}__${(j.rival || '').toLowerCase()}`;
+      const vendItems = (j.items || []).filter(it => it.motivo === 'Vendido');
+      const totalVend = vendItems.reduce((s, it) => s + (Number(it.cant) || 0), 0);
+      const ingVend = vendItems.reduce((s, it) => s + ((Number(it.cant) || 0) * (Number(it.precio) || 0)), 0);
+      const avgSale = totalVend > 0 ? Number((ingVend / totalVend).toFixed(2)) : null;
+      const usoPropioCant = (j.items || []).filter(it => it.motivo === 'Uso Propio').reduce((s, it) => s + (Number(it.cant) || 0), 0);
+
+      const entry = {
+        key,
+        tournamentId: tId,
+        tournamentName: tName,
+        jornada: jLabel,
+        rival: j.rival,
+        date: j.date || '',
+        schedule: j.schedule || '',
+        tier: j.tier || 'B',
+        suggestedMin: j.market?.suggestedMin ?? null,
+        suggestedMax: j.market?.suggestedMax ?? null,
+        myListedBasePrice: j.market?.myListedBasePrice ?? null,
+        observedMarketPrice: j.market?.observedMarketPrice ?? null,
+        realAvgSalePrice: avgSale,
+        usoPropioTickets: usoPropioCant,
+        notes: j.market?.notes || '',
+        updatedAt: new Date().toISOString()
+      };
+
+      const idx = state.marketHistory.findIndex(x => x.key === key);
+      if (idx >= 0) state.marketHistory[idx] = { ...state.marketHistory[idx], ...entry };
+      else state.marketHistory.unshift(entry);
+    }
+
+    // --- AUTH ---
+    document.getElementById('btnLoginGoogle').addEventListener('click', async () => {
+      document.getElementById('authError').classList.add('hidden');
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        const err = document.getElementById('authError');
+        err.textContent = 'Error al iniciar sesión: ' + e.message;
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (confirm('¿Cerrar sesión?')) {
+        if (unsubFirestore) unsubFirestore();
+        await signOut(auth);
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('appContainer').classList.remove('hidden');
+        aplicarLetraGuardada();
+        if (unsubFirestore) unsubFirestore();
+        unsubFirestore = onSnapshot(docRef, (snap) => {
+          if (snap.exists() && snap.data().payload) {
+            try {
+              const loaded = JSON.parse(snap.data().payload);
+              const def = getDefaultState();
+              state = {
+                ...def,
+                ...loaded,
+                tournamentMeta: { ...def.tournamentMeta, ...(loaded.tournamentMeta || {}) },
+                jornadas: Array.isArray(loaded.jornadas) ? loaded.jornadas.map((j, i) => normalizeJornada(j, i)) : def.jornadas,
+                marketHistory: Array.isArray(loaded.marketHistory) ? loaded.marketHistory : []
+              };
+            } catch {}
+          }
+          setSyncStatus('● Sincronizado (' + user.email.split('@')[0] + ')', 'text-emerald-400');
+          renderAll();
+        }, (error) => {
+          setSyncStatus('● Acceso denegado por Reglas', 'text-red-400');
+          alert('Tu correo (' + user.email + ') no tiene permiso en las Reglas de Firestore.');
+        });
+      } else {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appContainer').classList.add('hidden');
+      }
+    });
+
+    // --- LETRA GRANDE ---
+    function aplicarLetraGuardada() {
+      const grande = localStorage.getItem('chivabono_letra_grande') === '1';
+      document.documentElement.classList.toggle('modo-grande', grande);
+      document.getElementById('btnLetra').textContent = grande ? 'A-' : 'A+';
+    }
+    window.toggleLetraGrande = () => {
+      const activo = document.documentElement.classList.toggle('modo-grande');
+      localStorage.setItem('chivabono_letra_grande', activo ? '1' : '0');
+      document.getElementById('btnLetra').textContent = activo ? 'A-' : 'A+';
+      document.body.classList.toggle('pb-36', activo);
+    };
+
+    window.showTab = (tab) => {
+      ['asientos', 'simulador', 'ventas', 'flujo', 'notas'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).classList.toggle('tab-active', t === tab);
+      });
+      if (tab === 'simulador') renderCharts();
+      if (tab === 'notas') renderHistMercado();
+    };
+
+    // --- EXPRESS ---
+    window.abrirExpress = () => { document.getElementById('modalExpress').classList.remove('hidden'); window.calcularExpress(); };
+    window.cerrarExpress = () => { document.getElementById('modalExpress').classList.add('hidden'); };
+    window.presetExpress = (tipo) => {
+      if (tipo === 'anual') {
+        exCosto.value = 8182; exCant.value = 4; exGan.value = 50; exInf.value = 11; exPartidos.value = 13; exPlay.value = 4320;
+      } else {
+        exCosto.value = 4547.50; exCant.value = 2; exGan.value = 15; exInf.value = 8; exPartidos.value = 6; exPlay.value = 0;
+      }
+      window.calcularExpress();
+    };
+    window.calcularExpress = () => {
+      const costo = Number(exCosto.value) || 0, cant = Number(exCant.value) || 0, ganPct = Number(exGan.value) || 0;
+      const infPct = Number(exInf.value) || 0, partidos = Number(exPartidos.value) || 0, play = Number(exPlay.value) || 0;
+      const inv = costo * cant, renov = inv * (1 + infPct / 100), gan = inv * (ganPct / 100), meta = renov + gan;
+      const faltante = Math.max(0, meta - play), boletos = partidos * cant, precioBol = boletos > 0 ? faltante / boletos : 0;
+      exResInv.textContent = fmt(inv); exResRenov.textContent = fmt(renov); exResGan.textContent = fmt(gan);
+      exResMeta.textContent = fmt(meta); exResBol.textContent = `${boletos} boletos a vender`; exResPrecio.textContent = fmt(precioBol);
+    };
+
+    // --- ASIENTOS ---
+    function renderAsientos() {
+      cntActuales.textContent = state.asientos.filter(a => a.estatus === 'Actual').length;
+      cntFuturos.textContent = state.asientos.filter(a => a.estatus === 'Futuro').length;
+      cntHistoricos.textContent = state.asientos.filter(a => a.estatus === 'Historico').length;
+      listaAsientos.innerHTML = state.asientos.map(a => {
+        const badge = a.estatus === 'Actual' ? 'bg-emerald-100 text-emerald-800' : a.estatus === 'Futuro' ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700';
+        return `<div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white gap-2">
+          <div><div class="flex flex-wrap items-center gap-2"><span class="font-bold text-base text-slate-900">${a.asiento}</span><span class="text-xs px-2 py-0.5 rounded-full font-semibold ${badge}">${a.estatus}</span><span class="text-xs text-slate-500">${a.tipo}</span></div>
+          <div class="text-xs text-slate-500 mt-0.5">${a.zona} · <strong>${a.titular}</strong></div></div>
+          <div class="text-right flex items-center gap-2 shrink-0"><span class="font-bold text-sm text-slate-800">${fmt(a.costo)}</span><button onclick="eliminarAsiento(${a.id})" class="text-red-500 text-sm px-2 py-1 hover:bg-red-50 rounded-lg">✕</button></div>
+        </div>`;
+      }).join('');
+    }
+    window.agregarAsiento = () => {
+      const asiento = newAsiento.value.trim(); if (!asiento) return alert('Escribe el número de asiento');
+      state.asientos.push({ id: Date.now(), zona: newZona.value.trim() || 'Lateral Sup. Poniente', asiento, titular: newTitular.value.trim() || 'Antonio', tipo: newTipo.value, estatus: newEstatus.value, costo: Number(newCosto.value) || 0 });
+      newAsiento.value = ''; sincronizarDesdeAsientos(); renderAll(); guardarEnNube();
+    };
+    window.eliminarAsiento = (id) => { state.asientos = state.asientos.filter(a => a.id !== id); sincronizarDesdeAsientos(); renderAll(); guardarEnNube(); };
+    window.migrarFuturos = () => {
+      if (!confirm('¿Pasar Actuales a Históricos y Futuros a Actuales?')) return;
+      state.asientos.forEach(a => { if (a.estatus === 'Actual') a.estatus = 'Historico'; else if (a.estatus === 'Futuro') a.estatus = 'Actual'; });
+      state.simOrigen = 'Actual'; sincronizarDesdeAsientos(); renderAll(); guardarEnNube();
+    };
+    window.cambiarOrigenSimulador = () => { state.simOrigen = simOrigen.value; sincronizarDesdeAsientos(); renderAll(); guardarEnNube(); };
+    function sincronizarDesdeAsientos() {
+      if (state.simOrigen === 'Manual') return;
+      const lista = state.asientos.filter(a => a.estatus === state.simOrigen);
+      if (lista.length > 0) {
+        state.anual.cant = lista.length;
+        state.anual.precio = Number((lista.reduce((s, a) => s + Number(a.costo || 0), 0) / lista.length).toFixed(2));
+      }
+    }
+
+    // --- SIMULADOR Y GRÁFICAS ---
+    function calcAnual() {
+      const a = state.anual;
+      const inv = a.precio * a.cant, renov = inv * (1 + a.inf / 100), gan = inv * (a.rend / 100), meta = renov + gan;
+      const ingPlay = a.playeras * (a.precioPlay * (1 - a.descPlay / 100)), faltante = meta - ingPlay;
+      const bolDisp = Math.max(1, (a.partidos - a.asistir) * a.cant), precioReq = faltante / bolDisp;
+      const baseBol = a.partidos > 0 ? a.precio / a.partidos : 0;
+      const col1 = Math.floor(bolDisp - ((inv - ingPlay) / (a.cons || 1)));
+      const col2 = Math.floor(bolDisp - ((renov - ingPlay) / (a.cons || 1)));
+      return { inv, renov, gan, meta, ingPlay, faltante, bolDisp, precioReq, baseBol, col1, col2 };
+    }
+
+    function getVentasStats() {
+      let acum = 0, vendidos = 0, merma = 0;
+      state.jornadas.forEach(j => j.items.forEach(it => {
+        if (it.motivo === 'Vendido') { acum += it.cant * it.precio; vendidos += it.cant; }
+        else if (it.motivo === 'Merma') merma += it.cant;
+      }));
+      return { acum, vendidos, merma };
+    }
+
+    function renderCharts() {
+      const c = calcAnual();
+      const v = getVentasStats();
+      const totalRec = v.acum + c.ingPlay;
+      const restante = Math.max(0, c.meta - totalRec);
+
+      const ctx1 = document.getElementById('chartMeta');
+      if (chartMetaObj) chartMetaObj.destroy();
+      chartMetaObj = new Chart(ctx1, {
+        type: 'doughnut',
+        data: { labels: ['Generado', 'Faltante'], datasets: [{ data: [totalRec, restante], backgroundColor: ['#10b981', '#e2e8f0'] }] },
+        options: { plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Avance Meta Total' } }, maintainAspectRatio: false }
+      });
+
+      const ctx2 = document.getElementById('chartColchon');
+      if (chartColchonObj) chartColchonObj.destroy();
+      chartColchonObj = new Chart(ctx2, {
+        type: 'bar',
+        data: { labels: ['Merma Actual', 'Colchón 2 (Renov)', 'Colchón 1 (Inv)'], datasets: [{ label: 'Boletos', data: [v.merma, Math.max(0, c.col2), Math.max(0, c.col1)], backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6'] }] },
+        options: { plugins: { legend: { display: false }, title: { display: true, text: 'Semáforo de Merma' } }, scales: { y: { beginAtZero: true } }, maintainAspectRatio: false }
+      });
+    }
+
+    function renderSimulador() {
+      simOrigen.value = state.simOrigen;
+      const a = state.anual;
+      anualPrecio.value = a.precio; anualCant.value = a.cant; anualInf.value = a.inf; anualRend.value = a.rend;
+      anualPartidos.value = a.partidos; anualAsistir.value = a.asistir; anualPlayeras.value = a.playeras;
+      anualPrecioPlay.value = a.precioPlay; anualDescPlay.value = a.descPlay; anualCons.value = a.cons;
+      const c = calcAnual();
+      kpiInv.textContent = fmt(c.inv); kpiRenov.textContent = fmt(c.renov); kpiGan.textContent = fmt(c.gan);
+      kpiMeta.textContent = fmt(c.meta); kpiPlay.textContent = `${fmt(c.ingPlay)} · Base: ${fmt(c.baseBol)}`;
+      kpiPrecioReq.textContent = fmt(c.precioReq); kpiBolDisp.textContent = `${c.bolDisp} boletos disponibles`;
+      kpiCol1.textContent = `${c.col1} bol.`; kpiCol2.textContent = `${c.col2} bol.`;
+
+      const s = state.semestral;
+      semPrecio.value = s.precio; semCant.value = s.cant; semInf.value = s.inf; semRend.value = s.rend;
+      semPartidos.value = s.partidos; semAsistir.value = s.asistir;
+      const sInv = s.precio * s.cant, sMeta = sInv * (1 + s.inf / 100) + sInv * (s.rend / 100), sBol = Math.max(1, (s.partidos - s.asistir) * s.cant);
+      semInv.textContent = fmt(sInv); semMeta.textContent = fmt(sMeta); semPrecioReq.textContent = fmt(sMeta / sBol);
+      if (!document.getElementById('tab-simulador').classList.contains('hidden')) renderCharts();
+    }
+
+    window.actualizarAnual = () => {
+      state.simOrigen = 'Manual';
+      state.anual = { precio: +anualPrecio.value||0, cant: +anualCant.value||0, inf: +anualInf.value||0, rend: +anualRend.value||0, partidos: +anualPartidos.value||0, asistir: +anualAsistir.value||0, playeras: +anualPlayeras.value||0, precioPlay: +anualPrecioPlay.value||0, descPlay: +anualDescPlay.value||0, cons: +anualCons.value||0 };
+      renderSimulador(); renderVentas(); guardarEnNube();
+    };
+    window.actualizarSemestral = () => {
+      state.semestral = { precio: +semPrecio.value||0, cant: +semCant.value||0, inf: +semInf.value||0, rend: +semRend.value||0, partidos: +semPartidos.value||0, asistir: +semAsistir.value||0 };
+      renderSimulador(); guardarEnNube();
+    };
+
+    // --- IMPORTAR CALENDARIO JSON (CON VISTA PREVIA) ---
+    window.importarCalendarioJSON = (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.matches) || parsed.matches.length === 0) {
+            return alert('El archivo JSON no contiene un arreglo válido de "matches".');
+          }
+          pendingCalendarImport = parsed;
+          const tName = parsed.tournament?.name || 'Calendario Importado';
+          const count = parsed.matches.length;
+          const box = document.getElementById('importPreviewBox');
+          box.classList.remove('hidden');
+          box.innerHTML = `
+            <div class="font-bold text-amber-950">Vista previa de carga: ${tName} (${count} partidos)</div>
+            <p class="text-slate-700">Se respaldará tu estado actual automáticamente y se actualizarán los partidos cargando fecha, horario, rival, estado inicial y campos de mercado sin borrar tu histórico acumulado.</p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="confirmarImportarCalendario()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg min-h-0">Confirmar y Aplicar</button>
+              <button onclick="cancelarImportarCalendario()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-lg min-h-0">Cancelar</button>
+            </div>
+          `;
+        } catch {
+          alert('No se pudo leer el JSON de calendario.');
+        }
+        ev.target.value = '';
+      };
+      reader.readAsText(file);
+    };
+
+    window.cancelarImportarCalendario = () => {
+      pendingCalendarImport = null;
+      const box = document.getElementById('importPreviewBox');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    };
+
+    window.confirmarImportarCalendario = () => {
+      if (!pendingCalendarImport || !Array.isArray(pendingCalendarImport.matches)) return;
+      // Respaldo automático en descarga para seguridad
+      window.exportarJSON();
+
+      const t = pendingCalendarImport.tournament || {};
+      state.tournamentMeta = {
+        id: t.id || `torneo-${Date.now()}`,
+        name: t.name || 'Torneo Importado',
+        seasonType: t.seasonType || 'semestral',
+        venue: t.venue || 'Estadio Akron',
+        mode: t.mode || 'asistencia_y_prueba'
+      };
+
+      const cantBase = (t.seasonType === 'semestral') ? (state.semestral.cant || 2) : (state.anual.cant || 2);
+      state.jornadas = pendingCalendarImport.matches.map((m, idx) => {
+        const jLabel = m.jornada || `J${idx + 1}`;
+        const items = [];
+        if (m.attendanceStatus === 'uso_propio') {
+          items.push({ motivo: 'Uso Propio', cant: cantBase, precio: 0 });
+        }
+        const jObj = normalizeJornada({
+          id: idx + 1,
+          jornadaLabel: jLabel,
+          rival: m.rival || `Rival ${jLabel}`,
+          date: m.date || '',
+          schedule: m.schedule || '',
+          tier: ['A', 'B', 'C'].includes(m.rivalCategory) ? m.rivalCategory : 'B',
+          items,
+          market: {
+            suggestedMin: m.market?.suggestedMin ?? null,
+            suggestedMax: m.market?.suggestedMax ?? null,
+            myListedBasePrice: m.market?.myListedBasePrice ?? null,
+            observedMarketPrice: m.market?.observedMarketPrice ?? null,
+            notes: m.notes || ''
+          }
+        }, idx);
+        registrarEnHistoricoMercado(jObj);
+        return jObj;
+      });
+
+      if (t.seasonType === 'semestral') {
+        state.semestral.partidos = state.jornadas.length;
+      }
+
+      pendingCalendarImport = null;
+      document.getElementById('importPreviewBox').classList.add('hidden');
+      renderAll();
+      guardarEnNube();
+      alert('Calendario importado y sincronizado en Firebase.');
+    };
+
+    // --- VENTAS + MERCADO + A/B/C ---
+    function renderVentas() {
+      const c = calcAnual();
+      const v = getVentasStats();
+      const rest = Math.max(0, c.faltante - v.acum);
+      const bolRest = Math.max(0, c.bolDisp - v.vendidos - v.merma);
+      const nuevoPrecio = bolRest > 0 ? rest / bolRest : 0;
+      const pct = c.faltante > 0 ? Math.min(100, (v.acum / c.faltante) * 100) : 0;
+      const tMeta = state.tournamentMeta || { name: 'Torneo General', seasonType: 'anual' };
+      vTorneoLabel.textContent = `${tMeta.name} (${tMeta.seasonType}) · ${state.jornadas.length} partidos`;
+      vRestante.textContent = fmt(rest); vNuevoPrecio.textContent = fmt(nuevoPrecio); vBarra.style.width = pct + '%';
+      vAcum.textContent = fmt(v.acum); vBolRest.textContent = bolRest; vMerma.textContent = v.merma;
+
+      const tierHint = { A: 'Sugerido: $1,200–$1,500+', B: 'Sugerido: $850–$950', C: 'Sugerido: $500–$650' };
+      const tierCol = { A: 'bg-amber-100 text-amber-900 border-amber-300', B: 'bg-blue-100 text-blue-900 border-blue-300', C: 'bg-slate-200 text-slate-800 border-slate-300' };
+      const maxBolCard = (state.tournamentMeta?.seasonType === 'semestral') ? (state.semestral.cant || 2) : (state.anual.cant || 4);
+
+      listaJornadas.innerHTML = state.jornadas.map(j => {
+        const tier = j.tier || 'B';
+        const jTag = j.jornadaLabel || `J${j.id}`;
+        const ingJ = j.items.reduce((s, it) => s + (it.motivo === 'Vendido' ? it.cant * it.precio : 0), 0);
+        const asigJ = j.items.reduce((s, it) => s + it.cant, 0);
+        const itemsHtml = j.items.map((it, idx) => {
+          const col = it.motivo === 'Vendido' ? 'bg-emerald-100 text-emerald-800' : it.motivo === 'Uso Propio' ? 'bg-blue-100 text-blue-800' : it.motivo === 'Merma' ? 'bg-red-100 text-red-800' : 'bg-purple-100 text-purple-800';
+          return `<span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-semibold ${col}">${it.cant} ${it.motivo}${it.motivo === 'Vendido' ? ' @ ' + fmt(it.precio) : ''}<button onclick="borrarItemJornada(${j.id}, ${idx})" class="ml-1 font-bold min-h-0">✕</button></span>`;
+        }).join(' ');
+
+        const m = j.market || {};
+        return `<div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1">
+              <span class="text-xs font-bold bg-slate-900 text-white px-2.5 py-1 rounded-lg">${jTag}</span>
+              <input type="text" value="${j.rival}" onchange="cambiarRival(${j.id}, this.value)" class="text-base font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-slate-300 outline-none w-full min-h-0" />
+            </div>
+            <select onchange="cambiarTier(${j.id}, this.value)" class="text-xs font-bold px-2 py-1 rounded-lg border min-h-0 ${tierCol[tier]}">
+              <option value="A" ${tier==='A'?'selected':''}>Tipo A</option>
+              <option value="B" ${tier==='B'?'selected':''}>Tipo B</option>
+              <option value="C" ${tier==='C'?'selected':''}>Tipo C</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap justify-between items-center text-xs text-slate-500 gap-1">
+            <span>${(j.date || j.schedule) ? `${j.date || ''} · ${j.schedule || ''}` : tierHint[tier]}</span>
+            <span><strong class="text-emerald-700">${fmt(ingJ)}</strong> · ${asigJ}/${maxBolCard} bol.</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${itemsHtml || '<span class="text-xs text-slate-400">Sin movimientos</span>'}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
+            <select id="jm-${j.id}" class="text-sm p-2 rounded-xl border border-slate-300 bg-slate-50"><option value="Vendido">Vendido</option><option value="Uso Propio">Uso Propio</option><option value="Merma">Merma</option><option value="Cortesia">Cortesía</option></select>
+            <input id="jc-${j.id}" type="number" value="2" min="1" placeholder="Cant" class="text-sm p-2 rounded-xl border border-slate-300" />
+            <input id="jp-${j.id}" type="number" placeholder="Precio $" class="text-sm p-2 rounded-xl border border-slate-300" />
+            <button onclick="agregarItemJornada(${j.id})" class="bg-slate-900 text-white text-sm font-bold rounded-xl">+ Agregar</button>
+          </div>
+          <details class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+            <summary class="text-xs font-bold text-slate-700 cursor-pointer select-none">📈 Mercado y Referencia (aplica incluso en Uso Propio)</summary>
+            <div class="grid grid-cols-2 gap-2 mt-2.5 text-xs">
+              <div>
+                <label class="text-slate-500 block mb-0.5">Rango Sugerido Mín ($)</label>
+                <input type="number" value="${m.suggestedMin ?? ''}" onchange="actualizarMercadoJornada(${j.id}, 'suggestedMin', this.value)" placeholder="Ej. 1200" class="w-full p-2 rounded-lg border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="text-slate-500 block mb-0.5">Rango Sugerido Máx ($)</label>
+                <input type="number" value="${m.suggestedMax ?? ''}" onchange="actualizarMercadoJornada(${j.id}, 'suggestedMax', this.value)" placeholder="Ej. 1800" class="w-full p-2 rounded-lg border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="text-slate-500 block mb-0.5">Mi Precio Base Neto ($)</label>
+                <input type="number" value="${m.myListedBasePrice ?? ''}" onchange="actualizarMercadoJornada(${j.id}, 'myListedBasePrice', this.value)" placeholder="Libre comisión" class="w-full p-2 rounded-lg border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="text-slate-500 block mb-0.5">Precio Mercado Observado ($)</label>
+                <input type="number" value="${m.observedMarketPrice ?? ''}" onchange="actualizarMercadoJornada(${j.id}, 'observedMarketPrice', this.value)" placeholder="Referencia real" class="w-full p-2 rounded-lg border border-slate-300 bg-white text-sm" />
+              </div>
+              <div class="col-span-2">
+                <label class="text-slate-500 block mb-0.5">Nota de mercado / asistencia</label>
+                <input type="text" value="${(m.notes || '').replace(/"/g, '&quot;')}" onchange="actualizarMercadoJornada(${j.id}, 'notes', this.value)" placeholder="Ej. Asistí; reventa movida 48h antes..." class="w-full p-2 rounded-lg border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+          </details>
+        </div>`;
+      }).join('');
+    }
+    window.cambiarRival = (id, val) => { const j = state.jornadas.find(x => x.id === id); if (j) { j.rival = val; registrarEnHistoricoMercado(j); } guardarEnNube(); };
+    window.cambiarTier = (id, val) => { const j = state.jornadas.find(x => x.id === id); if (j) { j.tier = val; registrarEnHistoricoMercado(j); } renderVentas(); guardarEnNube(); };
+    window.agregarItemJornada = (id) => {
+      const j = state.jornadas.find(x => x.id === id);
+      const motivo = document.getElementById('jm-' + id).value;
+      const cant = Number(document.getElementById('jc-' + id).value) || 0;
+      const precio = motivo === 'Vendido' ? (Number(document.getElementById('jp-' + id).value) || 0) : 0;
+      if (cant <= 0) return;
+      j.items.push({ motivo, cant, precio });
+      registrarEnHistoricoMercado(j);
+      renderVentas(); guardarEnNube();
+    };
+    window.borrarItemJornada = (id, idx) => {
+      const j = state.jornadas.find(x => x.id === id);
+      j.items.splice(idx, 1);
+      registrarEnHistoricoMercado(j);
+      renderVentas(); guardarEnNube();
+    };
+    window.actualizarMercadoJornada = (id, campo, val) => {
+      const j = state.jornadas.find(x => x.id === id);
+      if (!j) return;
+      if (!j.market) j.market = {};
+      if (campo === 'notes') j.market.notes = val;
+      else j.market[campo] = val === '' ? null : Number(val);
+      registrarEnHistoricoMercado(j);
+      guardarEnNube();
+    };
+
+    // --- CRM COMPRADORES ---
+    function renderCrm() {
+      const lista = state.crm || [];
+      listaCrm.innerHTML = lista.map((c, i) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-2 text-sm">
+          <div class="flex justify-between items-start">
+            <div><div class="font-bold text-slate-900">${c.nombre}</div><div class="text-xs text-slate-500">${c.contacto} · ${c.partido}</div></div>
+            <div class="flex items-center gap-2"><span class="font-bold text-emerald-700">${fmt(c.monto)}</span><button onclick="borrarCrm(${i})" class="text-red-500 px-1 min-h-0">✕</button></div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleCrm(${i},'pagado')" class="flex-1 text-xs font-bold py-1.5 rounded-lg min-h-0 ${c.pagado ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-600'}">${c.pagado ? '✅ SPEI Liquidado' : '⏳ Pendiente SPEI'}</button>
+            <button onclick="toggleCrm(${i},'enviado')" class="flex-1 text-xs font-bold py-1.5 rounded-lg min-h-0 ${c.enviado ? 'bg-blue-100 text-blue-800 border border-blue-300' : 'bg-slate-100 text-slate-600'}">${c.enviado ? '🎟️ Transferido' : '📤 Sin transferir'}</button>
+          </div>
+        </div>`).join('') || '<div class="text-xs text-slate-400 text-center py-2">Sin compradores registrados</div>';
+    }
+    window.agregarComprador = () => {
+      const nombre = crmNombre.value.trim(); if (!nombre) return alert('Escribe el nombre');
+      if (!state.crm) state.crm = [];
+      state.crm.unshift({ nombre, contacto: crmContacto.value.trim(), partido: crmPartido.value.trim(), monto: Number(crmMonto.value) || 0, pagado: false, enviado: false });
+      crmNombre.value = ''; crmContacto.value = ''; crmPartido.value = ''; crmMonto.value = '';
+      renderCrm(); guardarEnNube();
+    };
+    window.toggleCrm = (i, campo) => { state.crm[i][campo] = !state.crm[i][campo]; renderCrm(); guardarEnNube(); };
+    window.borrarCrm = (i) => { state.crm.splice(i, 1); renderCrm(); guardarEnNube(); };
+
+    // --- FLUJO ---
+    function renderFlujo() {
+      let ap = 0, re = 0, ret = 0;
+      listaFlujo.innerHTML = state.flujo.map((f, i) => {
+        ap += f.ing; re += f.rend; ret += f.ret;
+        return `<div class="flex justify-between items-center p-3 rounded-xl border border-slate-200 text-sm">
+          <div><div class="font-bold text-slate-800">${f.concepto}</div><div class="text-xs text-slate-400">${f.fecha}</div></div>
+          <div class="text-right flex items-center gap-2">
+            <div>${f.ing?`<div class="text-emerald-700 font-bold">+${fmt(f.ing)}</div>`:''}${f.rend?`<div class="text-blue-600 text-xs">Rend: +${fmt(f.rend)}</div>`:''}${f.ret?`<div class="text-red-600 font-bold">-${fmt(f.ret)}</div>`:''}<div class="text-xs text-slate-500">Saldo: ${fmt(ap+re-ret)}</div></div>
+            <button onclick="borrarFlujo(${i})" class="text-red-500 px-2">✕</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-sm text-slate-400 text-center py-3">Sin movimientos registrados</div>';
+      fAportado.textContent = fmt(ap); fRend.textContent = fmt(re); fSaldo.textContent = fmt(ap + re - ret);
+    }
+    window.agregarFlujo = () => {
+      const concepto = fConcepto.value.trim(); if (!concepto) return alert('Escribe un concepto');
+      state.flujo.push({ fecha: fFecha.value || new Date().toISOString().slice(0, 10), concepto, ing: +fIngreso.value||0, rend: +fRendimiento.value||0, ret: +fRetiro.value||0 });
+      fConcepto.value = ''; fIngreso.value = ''; fRendimiento.value = ''; fRetiro.value = '';
+      renderFlujo(); guardarEnNube();
+    };
+    window.borrarFlujo = (i) => { state.flujo.splice(i, 1); renderFlujo(); guardarEnNube(); };
+
+    // --- HISTORIAL DE MERCADO + ANUAL + OFICIALES ---
+    function renderHistMercado() {
+      const hist = state.marketHistory || [];
+      listaHistMercado.innerHTML = hist.length ? hist.map(h => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <div class="font-bold text-sm text-slate-900">${h.jornada} · ${h.rival} <span class="text-xs font-normal text-slate-500">(${h.tournamentName})</span></div>
+            <div class="text-slate-600 mt-0.5">${[h.date, h.schedule].filter(Boolean).join(' · ') || 'Sin fecha/hora'} · Categoría: <strong>Tipo ${h.tier || 'B'}</strong>${h.usoPropioTickets ? ` · Uso Propio (${h.usoPropioTickets})` : ''}</div>
+            ${h.notes ? `<div class="text-slate-500 italic mt-0.5">${h.notes}</div>` : ''}
+          </div>
+          <div class="text-right space-y-0.5">
+            ${h.observedMarketPrice != null ? `<div class="font-bold text-slate-900">Mercado: ${fmt(h.observedMarketPrice)}</div>` : ''}
+            ${(h.suggestedMin != null || h.suggestedMax != null) ? `<div class="text-slate-600">Rango: ${h.suggestedMin != null ? fmt(h.suggestedMin) : '—'} – ${h.suggestedMax != null ? fmt(h.suggestedMax) : '—'}</div>` : ''}
+            ${h.realAvgSalePrice != null ? `<div class="font-bold text-emerald-700">Venta prom: ${fmt(h.realAvgSalePrice)}</div>` : ''}
+          </div>
+        </div>
+      `).join('') : '<div class="text-xs text-slate-400 text-center py-2">Aún no hay registros en el histórico de mercado. Llena precios o movimientos en Ventas para acumularlos.</div>';
+    }
+
+    function renderHistorial() {
+      renderHistMercado();
+      listaHistAnual.innerHTML = state.histAnual.map((h, i) => {
+        const gan = h.ing - h.renov, roi = h.inv > 0 ? ((gan / h.inv) * 100).toFixed(1) : '0.0';
+        return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
+          <div class="flex justify-between items-center gap-2"><input value="${h.temp}" onchange="editHist(${i},'temp',this.value)" class="font-bold text-base bg-white border border-slate-300 rounded-lg px-2.5 py-1 w-36" />
+          <div class="flex items-center gap-2"><span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">${roi}% ROI</span><button onclick="borrarHist(${i})" class="text-red-500 text-sm px-2">✕</button></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+            <div><span class="text-xs text-slate-500">Inversión</span><input type="number" step="0.01" value="${h.inv}" onchange="editHist(${i},'inv',this.value)" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+            <div><span class="text-xs text-slate-500">Renovación</span><input type="number" step="0.01" value="${h.renov}" onchange="editHist(${i},'renov',this.value)" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+            <div><span class="text-xs text-slate-500">Ingreso Total</span><input type="number" step="0.01" value="${h.ing}" onchange="editHist(${i},'ing',this.value)" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+          </div>
+          <div class="flex justify-between text-sm pt-2 border-t border-slate-200"><span class="text-slate-600">Ganancia Neta Libre:</span><span class="font-bold text-emerald-700">${fmt(gan)}</span></div>
+        </div>`;
+      }).join('');
+
+      listaPreciosOficiales.innerHTML = state.preciosOficiales.map((p, i) => {
+        const prev = i > 0 ? state.preciosOficiales[i - 1].precio : 0;
+        const inc = prev > 0 ? (((p.precio - prev) / prev) * 100).toFixed(1) + '%' : '—';
+        return `<div class="flex justify-between items-center text-sm p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-bold text-slate-700">${p.ciclo}</span><div class="flex items-center gap-3"><span class="font-bold">${fmt(p.precio)}</span><span class="text-xs px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-bold">${inc}</span></div></div>`;
+      }).join('');
+    }
+    window.agregarTemporadaHist = () => { state.histAnual.push({ temp: '2027/2028', inv: 0, renov: 0, ing: 0 }); renderHistorial(); guardarEnNube(); };
+    window.editHist = (i, c, v) => { state.histAnual[i][c] = c === 'temp' ? v : (+v||0); renderHistorial(); guardarEnNube(); };
+    window.borrarHist = (i) => { state.histAnual.splice(i, 1); renderHistorial(); guardarEnNube(); };
+    window.agregarPrecioOficial = () => {
+      const ciclo = prompt('Ciclo (ej. 2028/2029):'); if (!ciclo) return;
+      const precio = Number(prompt('Precio oficial Lateral Superior (MXN):')); if (!precio) return;
+      state.preciosOficiales.push({ ciclo, precio }); renderHistorial(); guardarEnNube();
+    };
+
+    // --- RESPALDO Y EXPORTACIONES ---
+    window.exportarJSON = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'Chivabono_PWA_Respaldo.json'; a.click();
+    };
+    window.exportarHistoricoMercadoJSON = () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        activeTournament: state.tournamentMeta || null,
+        marketHistory: state.marketHistory || [],
+        currentMatches: state.jornadas || []
+      };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = 'Chivabono_Historico_Mercado.json'; a.click();
+    };
+    window.exportarHistoricoMercadoCSV = () => {
+      const headers = ['Torneo', 'Jornada', 'Rival', 'Fecha', 'Horario', 'Categoria', 'Rango_Min', 'Rango_Max', 'Precio_Base_Neto', 'Precio_Mercado_Observado', 'Venta_Promedio_Real', 'Boletos_Uso_Propio', 'Notas'];
+      const rows = (state.marketHistory || []).map(h => [
+        h.tournamentName || '', h.jornada || '', h.rival || '', h.date || '', h.schedule || '',
+        h.tier || '', h.suggestedMin ?? '', h.suggestedMax ?? '', h.myListedBasePrice ?? '',
+        h.observedMarketPrice ?? '', h.realAvgSalePrice ?? '', h.usoPropioTickets ?? 0,
+        `"${String(h.notes || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Chivabono_Historico_Mercado.csv'; a.click();
+    };
+    window.importarJSON = (ev) => {
+      const file = ev.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.matches) && !parsed.asientos && !parsed.jornadas) {
+            pendingCalendarImport = parsed;
+            showTab('ventas');
+            document.getElementById('importPreviewBox').classList.remove('hidden');
+            document.getElementById('importPreviewBox').innerHTML = `
+              <div class="font-bold text-amber-950">Se detectó un archivo de calendario (${parsed.tournament?.name || 'Torneo'})</div>
+              <p class="text-slate-700">Confirma para respaldar tu estado y cargar sus ${parsed.matches.length} partidos.</p>
+              <div class="flex gap-2 pt-1">
+                <button onclick="confirmarImportarCalendario()" class="bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg min-h-0">Confirmar y Aplicar</button>
+                <button onclick="cancelarImportarCalendario()" class="bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg min-h-0">Cancelar</button>
+              </div>
+            `;
+            return;
+          }
+          const def = getDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            tournamentMeta: { ...def.tournamentMeta, ...(parsed.tournamentMeta || {}) },
+            jornadas: Array.isArray(parsed.jornadas) ? parsed.jornadas.map((j, i) => normalizeJornada(j, i)) : def.jornadas,
+            marketHistory: Array.isArray(parsed.marketHistory) ? parsed.marketHistory : []
+          };
+          renderAll(); guardarEnNube();
+        } catch { alert('Archivo inválido'); }
+      };
+      reader.readAsText(file);
+    };
+
+    function renderAll() {
+      renderAsientos(); renderSimulador(); renderVentas(); renderCrm(); renderFlujo(); renderHistorial();
+    }
+  </script>
+</body>
+</html>
