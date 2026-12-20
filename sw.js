@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chivabono-pro-v3.2-slate-soft';
+const CACHE_NAME = 'chivabono-pro-v3.3-type-lg';
 const ALLOWED_CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'www.gstatic.com'];
 
 self.addEventListener('install', (event) => {
