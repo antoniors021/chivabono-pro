@@ -343,7 +343,6 @@ function renderCharts() {
     options: { plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 12 } }, title: { display: true, text: 'Avance Meta Total', color: tickColor } }, maintainAspectRatio: false }
   });
 
-  const ctx2 = document.getElementById('chartColchon');
   if (chartColchonObj) chartColchonObj.destroy();
   chartColchonObj = new Chart(ctx2, {
     type: 'bar',
