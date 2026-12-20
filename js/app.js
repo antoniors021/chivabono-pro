@@ -610,4 +610,3 @@ window.addEventListener('scroll', syncHeaderOffset, { passive: true });
 function renderAll() {
   renderAsientos(); renderSimulador(); renderVentas(); renderCrm(); renderFlujo(); renderHistorial(); syncHeaderOffset();
 }
-Procesados y analizados en código
