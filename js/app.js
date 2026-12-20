@@ -569,8 +569,7 @@ window.exportarHistoricoMercadoJSON = () => { const a = document.createElement('
 window.exportarHistoricoMercadoCSV = () => {
   const headers = ['Torneo','Jornada','Rival','Fecha','Horario','Categoria','Rango_Min','Rango_Max','Precio_Base_Neto','Precio_Mercado_Observado','Venta_Promedio_Real','Boletos_Uso_Propio','Notas'];
   const rows = (state.marketHistory || []).map(h => [h.tournamentName||'',h.jornada||'',h.rival||'',h.date||'',h.schedule||'',h.tier||'',h.suggestedMin??'',h.suggestedMax??'',h.myListedBasePrice??'',h.observedMarketPrice??'',h.realAvgSalePrice??'',h.usoPropioTickets??0,`"${String(h.notes||'').replace(/"/g,'""')}"`].join(','));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[headers.join(','), ...rows].join('
-')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Chivabono_Historico_Mercado.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Chivabono_Historico_Mercado.csv'; a.click();
 };
 window.importarJSON = (ev) => {
   const file = ev.target.files[0]; if (!file) return;
@@ -611,3 +610,4 @@ window.addEventListener('scroll', syncHeaderOffset, { passive: true });
 function renderAll() {
   renderAsientos(); renderSimulador(); renderVentas(); renderCrm(); renderFlujo(); renderHistorial(); syncHeaderOffset();
 }
+Procesados y analizados en código
