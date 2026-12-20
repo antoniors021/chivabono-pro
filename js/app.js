@@ -250,8 +250,8 @@ window.toggleMenuHeader = () => document.getElementById('menuHeader')?.classList
 
 window.showTab = (tab) => {
   ['asientos', 'simulador', 'ventas', 'flujo', 'notas'].forEach(t => {
-    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-    document.getElementById('nav-' + t).classList.toggle('tab-active', t === tab);
+    document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tab);
+    document.getElementById('nav-' + t)?.classList.toggle('tab-active', t === tab);
     document.getElementById('rail-' + t)?.classList.toggle('rail-active', t === tab);
   });
   if (tab === 'simulador') renderCharts();
@@ -260,8 +260,8 @@ window.showTab = (tab) => {
 };
 
 // Express
-window.abrirExpress = () => { document.getElementById('modalExpress').classList.remove('hidden'); window.calcularExpress(); };
-window.cerrarExpress = () => { document.getElementById('modalExpress').classList.add('hidden'); };
+window.abrirExpress = () => { const m = document.getElementById('modalExpress'); if (!m) { window.showTab?.('simulador'); return; } m.classList.remove('hidden'); window.calcularExpress?.(); };
+window.cerrarExpress = () => { document.getElementById('modalExpress')?.classList.add('hidden'); };
 window.presetExpress = (tipo) => {
   if (tipo === 'anual') { exCosto.value = 8182; exCant.value = 4; exGan.value = 50; exInf.value = 11; exPartidos.value = 13; exPlay.value = 4320; }
   else { exCosto.value = 4547.50; exCant.value = 2; exGan.value = 15; exInf.value = 8; exPartidos.value = 6; exPlay.value = 0; }
@@ -334,6 +334,8 @@ function renderCharts() {
   const gridColor = isClaro ? 'rgba(148,163,184,0.25)' : 'rgba(148,163,184,0.16)';
 
   const ctx1 = document.getElementById('chartMeta');
+  const ctx2 = document.getElementById('chartColchon');
+  if (!ctx1 || !ctx2) return;
   if (chartMetaObj) chartMetaObj.destroy();
   chartMetaObj = new Chart(ctx1, {
     type: 'doughnut',
@@ -464,13 +466,36 @@ window.setFiltroVentas = (f) => { window.__filtroVentas = f; renderVentas(); };
 window.toggleColapsarCerradas = () => { window.__colapsarCerradas = !window.__colapsarCerradas; renderVentas(); };
 window.irAJornada = (id) => { document.getElementById('jornada-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 
+
+window.fijarMetaTemporada = () => {
+  const inp = document.getElementById('seasonMetaInput');
+  const val = parseDecimalMX(inp?.value);
+  if (!state.tournamentMeta) state.tournamentMeta = { id: 'general-17', name: 'Torneo General', seasonType: 'anual' };
+  state.tournamentMeta.lockedMeta = val > 0 ? val : null;
+  renderVentas();
+  guardarEnNube(true);
+  showToast(val > 0 ? `Meta oficial fijada en ${fmt(val)}.` : 'Meta oficial liberada (usa modelo/JSON).');
+};
+
 function renderVentas() {
   const tMeta = state.tournamentMeta || { name: 'Torneo General', seasonType: 'anual' };
   const isSem = tMeta.seasonType === 'semestral';
   const c = calcAnual(state.anual, state.jornadas);
   const sc = calcSemestral(state.semestral, state.jornadas);
   const v = getVentasStats(state.jornadas);
-  const metaActiva = isSem ? sc.meta : c.faltante;
+  const lockedMeta = Number(state.tournamentMeta?.lockedMeta);
+  const hasLockedMeta = Number.isFinite(lockedMeta) && lockedMeta > 0;
+  const metaActiva = hasLockedMeta ? lockedMeta : (isSem ? sc.meta : c.faltante);
+  const metaInp = document.getElementById('seasonMetaInput');
+  if (metaInp && document.activeElement !== metaInp && hasLockedMeta) {
+    metaInp.value = String(lockedMeta);
+  }
+  const metaStatus = document.getElementById('seasonMetaStatus');
+  if (metaStatus) {
+    metaStatus.textContent = hasLockedMeta
+      ? `Origen: Meta oficial fijada (${fmt(lockedMeta)}) · Independiente de Simular`
+      : `Origen: ${isSem ? 'Modelo Semestral' : 'Modelo Anual (faltante c/playeras)'}`;
+  }
   const bolDispActiva = isSem ? sc.bolDisp : c.bolDisp;
   const rest = Math.max(0, metaActiva - v.acum);
   const bolRest = Math.max(0, bolDispActiva - v.vendidos - v.merma);
