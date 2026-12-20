@@ -1,5 +1,5 @@
-export const APP_VERSION = 'v3.4-layout-fix';
-export const CACHE_VERSION = 'chivabono-pro-v3.4-layout-fix';
+export const APP_VERSION = 'v3.5-clean';
+export const CACHE_VERSION = 'chivabono-pro-v3.5-clean';
 
 export const fmtMXN = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -86,7 +86,8 @@ export function getDefaultState() {
       name: 'Torneo General',
       seasonType: 'anual',
       venue: 'Estadio Akron',
-      mode: 'control_y_prueba'
+      mode: 'control_y_prueba',
+      lockedMeta: null
     },
     simOrigen: 'Futuro',
     anual: { precio: 8182, cant: 4, inf: 11, rend: 50, partidos: 17, asistir: 4, playeras: 3, precioPlay: 1800, descPlay: 20, cons: 750 },

@@ -1,82 +1,70 @@
-export function getUsoPropioJornadas(jornadas = []) {
-  return jornadas.filter(j => (j.items || []).some(it => it.motivo === 'Uso Propio')).length;
+export function calcularModeloAnual(anual = {}, asientosActuales = 0, asientosFuturos = 0, origen = 'Futuro') {
+  const precio = Number(anual.precio) || 0;
+  const cantInput = Number(anual.cant) || 0;
+  const cant = origen === 'Actual' ? (asientosActuales || cantInput) : origen === 'Futuro' ? (asientosFuturos || cantInput) : cantInput;
+  const inf = (Number(anual.inf) || 0) / 100;
+  const rend = (Number(anual.rend) || 0) / 100;
+  const partidos = Math.max(1, Number(anual.partidos) || 17);
+  const asistir = Math.min(partidos, Math.max(0, Number(anual.asistir) || 0));
+  const playeras = Math.max(0, Number(anual.playeras) || 0);
+  const precioPlay = Number(anual.precioPlay) || 0;
+  const descPlay = Math.min(100, Math.max(0, Number(anual.descPlay) || 0)) / 100;
+  const cons = Number(anual.cons) || 750;
+
+  const inversion = precio * cant;
+  const renovacion = inversion * (1 + inf);
+  const ganancia = inversion * rend;
+  const ingresoPlayeras = playeras * precioPlay * (1 - descPlay);
+  const metaTotal = Math.max(0, renovacion + ganancia - ingresoPlayeras);
+
+  const partidosVendibles = Math.max(1, partidos - asistir);
+  const boletosDisponibles = Math.max(1, cant * partidosVendibles);
+  const precioRequerido = metaTotal / boletosDisponibles;
+  const costoBaseBoleto = inversion / Math.max(1, cant * partidos);
+
+  const colchon1 = cons > 0 ? Math.ceil(inversion / cons) : 0;
+  const colchon2 = cons > 0 ? Math.ceil(renovacion / cons) : 0;
+
+  return {
+    cant,
+    inversion,
+    renovacion,
+    ganancia,
+    ingresoPlayeras,
+    metaTotal,
+    boletosDisponibles,
+    precioRequerido,
+    costoBaseBoleto,
+    colchon1,
+    colchon2
+  };
 }
 
-export function calcAnual(anual = {}, jornadas = []) {
-  const a = anual || {};
-  const precio = Number(a.precio) || 0;
-  const cant = Number(a.cant) || 0;
-  const inf = Number(a.inf) || 0;
-  const rend = Number(a.rend) || 0;
-  const partidos = Number(a.partidos) || 0;
-  const asistirBase = Number(a.asistir) || 0;
-  const playeras = Number(a.playeras) || 0;
-  const precioPlay = Number(a.precioPlay) || 0;
-  const descPlay = Number(a.descPlay) || 0;
-  const cons = Number(a.cons) || 1;
+export function calcularModeloSemestral(sem = {}, asientosActuales = 0, origen = 'Actual') {
+  const precio = Number(sem.precio) || 0;
+  const cantInput = Number(sem.cant) || 0;
+  const cant = origen === 'Actual' ? (asientosActuales || cantInput) : cantInput;
+  const inf = (Number(sem.inf) || 0) / 100;
+  const rend = (Number(sem.rend) || 0) / 100;
+  const partidos = Math.max(1, Number(sem.partidos) || 8);
+  const asistir = Math.min(partidos, Math.max(0, Number(sem.asistir) || 0));
 
-  const usoPropioJ = getUsoPropioJornadas(jornadas);
-  const asistirEf = usoPropioJ > 0 ? usoPropioJ : asistirBase;
+  const inversion = precio * cant;
+  const renovacion = inversion * (1 + inf);
+  const ganancia = inversion * rend;
+  const metaTotal = renovacion + ganancia;
 
-  const inv = precio * cant;
-  const renov = inv * (1 + inf / 100);
-  const gan = inv * (rend / 100);
-  const meta = renov + gan;
-  const ingPlay = playeras * (precioPlay * (1 - descPlay / 100));
-  const faltante = meta - ingPlay;
-  const bolDisp = Math.max(1, (partidos - asistirEf) * cant);
-  const precioReq = faltante / bolDisp;
-  const baseBol = partidos > 0 ? precio / partidos : 0;
-  const col1 = Math.floor(bolDisp - ((inv - ingPlay) / cons));
-  const col2 = Math.floor(bolDisp - ((renov - ingPlay) / cons));
+  const partidosVendibles = Math.max(1, partidos - asistir);
+  const boletosDisponibles = Math.max(1, cant * partidosVendibles);
+  const precioRequerido = metaTotal / boletosDisponibles;
 
-  return { inv, renov, gan, meta, ingPlay, faltante, bolDisp, precioReq, baseBol, col1, col2, asistirEf };
-}
-
-export function calcSemestral(semestral = {}, jornadas = []) {
-  const s = semestral || {};
-  const precio = Number(s.precio) || 0;
-  const cant = Number(s.cant) || 0;
-  const inf = Number(s.inf) || 0;
-  const rend = Number(s.rend) || 0;
-  const partidos = Number(s.partidos) || 0;
-  const asistirBase = Number(s.asistir) || 0;
-
-  const usoPropioJ = getUsoPropioJornadas(jornadas);
-  const asistirEf = usoPropioJ > 0 ? usoPropioJ : asistirBase;
-
-  const inv = precio * cant;
-  const renov = inv * (1 + inf / 100);
-  const gan = inv * (rend / 100);
-  const meta = renov + gan;
-  const bolDisp = Math.max(1, (partidos - asistirEf) * Math.max(1, cant));
-  const precioReq = bolDisp > 0 ? meta / bolDisp : 0;
-
-  return { inv, renov, gan, meta, bolDisp, precioReq, asistirEf };
-}
-
-export function getVentasStats(jornadas = []) {
-  let acum = 0, vendidos = 0, merma = 0;
-  for (const j of jornadas) {
-    for (const it of (j.items || [])) {
-      const cant = Number(it.cant) || 0;
-      const precio = Number(it.precio) || 0;
-      if (it.motivo === 'Vendido') {
-        acum += cant * precio;
-        vendidos += cant;
-      } else if (it.motivo === 'Merma') {
-        merma += cant;
-      }
-    }
-  }
-  return { acum, vendidos, merma };
-}
-
-export function evaluarSemaforoMerma(merma = 0, col1 = 0, col2 = 0) {
-  const c1 = Math.max(0, Number(col1) || 0);
-  const c2 = Math.max(0, Number(col2) || 0);
-  const m = Number(merma) || 0;
-  if (m <= c2) return { level: 'verde', label: 'VERDE · Renovación cubierta', col1: c1, col2: c2 };
-  if (m <= c1) return { level: 'ambar', label: 'ÁMBAR · Inversión cubierta', col1: c1, col2: c2 };
-  return { level: 'rojo', label: 'ROJO · Riesgo de pérdida', col1: c1, col2: c2 };
+  return {
+    cant,
+    inversion,
+    renovacion,
+    ganancia,
+    metaTotal,
+    boletosDisponibles,
+    precioRequerido
+  };
 }
