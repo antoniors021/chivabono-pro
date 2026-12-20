@@ -1,7 +1,13 @@
-const CACHE_NAME = 'chivabono-pro-v2.0';
+const CACHE_NAME = 'chivabono-pro-v2.1';
+const ALLOWED_CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'www.gstatic.com'];
+
 self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './manifest.json']).catch(() => {}))
+  );
   self.skipWaiting();
 });
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -9,29 +15,39 @@ self.addEventListener('activate', (event) => {
     ).then(() => clients.claim())
   );
 });
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const reqUrl = new URL(event.request.url);
-  const isHtmlOrSw = reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('/index.html') || reqUrl.pathname.endsWith('/sw.js');
-  if (isHtmlOrSw) {
+  const url = new URL(event.request.url);
+  const sameOrigin = url.origin === self.location.origin;
+  const allowedCdn = ALLOWED_CDN.includes(url.hostname);
+  if (!sameOrigin && !allowedCdn) return;
+
+  const isHtml = sameOrigin && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'));
+  if (isHtml) {
     event.respondWith(
       fetch(new Request(event.request, { cache: 'no-store' }))
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match('./index.html', { ignoreSearch: true }))
     );
     return;
   }
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });
