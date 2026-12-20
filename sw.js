@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chivabono-pro-v1-fix';
+const CACHE_NAME = 'chivabono-pro-v1.1';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
@@ -11,6 +11,20 @@ self.addEventListener('activate', (event) => {
 });
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  const isHtmlOrSw = reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('/index.html') || reqUrl.pathname.endsWith('/sw.js');
+  if (isHtmlOrSw) {
+    event.respondWith(
+      fetch(new Request(event.request, { cache: 'no-store' }))
+        .then((res) => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((res) => {
