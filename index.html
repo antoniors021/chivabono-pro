@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#0B0F17" />
   <link rel="icon" type="image/png" href="./iconos/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>Simulador Chivabono Pro</title>
@@ -11,66 +11,62 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg-page: #090d16;
-      --bg-card: #111827;
-      --bg-soft: #1a2436;
-      --bg-input: #0b1220;
-      --border: #334155;
-      --border-strong: #475569;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-placeholder: #94a3b8;
-      --accent-green: #34d399;
-      --accent-blue: #60a5fa;
-      --accent-amber: #fbbf24;
-      --accent-red: #f87171;
+      --bg-page: #0B0F17;
+      --bg-card: #121826;
+      --bg-soft: #182032;
+      --bg-input: #0D1320;
+      --border: #1F2937;
+      --border-strong: #334155;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-placeholder: #6B7280;
+      --accent: #10B981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-text: #34D399;
+      --header-h: 68px;
     }
     html.modo-claro {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-soft: #f1f5f9;
-      --bg-input: #ffffff;
-      --border: #cbd5e1;
-      --border-strong: #94a3b8;
-      --text-main: #0f172a;
+      --bg-page: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --bg-input: #FFFFFF;
+      --border: #E5E7EB;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
       --text-muted: #475569;
-      --text-placeholder: #64748b;
-      --accent-green: #047857;
-      --accent-blue: #1d4ed8;
-      --accent-amber: #b45309;
-      --accent-red: #b91c1c;
+      --text-placeholder: #64748B;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --accent-text: #047857;
     }
-    html { font-size: 17px; }
-    html.modo-grande { font-size: 19px; }
+    html { font-size: 16px; }
+    html.modo-grande { font-size: 18px; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       overflow-x: hidden;
       font-variant-numeric: tabular-nums;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     }
-    /* Tokens de alto contraste sin depender de !important masivo */
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
     .surface-card { background: var(--bg-card); border-color: var(--border); color: var(--text-main); }
-    .surface-soft { background: var(--bg-soft); border-color: var(--border); color: var(--text-main); }
-    .kpi-actual { background: #0f241c; border-color: #10b981; }
-    .kpi-actual .kpi-label { color: #6ee7b7; }
-    .kpi-actual .kpi-val { color: #ecfdf5; }
-    .kpi-futuro { background: #101f38; border-color: #3b82f6; }
-    .kpi-futuro .kpi-label { color: #93c5fd; }
-    .kpi-futuro .kpi-val { color: #eff6ff; }
-    .kpi-hist { background: #18202c; border-color: #64748b; }
-    .kpi-hist .kpi-label { color: #cbd5e1; }
-    .kpi-hist .kpi-val { color: #ffffff; }
+    .kpi-actual { background: rgba(16, 185, 129, 0.10); border-color: rgba(16, 185, 129, 0.35); }
+    .kpi-actual .kpi-label { color: #6EE7B7; }
+    .kpi-actual .kpi-val { color: #ECFDF5; }
+    .kpi-futuro { background: rgba(59, 130, 246, 0.10); border-color: rgba(59, 130, 246, 0.35); }
+    .kpi-futuro .kpi-label { color: #93C5FD; }
+    .kpi-futuro .kpi-val { color: #EFF6FF; }
+    .kpi-hist { background: var(--bg-soft); border-color: var(--border-strong); }
+    .kpi-hist .kpi-label { color: var(--text-muted); }
+    .kpi-hist .kpi-val { color: var(--text-main); }
 
-    html.modo-claro .kpi-actual { background: #ecfdf5; border-color: #6ee7b7; }
+    html.modo-claro .kpi-actual { background: #ECFDF5; border-color: #A7F3D0; }
     html.modo-claro .kpi-actual .kpi-label { color: #047857; }
-    html.modo-claro .kpi-actual .kpi-val { color: #064e3b; }
-    html.modo-claro .kpi-futuro { background: #eff6ff; border-color: #93c5fd; }
-    html.modo-claro .kpi-futuro .kpi-label { color: #1d4ed8; }
-    html.modo-claro .kpi-futuro .kpi-val { color: #1e3a8a; }
-    html.modo-claro .kpi-hist { background: #f1f5f9; border-color: #cbd5e1; }
-    html.modo-claro .kpi-hist .kpi-label { color: #475569; }
-    html.modo-claro .kpi-hist .kpi-val { color: #0f172a; }
+    html.modo-claro .kpi-actual .kpi-val { color: #064E3B; }
+    html.modo-claro .kpi-futuro { background: #EFF6FF; border-color: #BFDBFE; }
+    html.modo-claro .kpi-futuro .kpi-label { color: #1D4ED8; }
+    html.modo-claro .kpi-futuro .kpi-val { color: #1E3A8A; }
 
     input, select, textarea {
       background: var(--bg-input);
@@ -81,112 +77,73 @@
     }
     input::placeholder, textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
     button { min-height: 44px; max-width: 100%; }
-    input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+
+    header {
+      background: rgba(18, 24, 38, 0.94) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    html.modo-claro header {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0F172A !important;
+    }
+    html.modo-claro header h1, html.modo-claro header button { color: #0F172A; }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #10B981, #059669) !important;
+      color: #06281E !important;
+    }
 
     #bottomNav {
-      background: var(--bg-card);
+      background: rgba(18, 24, 38, 0.96);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      min-height: 70px;
+      min-height: 64px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+    html.modo-claro #bottomNav { background: rgba(255, 255, 255, 0.96); }
     #bottomNav button {
       color: var(--text-muted);
-      min-height: 68px;
-      font-size: 0.8rem;
-      line-height: 1.2;
-      padding: 6px 4px;
-      white-space: nowrap;
+      min-height: 60px;
+      font-size: 0.74rem;
+      padding: 6px 2px;
+      border-top: 2px solid transparent;
+      background: transparent;
     }
     #bottomNav button.tab-active {
-      color: #ffffff;
-      border-top: 4px solid #ef4444;
-      background: #2a1215;
+      color: var(--accent-text);
+      border-top-color: var(--accent);
+      background: var(--accent-soft);
     }
-    html.modo-claro #bottomNav button.tab-active {
-      color: #991b1b;
-      border-top: 4px solid #b91c1c;
-      background: #fef2f2;
-    }
-    html.modo-grande #bottomNav { min-height: 78px; }
-    html.modo-grande #bottomNav button { min-height: 76px; font-size: 0.86rem; }
-    html.modo-grande main { padding-bottom: 5.2rem; }
-    @media (max-width: 640px) {
-      html { font-size: 15.5px; }
-      html.modo-grande { font-size: 17px; }
-      #bottomNav button { font-size: 0.72rem; letter-spacing: -0.02em; padding: 6px 2px; }
-    }
-    .money-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      width: 100%;
-      min-height: 44px;
-      padding: 0 8px;
-      border-radius: 0.75rem;
-      border: 1px solid #fcd34d;
-      background: #fffbeb;
-      color: #0f172a;
-    }
-    .money-wrap .money-sym { font-weight: 800; color: #b45309; font-size: 0.9rem; flex-shrink: 0; }
-    .money-wrap .money-tag { font-weight: 700; color: #92400e; font-size: 0.68rem; flex-shrink: 0; letter-spacing: 0.02em; }
-    .money-wrap input {
-      border: none !important;
-      background: transparent !important;
-      min-height: 40px !important;
-      padding: 4px 2px !important;
-      width: 100%;
-      min-width: 0;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: #0f172a !important;
-      outline: none;
-    }
-  
-  
-    /* v1.1 - Grid limpio, modo nocturno consistente y formato MX sin encimados */
+
     .grid-anual-inputs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.7rem;
       align-items: start;
     }
-    .grid-anual-inputs > div {
-      min-width: 0;
-      overflow: hidden;
-    }
-    .grid-anual-inputs label {
-      display: block;
-      line-height: 1.25;
-      word-break: break-word;
-    }
     @media (max-width: 480px) {
-      .grid-anual-inputs {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .grid-anual-inputs > .col-span-2 {
-        grid-column: span 1 / span 1;
-      }
+      .grid-anual-inputs { grid-template-columns: minmax(0, 1fr); }
+      .grid-anual-inputs > .col-span-2 { grid-column: span 1 / span 1; }
     }
     .money-wrap {
       display: flex;
       align-items: center;
       gap: 6px;
       width: 100%;
-      min-width: 0;
       min-height: 44px;
       padding: 0 10px;
       border-radius: 0.75rem;
-      border: 1px solid #d97706;
-      background-color: #241b08;
-      color: #fef3c7;
-      box-sizing: border-box;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--bg-soft);
+      color: var(--text-main);
     }
-    .money-wrap .money-sym,
-    .money-wrap .money-tag {
-      font-weight: 800;
-      color: #fbbf24;
-      font-size: 0.85rem;
-      flex: 0 0 auto;
-      white-space: nowrap;
+    .money-wrap .money-sym, .money-wrap .money-tag {
+      font-weight: 700;
+      color: var(--accent-text);
+      font-size: 0.82rem;
+      flex-shrink: 0;
     }
     .money-wrap input {
       flex: 1 1 auto;
@@ -194,26 +151,13 @@
       min-width: 0;
       border: 0 !important;
       background: transparent !important;
-      color: #fef3c7 !important;
+      color: var(--text-main) !important;
       font-weight: 700;
-      font-size: 0.95rem;
       min-height: 40px !important;
       padding: 4px 2px !important;
       outline: none;
-      box-shadow: none !important;
     }
-    html.modo-claro .money-wrap {
-      background-color: #fffbeb;
-      border-color: #fcd34d;
-      color: #0f172a;
-    }
-    html.modo-claro .money-wrap .money-sym,
-    html.modo-claro .money-wrap .money-tag {
-      color: #92400e;
-    }
-    html.modo-claro .money-wrap input {
-      color: #0f172a !important;
-    }
+
     html:not(.modo-claro) section .bg-white {
       background-color: var(--bg-card);
       border-color: var(--border);
@@ -225,133 +169,11 @@
       color: var(--text-main);
     }
     html:not(.modo-claro) section .text-slate-900,
-    html:not(.modo-claro) section .text-slate-800 {
-      color: var(--text-main);
-    }
+    html:not(.modo-claro) section .text-slate-800 { color: var(--text-main); }
     html:not(.modo-claro) section .text-slate-700,
     html:not(.modo-claro) section .text-slate-600,
-    html:not(.modo-claro) section .text-slate-500 {
-      color: var(--text-muted);
-    }
-    html:not(.modo-claro) section input:not(.money-wrap input),
-    html:not(.modo-claro) section select,
-    html:not(.modo-claro) section textarea {
-      background-color: var(--bg-input);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-    html:not(.modo-claro) .bg-amber-50 {
-      background-color: #241b08;
-      border-color: #b45309;
-      color: #fef3c7;
-    }
-    html:not(.modo-claro) .bg-red-50 {
-      background-color: #2a1014;
-      border-color: #dc2626;
-      color: #fecaca;
-    }
-    html:not(.modo-claro) .bg-emerald-50 {
-      background-color: #0c241b;
-      border-color: #059669;
-      color: #a7f3d0;
-    }
-    html:not(.modo-claro) .bg-emerald-100 {
-      background-color: #0f3326;
-      border-color: #10b981;
-      color: #d1fae5;
-    }
-    html:not(.modo-claro) #modalExpress > div {
-      background-color: var(--bg-card);
-      border-color: var(--border);
-      color: var(--text-main);
-    }
-    html:not(.modo-claro) #modalExpress .bg-slate-100 {
-      background-color: var(--bg-soft);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
+    html:not(.modo-claro) section .text-slate-500 { color: var(--text-muted); }
 
-    /* v2.0 - UX/UI Móvil Excepcional */
-    :root {
-      --fs-body: 15.5px;
-      --fs-kpi: 1.15rem;
-    }
-    html { font-size: 16px; }
-    html.modo-grande { font-size: 16px; --fs-body: 17.5px; --fs-kpi: 1.35rem; }
-    body { font-size: var(--fs-body); padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
-    header { padding-top: env(safe-area-inset-top, 0px); }
-    header .max-w-5xl { padding-top: 0.55rem; padding-bottom: 0.55rem; }
-    #syncStatus { max-width: 145px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #bottomNav {
-      min-height: 64px;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      background: rgba(17, 24, 39, 0.96);
-      backdrop-filter: blur(10px);
-    }
-    html.modo-claro #bottomNav { background: rgba(255, 255, 255, 0.96); }
-    #bottomNav button {
-      min-height: 60px;
-      font-size: 0.72rem;
-      padding: 6px 2px;
-      border-top: 2px solid transparent !important;
-      background: transparent !important;
-      transition: color 0.15s ease;
-    }
-    #bottomNav button.tab-active {
-      color: #fbbf24 !important;
-      border-top: 2px solid #fbbf24 !important;
-      background: rgba(251, 191, 36, 0.08) !important;
-    }
-    html.modo-claro #bottomNav button.tab-active {
-      color: #b91c1c !important;
-      border-top: 2px solid #b91c1c !important;
-      background: rgba(185, 28, 28, 0.06) !important;
-    }
-    html:not(.modo-claro) .bg-emerald-100 { background-color: #064e3b !important; border-color: #34d399 !important; }
-    html:not(.modo-claro) .bg-emerald-100 .text-emerald-800 { color: #a7f3d0 !important; }
-    html:not(.modo-claro) .bg-emerald-100 .text-emerald-950,
-    html:not(.modo-claro) #kpiMeta { color: #ecfdf5 !important; }
-    html:not(.modo-claro) .bg-emerald-50 .text-emerald-700 { color: #6ee7b7 !important; }
-    html:not(.modo-claro) .bg-emerald-50 .text-emerald-800,
-    html:not(.modo-claro) #kpiGan { color: #d1fae5 !important; }
-    html:not(.modo-claro) .bg-red-50 .text-red-700 { color: #fca5a5 !important; }
-    html:not(.modo-claro) .bg-red-50 .text-red-600 { color: #fecaca !important; }
-    html:not(.modo-claro) .bg-red-50 .text-red-800,
-    html:not(.modo-claro) #kpiPrecioReq { color: #fee2e2 !important; }
-    .grid-asiento-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
-    .grid-asiento-form > * { min-width: 0; }
-    .grid-asiento-form .span-2 { grid-column: span 2 / span 2; }
-    .btn-del-safe {
-      width: 36px; height: 36px; min-height: 36px !important; border-radius: 0.6rem;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(239, 68, 68, 0.12); color: #fca5a5;
-    }
-    html.modo-claro .btn-del-safe { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
-    details.centro-pc > summary {
-      list-style: none; cursor: pointer; display: flex; align-items: center;
-      justify-content: space-between; font-weight: 700; font-size: 0.9rem;
-    }
-    details.centro-pc > summary::-webkit-details-marker { display: none; }
-    .kpi-flujo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-    .kpi-flujo-grid > div {
-      padding: 0.65rem 0.45rem; border-radius: 0.75rem; border: 1px solid var(--border);
-      background: var(--bg-soft); text-align: center; min-width: 0;
-    }
-    .kpi-flujo-grid .lbl { font-size: 0.68rem; color: var(--text-muted); }
-    .kpi-flujo-grid .val { font-size: 0.9rem; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-
-    /* v2.2 - Lectura cómoda móvil + selector de modelo + aviso SW */
-    @media (max-width: 640px) {
-      :root { --fs-body: 16.5px; }
-      html { font-size: 16.5px; }
-      html.modo-grande { font-size: 18px; --fs-body: 18.5px; }
-      input, select, textarea { font-size: 1rem !important; min-height: 46px; }
-      .grid-anual-inputs label { font-size: 0.85rem; }
-      #bottomNav button { font-size: 0.76rem; }
-    }
-    html.modo-grande body { font-size: 18px; }
-    html.modo-grande .text-xs { font-size: 0.82rem; }
     .mode-pill {
       display: inline-flex;
       border-radius: 0.75rem;
@@ -369,36 +191,9 @@
       border: 0;
     }
     .mode-pill button.active {
-      background: #b91c1c;
-      color: #ffffff;
+      background: var(--accent);
+      color: #06281E;
     }
-    #swUpdateBanner {
-      position: fixed;
-      top: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      width: calc(100% - 24px);
-      max-width: 440px;
-    }
-
-
-    /* v2.3 - Semáforo real, filtros de Ventas, accesibilidad y escritorio >=1024px */
-    :focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
-    .semaforo-box {
-      border-radius: 0.9rem;
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .semaforo-dot { width: 12px; height: 12px; border-radius: 9999px; flex-shrink: 0; }
-    .semaforo-verde .semaforo-dot { background: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,0.2); }
-    .semaforo-ambar .semaforo-dot { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245,158,11,0.2); }
-    .semaforo-rojo  .semaforo-dot { background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); }
     .filter-pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .filter-pill {
       min-height: 36px !important;
@@ -411,68 +206,38 @@
       font-weight: 700;
     }
     .filter-pill.active {
-      background: #b91c1c;
-      color: #ffffff;
-      border-color: #ef4444;
-    }
-    @media (min-width: 1024px) {
-      body { padding-bottom: 2.5rem; }
-      #bottomNav { display: none; }
-      #appContainer { padding-left: 220px; }
-      #desktopRail {
-        position: fixed;
-        top: 64px;
-        left: 0;
-        bottom: 0;
-        width: 220px;
-        background: var(--bg-card);
-        border-right: 1px solid var(--border);
-        padding: 1rem 0.75rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-        z-index: 25;
-      }
-      #desktopRail button {
-        width: 100%;
-        text-align: left;
-        padding: 0.65rem 0.85rem;
-        border-radius: 0.75rem;
-        font-weight: 700;
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        background: transparent;
-      }
-      #desktopRail button.rail-active {
-        background: rgba(185, 28, 28, 0.18);
-        color: #ffffff;
-        border: 1px solid rgba(239, 68, 68, 0.45);
-      }
-      html.modo-claro #desktopRail button.rail-active {
-        background: #fef2f2;
-        color: #991b1b;
-        border-color: #fecaca;
-      }
-    }
-    @media (max-width: 1023px) {
-      #desktopRail { display: none; }
+      background: var(--accent);
+      color: #06281E;
+      border-color: var(--accent);
     }
 
+    .semaforo-box {
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .semaforo-dot { width: 10px; height: 10px; border-radius: 9999px; flex-shrink: 0; }
+    .semaforo-verde .semaforo-dot { background: #10B981; }
+    .semaforo-ambar .semaforo-dot { background: #F59E0B; }
+    .semaforo-rojo .semaforo-dot { background: #F43F5E; }
 
-    /* v2.4 - Ergonomía Ventas móvil: Próxima jornada, colapsar cerradas y resumen sticky */
     .ventas-sticky-bar {
       position: sticky;
       top: var(--header-h, 68px);
       z-index: 20;
-      margin-top: 0;
       transition: box-shadow 0.15s ease;
     }
     .ventas-sticky-bar.is-stuck {
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
     .next-match-card {
-      border-left: 4px solid #fbbf24;
+      border-left: 3px solid var(--accent);
       background: var(--bg-card);
       border-color: var(--border);
     }
@@ -487,15 +252,75 @@
       background: var(--bg-soft);
       cursor: pointer;
     }
+    .btn-del-safe {
+      width: 36px; height: 36px; min-height: 36px !important; border-radius: 0.6rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.10); color: #FDA4AF;
+    }
+    .kpi-flujo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .kpi-flujo-grid > div {
+      padding: 0.65rem 0.45rem; border-radius: 0.75rem; border: 1px solid var(--border);
+      background: var(--bg-soft); text-align: center; min-width: 0;
+    }
+    .kpi-flujo-grid .lbl { font-size: 0.68rem; color: var(--text-muted); }
+    .kpi-flujo-grid .val { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+
+    #swUpdateBanner {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 24px);
+      max-width: 440px;
+    }
+
+    @media (min-width: 1024px) {
+      body { padding-bottom: 2.5rem; }
+      #bottomNav { display: none; }
+      #appContainer { padding-left: 220px; }
+      #desktopRail {
+        position: fixed;
+        top: var(--header-h, 68px);
+        left: 0;
+        bottom: 0;
+        width: 220px;
+        background: var(--bg-card);
+        border-right: 1px solid var(--border);
+        padding: 1rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        z-index: 25;
+      }
+      #desktopRail button {
+        width: 100%;
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        background: transparent;
+      }
+      #desktopRail button.rail-active {
+        background: var(--accent-soft);
+        color: var(--accent-text);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+    }
+    @media (max-width: 1023px) {
+      #desktopRail { display: none; }
+    }
 
   </style>
 </head>
 <body class="pb-28 text-slate-800">
 
   <!-- PANTALLA DE LOGIN PRIVADO -->
-  <div id="authScreen" class="fixed inset-0 bg-slate-950 text-white z-50 flex flex-col items-center justify-center p-6">
+  <div id="authScreen" class="fixed inset-0 bg-[#0B0F17] text-white z-50 flex flex-col items-center justify-center p-6">
     <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-5 shadow-2xl">
-      <div class="w-16 h-16 rounded-2xl bg-red-700 mx-auto flex items-center justify-center font-extrabold text-3xl shadow-lg">C</div>
+      <div class="w-16 h-16 rounded-2xl brand-badge mx-auto flex items-center justify-center font-extrabold text-3xl shadow-lg">C</div>
       <div>
         <h1 class="text-2xl font-bold">Chivabono Pro</h1>
         <p class="text-xs text-slate-400 mt-1">Acceso privado sincronizado con Firebase</p>
@@ -513,12 +338,12 @@
     <!-- Header -->
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-5xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center font-bold text-lg shadow shrink-0">C</div>
+        <div class="flex items-center gap-3.1">
+          <div class="w-10 h-10 rounded-xl brand-badge flex items-center justify-center font-bold text-lg shadow shrink-0">C</div>
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v3.0</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v3.1</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400">● En línea</p>
           </div>
@@ -526,23 +351,23 @@
         <div class="flex items-center gap-1.5 shrink-0 relative">
           <button onclick="toggleLetraGrande()" id="btnLetra" title="Agrandar letra" aria-label="Agrandar o reducir letra" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">A+</button>
           <button onclick="abrirExpress()" title="Simulador Express (No afecta tus datos)" aria-label="Abrir Simulador Express" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow">⚡</button>
-          <button onclick="toggleTema()" id="btnTemaDesk" title="Alternar Modo Nocturno / Claro" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">☀️</button>
-          <button onclick="forzarActualizacionApp()" title="Forzar actualización y limpiar caché (v3.0)" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">🔄</button>
-          <button onclick="exportarJSON()" title="Exportar respaldo JSON" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">⬇️</button>
-          <label title="Importar respaldo JSON o Calendario JSON" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer items-center">
+          <button onclick="toggleTema()" id="btnTemaDesk" title="Alternar Modo Nocturno / Claro" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">☀️</button>
+          <button onclick="forzarActualizacionApp()" title="Forzar actualización y limpiar caché (v3.1)" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">🔄</button>
+          <button onclick="exportarJSON()" title="Exportar respaldo JSON" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">⬇️</button>
+          <label title="Importar respaldo JSON o Calendario JSON" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer items-center">
             ⬆️<input type="file" accept=".json" onchange="importarJSON(event)" class="hidden" />
           </label>
-          <button id="btnLogout" title="Cerrar sesión" class="hidden sm:flex px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-red-800 text-sm items-center">🚪</button>
+          <button id="btnLogout" title="Cerrar sesión" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-red-800 text-sm items-center">🚪</button>
           <button onclick="toggleMenuHeader()" title="Más opciones" aria-label="Más opciones" class="sm:hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base">⋮</button>
           <div id="menuHeader" class="hidden sm:hidden absolute right-0 top-12 w-48 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1 z-50 text-sm">
-            <button onclick="toggleTema(); toggleMenuHeader();" id="btnTemaMobile" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2">☀️ Modo Claro</button>
-            <button onclick="toggleMenuHeader(); forzarActualizacionApp();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2">🔄 Forzar actualización</button>
-            <button onclick="exportarJSON(); toggleMenuHeader();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2">⬇️ Exportar JSON</button>
-            <label class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2 cursor-pointer">
+            <button onclick="toggleTema(); toggleMenuHeader();" id="btnTemaMobile" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2">☀️ Modo Claro</button>
+            <button onclick="toggleMenuHeader(); forzarActualizacionApp();" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2">🔄 Forzar actualización</button>
+            <button onclick="exportarJSON(); toggleMenuHeader();" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2">⬇️ Exportar JSON</button>
+            <label class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2 cursor-pointer">
               ⬆️ Importar JSON
               <input type="file" accept=".json" onchange="importarJSON(event); toggleMenuHeader();" class="hidden" />
             </label>
-            <button onclick="toggleMenuHeader(); document.getElementById('btnLogout').click();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-red-900/60 text-red-300 flex items-center gap-2">🚪 Cerrar sesión</button>
+            <button onclick="toggleMenuHeader(); document.getElementById('btnLogout').click();" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-red-900/60 text-red-300 flex items-center gap-2">🚪 Cerrar sesión</button>
           </div>
         </div>
       </div>
@@ -587,27 +412,27 @@
             </div>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 space-y-2.5">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 space-y-3.1">
             <div class="text-sm font-bold text-slate-700">+ Agregar Asiento</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="newZona" type="text" placeholder="Zona (ej. Lat. Sup. Pon.)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="newAsiento" type="text" placeholder="Asiento (ej. I-1)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="newTitular" type="text" placeholder="Cuenta (ej. Selene)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <select id="newTipo" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.1">
+              <input id="newZona" type="text" placeholder="Zona (ej. Lat. Sup. Pon.)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="newAsiento" type="text" placeholder="Asiento (ej. I-1)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="newTitular" type="text" placeholder="Cuenta (ej. Selene)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <select id="newTipo" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white">
                 <option value="Anual">Anual</option>
                 <option value="Semestral">Semestral</option>
               </select>
-              <select id="newEstatus" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white">
+              <select id="newEstatus" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white">
                 <option value="Futuro">Futuro</option>
                 <option value="Actual">Actual</option>
                 <option value="Historico">Histórico</option>
               </select>
-              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
             </div>
-            <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-2.5 rounded-xl">Guardar Asiento</button>
+            <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3.1 rounded-xl">Guardar Asiento</button>
           </div>
 
-          <div id="listaAsientos" class="space-y-2.5"></div>
+          <div id="listaAsientos" class="space-y-3.1"></div>
         </div>
       </section>
 
@@ -645,17 +470,17 @@
 
           <div class="grid-anual-inputs mb-4">
             <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualPrecio" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" /><span class="money-tag">MXN</span></div></div>
-            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div class="playera-field"><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div class="playera-field"><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div class="playera-field"><label class="text-xs font-semibold text-slate-600">Precio Playera</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualPrecioPlay" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" /><span class="money-tag">MXN</span></div></div>
-            <div class="col-span-2 playera-field"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div class="col-span-2 playera-field"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-3.1">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Inversión Inicial</div><div id="kpiInv" class="font-bold text-base text-slate-900">$0.00</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Fondo Renovación</div><div id="kpiRenov" class="font-bold text-base text-slate-900">$0.00</div></div>
             <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><div class="text-xs text-emerald-700">Ganancia Neta Libre</div><div id="kpiGan" class="font-bold text-base text-emerald-800">$0.00</div></div>
@@ -670,8 +495,8 @@
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
           <h3 class="font-bold text-red-800 text-base">⚠️ Escenarios Catastróficos (Colchones)</h3>
-          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-2.5 rounded-xl border border-red-300 bg-red-50 font-bold text-base" inputmode="decimal"></div>
-          <div class="grid grid-cols-2 gap-2.5">
+          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-red-300 bg-red-50 font-bold text-base" inputmode="decimal"></div>
+          <div class="grid grid-cols-2 gap-3.1">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 1 (Inv.)</div><div id="kpiCol1" class="text-xl font-bold text-red-700">0 bol.</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 2 (Renov.)</div><div id="kpiCol2" class="text-xl font-bold text-red-700">0 bol.</div></div>
           </div>
@@ -679,13 +504,13 @@
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
           <h3 class="font-bold text-slate-900 text-base">Modelo Semestral (Piloto Sin Jersey)</h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs text-slate-600">Precio Semestral</label><input id="semPrecio" type="number" step="any" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" inputmode="decimal"></div>
-            <div><label class="text-xs text-slate-600">Abonos</label><input id="semCant" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs text-slate-600">Inflación (%)</label><input id="semInf" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs text-slate-600">Rendimiento (%)</label><input id="semRend" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs text-slate-600">Partidos</label><input id="semPartidos" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs text-slate-600">Estelares a Asistir</label><input id="semAsistir" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+          <div class="grid grid-cols-2 gap-3.1">
+            <div><label class="text-xs text-slate-600">Precio Semestral</label><input id="semPrecio" type="number" step="any" oninput="actualizarSemestral()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" inputmode="decimal"></div>
+            <div><label class="text-xs text-slate-600">Abonos</label><input id="semCant" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Inflación (%)</label><input id="semInf" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Rendimiento (%)</label><input id="semRend" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Partidos</label><input id="semPartidos" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs text-slate-600">Estelares a Asistir</label><input id="semAsistir" type="number" oninput="actualizarSemestral()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
           </div>
           <div class="bg-slate-900 text-white p-3.5 rounded-xl flex justify-between items-center">
             <div><div class="text-xs text-slate-300">Meta: <span id="semMeta" class="font-bold text-white">$0.00</span></div><div class="text-xs text-slate-300">Inversión: <span id="semInv">$0.00</span></div></div>
@@ -755,12 +580,12 @@
           <h2 class="font-bold text-lg text-slate-900">👥 Compradores Frecuentes (CRM)</h2>
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
             </div>
-            <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">+ Registrar Comprador</button>
+            <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-3.1 rounded-xl">+ Registrar Comprador</button>
           </div>
           <div id="listaCrm" class="space-y-2"></div>
         </div>
@@ -773,18 +598,18 @@
             <div><div class="lbl">Saldo Actual</div><div id="fSaldo" class="val text-amber-300">$0.00</div></div>
           </div>
 
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3.1">
             <div class="text-sm font-bold text-slate-700">+ Registrar Movimiento</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="fFecha" type="date" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="fConcepto" type="text" placeholder="Concepto (ej. J1 vs América)" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" />
-              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
-              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-2.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
-              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-2.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.1">
+              <input id="fFecha" type="date" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="fConcepto" type="text" placeholder="Concepto (ej. J1 vs América)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
             </div>
-            <button onclick="agregarFlujo()" class="w-full bg-slate-900 text-white text-sm font-bold py-2.5 rounded-xl">Agregar Movimiento</button>
+            <button onclick="agregarFlujo()" class="w-full bg-slate-900 text-white text-sm font-bold py-3.1 rounded-xl">Agregar Movimiento</button>
           </div>
-          <div id="listaFlujo" class="space-y-2.5"></div>
+          <div id="listaFlujo" class="space-y-3.1"></div>
         </div>
       </section>
 
@@ -817,7 +642,7 @@
           <div id="listaPreciosOficiales" class="space-y-2"></div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5 text-sm text-slate-700">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3.1 text-sm text-slate-700">
           <h2 class="font-bold text-slate-900 text-base">Reglas Logísticas y Boletomóvil</h2>
           <p>• <strong>Zonas objetivo:</strong> T2-04, T2-05, T2-06, T2-45, T2-46 y T2-47 (Lateral Superior Poniente, cero sol vespertino).</p>
           <p>• <strong>Filas:</strong> De la Fila I hacia arriba (protección contra lluvia y viento).</p>
@@ -830,7 +655,7 @@
     </main>
 
     <!-- MODAL: SIMULADOR EXPRESS (AISLADO) -->
-    <div id="modalExpress" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div id="modalExpress" class="hidden fixed inset-0 bg-[#0B0F17]/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
       <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
         <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
           <div><h3 class="font-bold text-base">⚡ Simulador Express</h3><p class="text-xs text-amber-300">Aislado · No guarda ni altera tus datos</p></div>
@@ -841,16 +666,16 @@
             <button onclick="presetExpress('anual')" class="flex-1 text-xs font-bold py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">Preset Anual</button>
             <button onclick="presetExpress('semestral')" class="flex-1 text-xs font-bold py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">Preset Semestral</button>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-semibold text-slate-600">Costo Abono</label><input id="exCosto" type="number" step="0.01" value="8182" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" inputmode="decimal"></div>
-            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="exCant" type="number" value="4" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">% Ganancia</label><input id="exGan" type="number" value="30" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">% Inflación</label><input id="exInf" type="number" value="11" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Partidos a Vender</label><input id="exPartidos" type="number" value="13" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Playeras ($)</label><input id="exPlay" type="number" value="4320" oninput="calcularExpress()" class="w-full mt-1 p-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" inputmode="decimal"></div>
+          <div class="grid grid-cols-2 gap-3.1">
+            <div><label class="text-xs font-semibold text-slate-600">Costo Abono</label><input id="exCosto" type="number" step="0.01" value="8182" oninput="calcularExpress()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" inputmode="decimal"></div>
+            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="exCant" type="number" value="4" oninput="calcularExpress()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">% Ganancia</label><input id="exGan" type="number" value="30" oninput="calcularExpress()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">% Inflación</label><input id="exInf" type="number" value="11" oninput="calcularExpress()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Partidos a Vender</label><input id="exPartidos" type="number" value="13" oninput="calcularExpress()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Playeras ($)</label><input id="exPlay" type="number" value="4320" oninput="calcularExpress()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" inputmode="decimal"></div>
           </div>
-          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2.5">
-            <div class="grid grid-cols-2 gap-2 text-sm border-b border-slate-700 pb-2.5">
+          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-3.1">
+            <div class="grid grid-cols-2 gap-2 text-sm border-b border-slate-700 pb-3.1">
               <div><div class="text-xs text-slate-400">Inversión</div><div id="exResInv" class="font-bold text-white">$0.00</div></div>
               <div><div class="text-xs text-slate-400">Renovación</div><div id="exResRenov" class="font-bold text-slate-200">$0.00</div></div>
               <div><div class="text-xs text-emerald-400">Ganancia Libre</div><div id="exResGan" class="font-bold text-emerald-300">$0.00</div></div>
@@ -868,11 +693,11 @@
     <!-- Navegación Inferior -->
     <nav id="bottomNav" aria-label="Navegación inferior" class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-30 shadow-lg">
       <div class="max-w-5xl mx-auto grid grid-cols-5 text-center font-bold text-slate-500">
-        <button onclick="showTab('asientos')" id="nav-asientos" class="py-2.5 tab-active">💺<br>Asientos</button>
-        <button onclick="showTab('simulador')" id="nav-simulador" class="py-2.5">📊<br>Simular</button>
-        <button onclick="showTab('ventas')" id="nav-ventas" class="py-2.5">🎟️<br>Ventas</button>
-        <button onclick="showTab('flujo')" id="nav-flujo" class="py-2.5">💰<br>Flujo</button>
-        <button onclick="showTab('notas')" id="nav-notas" class="py-2.5">📘<br>Historial</button>
+        <button onclick="showTab('asientos')" id="nav-asientos" class="py-3.1 tab-active">💺<br>Asientos</button>
+        <button onclick="showTab('simulador')" id="nav-simulador" class="py-3.1">📊<br>Simular</button>
+        <button onclick="showTab('ventas')" id="nav-ventas" class="py-3.1">🎟️<br>Ventas</button>
+        <button onclick="showTab('flujo')" id="nav-flujo" class="py-3.1">💰<br>Flujo</button>
+        <button onclick="showTab('notas')" id="nav-notas" class="py-3.1">📘<br>Historial</button>
       </div>
     </nav>
   </div>

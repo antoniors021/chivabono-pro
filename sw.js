@@ -1,10 +1,11 @@
-const CACHE_NAME = 'chivabono-pro-v3.0';
+const CACHE_NAME = 'chivabono-pro-v3.1-obsidian';
 const ALLOWED_CDN = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'www.gstatic.com'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll([
       './', './index.html', './manifest.json',
+      './iconos/icon-192.png', './iconos/icon-512.png', './iconos/icon-maskable-512.png',
       './js/app.js', './js/state.js', './js/calc.js', './js/firebase.js', './js/render/ventas.js'
     ]).catch(() => {}))
   );
