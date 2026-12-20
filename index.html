@@ -11,168 +11,175 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg-page: #0B0F17;
-      --bg-card: #121826;
-      --bg-soft: #182032;
-      --bg-input: #0D1320;
-      --border: #1F2937;
-      --border-strong: #334155;
-      --text-main: #F3F4F6;
-      --text-muted: #9CA3AF;
-      --text-placeholder: #6B7280;
+      --bg-page: #141923;
+      --bg-card: #1C2432;
+      --bg-soft: #253042;
+      --bg-input: #161E2B;
+      --border: #2F3B4E;
+      --border-strong: #475569;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-placeholder: #94A3B8;
       --accent: #10B981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --accent-text: #34D399;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-text: #6EE7B7;
       --header-h: 68px;
     }
     html.modo-claro {
-      --bg-page: #F6F7F9;
+      --bg-page: #F1F5F9;
       --bg-card: #FFFFFF;
-      --bg-soft: #F1F5F9;
+      --bg-soft: #E2E8F0;
       --bg-input: #FFFFFF;
-      --border: #E5E7EB;
-      --border-strong: #CBD5E1;
+      --border: #CBD5E1;
+      --border-strong: #94A3B8;
       --text-main: #0F172A;
-      --text-muted: #475569;
+      --text-muted: #334155;
       --text-placeholder: #64748B;
       --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.10);
+      --accent-soft: rgba(5, 150, 105, 0.12);
       --accent-text: #047857;
     }
-    html { font-size: 16px; }
-    html.modo-grande { font-size: 18px; }
+    html { font-size: 17px; }
+    html.modo-grande { font-size: 19.5px; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       overflow-x: hidden;
       font-variant-numeric: tabular-nums;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
     :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-    .surface-card { background: var(--bg-card); border-color: var(--border); color: var(--text-main); }
-    .kpi-actual { background: rgba(16, 185, 129, 0.10); border-color: rgba(16, 185, 129, 0.35); }
-    .kpi-actual .kpi-label { color: #6EE7B7; }
-    .kpi-actual .kpi-val { color: #ECFDF5; }
-    .kpi-futuro { background: rgba(59, 130, 246, 0.10); border-color: rgba(59, 130, 246, 0.35); }
-    .kpi-futuro .kpi-label { color: #93C5FD; }
-    .kpi-futuro .kpi-val { color: #EFF6FF; }
-    .kpi-hist { background: var(--bg-soft); border-color: var(--border-strong); }
-    .kpi-hist .kpi-label { color: var(--text-muted); }
-    .kpi-hist .kpi-val { color: var(--text-main); }
-
-    html.modo-claro .kpi-actual { background: #ECFDF5; border-color: #A7F3D0; }
-    html.modo-claro .kpi-actual .kpi-label { color: #047857; }
-    html.modo-claro .kpi-actual .kpi-val { color: #064E3B; }
-    html.modo-claro .kpi-futuro { background: #EFF6FF; border-color: #BFDBFE; }
-    html.modo-claro .kpi-futuro .kpi-label { color: #1D4ED8; }
-    html.modo-claro .kpi-futuro .kpi-val { color: #1E3A8A; }
-
-    input, select, textarea {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-      min-height: 44px;
-      max-width: 100%;
-    }
-    input::placeholder, textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
-    button { min-height: 44px; max-width: 100%; }
 
     header {
-      background: rgba(18, 24, 38, 0.94) !important;
+      background: rgba(28, 36, 50, 0.96) !important;
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top, 0px);
     }
     html.modo-claro header {
-      background: rgba(255, 255, 255, 0.94) !important;
+      background: rgba(255, 255, 255, 0.96) !important;
       color: #0F172A !important;
     }
-    html.modo-claro header h1, html.modo-claro header button { color: #0F172A; }
-
     .brand-badge {
       background: linear-gradient(135deg, #10B981, #059669) !important;
-      color: #06281E !important;
+      color: #052E22 !important;
     }
 
-    #bottomNav {
-      background: rgba(18, 24, 38, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      min-height: 64px;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+    /* Fix crítico capturas: inputs nunca amarillo chillón con texto invisible */
+    input, select, textarea {
+      background-color: var(--bg-input) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-strong) !important;
+      min-height: 48px;
+      font-size: 1.02rem !important;
+      max-width: 100%;
     }
-    html.modo-claro #bottomNav { background: rgba(255, 255, 255, 0.96); }
-    #bottomNav button {
-      color: var(--text-muted);
-      min-height: 60px;
-      font-size: 0.74rem;
-      padding: 6px 2px;
-      border-top: 2px solid transparent;
-      background: transparent;
+    input::placeholder, textarea::placeholder { color: var(--text-placeholder) !important; opacity: 1; }
+    button { min-height: 48px; max-width: 100%; }
+
+    .surface-card { background: var(--bg-card); border-color: var(--border); color: var(--text-main); }
+    .kpi-actual { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.45); }
+    .kpi-actual .kpi-label { color: #6EE7B7; }
+    .kpi-actual .kpi-val { color: #ECFDF5; }
+    .kpi-futuro { background: rgba(56, 189, 248, 0.14); border-color: rgba(125, 211, 252, 0.45); }
+    .kpi-futuro .kpi-label { color: #7DD3FC; }
+    .kpi-futuro .kpi-val { color: #F0F9FF; }
+    .kpi-hist { background: var(--bg-soft); border-color: var(--border-strong); }
+    .kpi-hist .kpi-label { color: var(--text-muted); }
+    .kpi-hist .kpi-val { color: var(--text-main); }
+
+    /* Asientos en móvil: 1 boleto por fila, amplio y legible */
+    #listaAsientos {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
     }
-    #bottomNav button.tab-active {
-      color: var(--accent-text);
-      border-top-color: var(--accent);
-      background: var(--accent-soft);
+    @media (min-width: 900px) {
+      #listaAsientos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    /* Simulador: 1 columna en móvil para textos grandes y cómodos */
     .grid-anual-inputs {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
     }
-    @media (max-width: 480px) {
-      .grid-anual-inputs { grid-template-columns: minmax(0, 1fr); }
-      .grid-anual-inputs > .col-span-2 { grid-column: span 1 / span 1; }
+    @media (min-width: 640px) {
+      .grid-anual-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .grid-anual-inputs label {
+      font-size: 0.95rem !important;
+      font-weight: 600;
+      color: var(--text-muted) !important;
     }
     .money-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
-      min-height: 44px;
-      padding: 0 10px;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      min-height: 50px;
+      padding: 0 12px;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(52, 211, 153, 0.5);
       background: var(--bg-soft);
       color: var(--text-main);
     }
     .money-wrap .money-sym, .money-wrap .money-tag {
       font-weight: 700;
       color: var(--accent-text);
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       flex-shrink: 0;
     }
     .money-wrap input {
-      flex: 1 1 auto;
-      width: 100%;
-      min-width: 0;
       border: 0 !important;
       background: transparent !important;
-      color: var(--text-main) !important;
-      font-weight: 700;
-      min-height: 40px !important;
-      padding: 4px 2px !important;
-      outline: none;
+      min-height: 44px !important;
+      font-size: 1.08rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* Ventas: separación clara entre jornadas + sticky más compacto para no tapar media pantalla */
+    .ventas-sticky-bar {
+      position: sticky;
+      top: var(--header-h, 68px);
+      z-index: 20;
+      background: #1C2432 !important;
+      border: 1px solid #3B4B63;
+      padding: 0.85rem 1rem !important;
+    }
+    .ventas-sticky-bar.is-stuck {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    #listaJornadas {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+    }
+    @media (min-width: 960px) {
+      #listaJornadas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    #listaJornadas > div[id^="jornada-"] {
+      border-width: 1.5px !important;
+      border-color: #3B4B63 !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     html:not(.modo-claro) section .bg-white {
-      background-color: var(--bg-card);
-      border-color: var(--border);
-      color: var(--text-main);
+      background-color: var(--bg-card) !important;
+      border-color: var(--border) !important;
+      color: var(--text-main) !important;
     }
     html:not(.modo-claro) section .bg-slate-50 {
-      background-color: var(--bg-soft);
-      border-color: var(--border);
-      color: var(--text-main);
+      background-color: var(--bg-soft) !important;
+      border-color: var(--border) !important;
+      color: var(--text-main) !important;
     }
     html:not(.modo-claro) section .text-slate-900,
-    html:not(.modo-claro) section .text-slate-800 { color: var(--text-main); }
+    html:not(.modo-claro) section .text-slate-800 { color: var(--text-main) !important; }
     html:not(.modo-claro) section .text-slate-700,
     html:not(.modo-claro) section .text-slate-600,
-    html:not(.modo-claro) section .text-slate-500 { color: var(--text-muted); }
+    html:not(.modo-claro) section .text-slate-500 { color: var(--text-muted) !important; }
 
     .mode-pill {
       display: inline-flex;
@@ -182,38 +189,32 @@
       background: var(--bg-soft);
     }
     .mode-pill button {
-      min-height: 36px !important;
-      padding: 0 12px;
-      font-size: 0.8rem;
+      min-height: 38px !important;
+      padding: 0 14px;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-muted);
       background: transparent;
       border: 0;
     }
-    .mode-pill button.active {
-      background: var(--accent);
-      color: #06281E;
-    }
-    .filter-pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .mode-pill button.active { background: var(--accent); color: #052E22; }
+
+    .filter-pill-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .filter-pill {
-      min-height: 36px !important;
-      padding: 0.35rem 0.75rem;
+      min-height: 38px !important;
+      padding: 0.4rem 0.85rem;
       border-radius: 9999px;
       border: 1px solid var(--border-strong);
       background: var(--bg-soft);
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
     }
-    .filter-pill.active {
-      background: var(--accent);
-      color: #06281E;
-      border-color: var(--accent);
-    }
+    .filter-pill.active { background: var(--accent); color: #052E22; border-color: var(--accent); }
 
     .semaforo-box {
       border-radius: 0.9rem;
-      padding: 0.6rem 0.8rem;
+      padding: 0.65rem 0.85rem;
       border: 1px solid var(--border-strong);
       background: var(--bg-soft);
       display: flex;
@@ -226,18 +227,8 @@
     .semaforo-ambar .semaforo-dot { background: #F59E0B; }
     .semaforo-rojo .semaforo-dot { background: #F43F5E; }
 
-    .ventas-sticky-bar {
-      position: sticky;
-      top: var(--header-h, 68px);
-      z-index: 20;
-      transition: box-shadow 0.15s ease;
-    }
-    .ventas-sticky-bar.is-stuck {
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
     .next-match-card {
-      border-left: 3px solid var(--accent);
+      border-left: 4px solid var(--accent);
       background: var(--bg-card);
       border-color: var(--border);
     }
@@ -246,24 +237,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.65rem 0.85rem;
+      padding: 0.75rem 0.95rem;
       border-radius: 0.9rem;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg-soft);
       cursor: pointer;
     }
     .btn-del-safe {
-      width: 36px; height: 36px; min-height: 36px !important; border-radius: 0.6rem;
+      width: 42px; height: 42px; min-height: 42px !important; border-radius: 0.75rem;
       display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.10); color: #FDA4AF;
+      border: 1px solid rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.12); color: #FDA4AF;
     }
-    .kpi-flujo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .kpi-flujo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
     .kpi-flujo-grid > div {
-      padding: 0.65rem 0.45rem; border-radius: 0.75rem; border: 1px solid var(--border);
+      padding: 0.75rem 0.5rem; border-radius: 0.85rem; border: 1px solid var(--border);
       background: var(--bg-soft); text-align: center; min-width: 0;
     }
-    .kpi-flujo-grid .lbl { font-size: 0.68rem; color: var(--text-muted); }
-    .kpi-flujo-grid .val { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+    .kpi-flujo-grid .lbl { font-size: 0.75rem; color: var(--text-muted); }
+    .kpi-flujo-grid .val { font-size: 1rem; font-weight: 700; color: var(--text-main); }
+
+    #bottomNav {
+      background: rgba(28, 36, 50, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      min-height: 68px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html.modo-claro #bottomNav { background: rgba(255, 255, 255, 0.97); }
+    #bottomNav button {
+      color: var(--text-muted);
+      min-height: 64px;
+      font-size: 0.78rem;
+      padding: 6px 2px;
+      border-top: 2px solid transparent;
+      background: transparent;
+    }
+    #bottomNav button.tab-active {
+      color: var(--accent-text);
+      border-top-color: var(--accent);
+      background: var(--accent-soft);
+    }
 
     #swUpdateBanner {
       position: fixed;
@@ -296,10 +309,10 @@
       #desktopRail button {
         width: 100%;
         text-align: left;
-        padding: 0.65rem 0.85rem;
+        padding: 0.7rem 0.9rem;
         border-radius: 0.75rem;
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         color: var(--text-muted);
         background: transparent;
       }
@@ -309,9 +322,7 @@
         border: 1px solid rgba(16, 185, 129, 0.35);
       }
     }
-    @media (max-width: 1023px) {
-      #desktopRail { display: none; }
-    }
+    @media (max-width: 1023px) { #desktopRail { display: none; } }
 
   </style>
 </head>
@@ -343,7 +354,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v3.1</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">v3.2</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400">● En línea</p>
           </div>
@@ -352,7 +363,7 @@
           <button onclick="toggleLetraGrande()" id="btnLetra" title="Agrandar letra" aria-label="Agrandar o reducir letra" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">A+</button>
           <button onclick="abrirExpress()" title="Simulador Express (No afecta tus datos)" aria-label="Abrir Simulador Express" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow">⚡</button>
           <button onclick="toggleTema()" id="btnTemaDesk" title="Alternar Modo Nocturno / Claro" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">☀️</button>
-          <button onclick="forzarActualizacionApp()" title="Forzar actualización y limpiar caché (v3.1)" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">🔄</button>
+          <button onclick="forzarActualizacionApp()" title="Forzar actualización y limpiar caché (v3.2)" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">🔄</button>
           <button onclick="exportarJSON()" title="Exportar respaldo JSON" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">⬇️</button>
           <label title="Importar respaldo JSON o Calendario JSON" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer items-center">
             ⬆️<input type="file" accept=".json" onchange="importarJSON(event)" class="hidden" />
@@ -521,21 +532,24 @@
 
       <!-- TAB 3: VENTAS MULTI-MOTIVO + MERCADO + CLASIFICADOR A/B/C -->
       <section id="tab-ventas" class="hidden space-y-4">
-        <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3 ventas-sticky-bar">
-          <div class="flex flex-wrap justify-between items-start gap-2">
-            <div>
-              <div class="text-xs text-slate-400">Torneo Activo</div>
-              <div id="vTorneoLabel" class="text-sm font-bold text-amber-300">Torneo General · 17 Jornadas</div>
-              <div class="text-xs text-slate-400 mt-1">Restante para Meta</div>
-              <div id="vRestante" class="text-2xl font-bold text-amber-400">$0.00</div>
+        <div class="bg-slate-900 text-white rounded-2xl shadow-sm space-y-2 ventas-sticky-bar">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="vTorneoLabel" class="text-xs font-bold text-emerald-300 truncate">Torneo General · 17 Jornadas</div>
+              <div class="flex items-baseline gap-3 mt-0.5">
+                <div><span class="text-[11px] text-slate-400">Resta </span><span id="vRestante" class="text-lg font-extrabold text-amber-300">$0.00</span></div>
+                <div><span class="text-[11px] text-slate-400">Exigido </span><span id="vNuevoPrecio" class="text-lg font-extrabold text-emerald-400">$0.00</span></div>
+              </div>
             </div>
-            <div class="text-right"><div class="text-xs text-slate-400">Nuevo Precio Exigido</div><div id="vNuevoPrecio" class="text-2xl font-bold text-emerald-400">$0.00</div></div>
+            <div class="text-right text-xs text-slate-300 shrink-0">
+              <div>Restan <strong id="vBolRest">0</strong> bol.</div>
+              <div class="text-slate-400">Merma <strong id="vMerma" class="text-rose-400">0</strong></div>
+            </div>
           </div>
-          <div class="w-full bg-slate-700 rounded-full h-3 overflow-hidden"><div id="vBarra" class="bg-emerald-500 h-3 transition-all" style="width: 0%"></div></div>
-          <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-300">
-            <span>Acum: <strong id="vAcum">$0.00</strong></span>
-            <span>Restan: <strong id="vBolRest">0</strong> bol.</span>
-            <span>Merma: <strong id="vMerma" class="text-red-400">0</strong></span>
+          <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden"><div id="vBarra" class="bg-emerald-500 h-2 transition-all" style="width: 0%"></div></div>
+          <div class="text-[11px] text-slate-400 flex justify-between">
+            <span>Acumulado: <strong id="vAcum" class="text-slate-200">$0.00</strong></span>
+            <span>Scroll para ver jornadas</span>
           </div>
         </div>
 
