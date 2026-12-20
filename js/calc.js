@@ -27,7 +27,11 @@ export function calcAnual(anual = {}, jornadas = []) {
   const inf = (Number(anual.inf) || 0) / 100;
   const rend = (Number(anual.rend) || 0) / 100;
   const partidos = Math.max(1, Number(anual.partidos) || 17);
-  const asistir = Math.min(partidos, Math.max(0, Number(anual.asistir) || 0));
+  const rawAsistir = Math.max(0, Number(anual.asistir) || 0);
+  const maxAsistir = Math.max(0, partidos - 1);
+  const asistirClamped = Math.min(maxAsistir, rawAsistir);
+  const excesoAsistir = rawAsistir > maxAsistir;
+
   const playeras = Math.max(0, Number(anual.playeras) || 0);
   const precioPlay = Number(anual.precioPlay) || 0;
   const descPlay = Math.min(100, Math.max(0, Number(anual.descPlay) || 0)) / 100;
@@ -40,7 +44,7 @@ export function calcAnual(anual = {}, jornadas = []) {
   const meta = renov + gan;
   const faltante = Math.max(0, meta - ingPlay);
 
-  const partidosVendibles = Math.max(1, partidos - asistir);
+  const partidosVendibles = Math.max(1, partidos - asistirClamped);
   const bolDisp = Math.max(1, cant * partidosVendibles);
   const precioReq = faltante / bolDisp;
   const baseBol = inv / Math.max(1, cant * partidos);
@@ -48,7 +52,11 @@ export function calcAnual(anual = {}, jornadas = []) {
   const col1 = cons > 0 ? Math.ceil(inv / cons) : 0;
   const col2 = cons > 0 ? Math.ceil(renov / cons) : 0;
 
-  return { inv, renov, gan, ingPlay, meta, faltante, bolDisp, precioReq, baseBol, col1, col2 };
+  return {
+    inv, renov, gan, ingPlay, meta, faltante,
+    partidosVendibles, bolDisp, precioReq, baseBol, col1, col2,
+    asistirClamped, maxAsistir, excesoAsistir
+  };
 }
 
 export function calcSemestral(sem = {}, jornadas = []) {
@@ -57,18 +65,25 @@ export function calcSemestral(sem = {}, jornadas = []) {
   const inf = (Number(sem.inf) || 0) / 100;
   const rend = (Number(sem.rend) || 0) / 100;
   const partidos = Math.max(1, Number(sem.partidos) || 8);
-  const asistir = Math.min(partidos, Math.max(0, Number(sem.asistir) || 0));
+  const rawAsistir = Math.max(0, Number(sem.asistir) || 0);
+  const maxAsistir = Math.max(0, partidos - 1);
+  const asistirClamped = Math.min(maxAsistir, rawAsistir);
+  const excesoAsistir = rawAsistir > maxAsistir;
 
   const inv = precio * cant;
   const renov = inv * (1 + inf);
   const gan = inv * rend;
   const meta = renov + gan;
 
-  const partidosVendibles = Math.max(1, partidos - asistir);
+  const partidosVendibles = Math.max(1, partidos - asistirClamped);
   const bolDisp = Math.max(1, cant * partidosVendibles);
   const precioReq = meta / bolDisp;
 
-  return { inv, renov, gan, meta, bolDisp, precioReq };
+  return {
+    inv, renov, gan, meta,
+    partidosVendibles, bolDisp, precioReq,
+    asistirClamped, maxAsistir, excesoAsistir
+  };
 }
 
 export function evaluarSemaforoMerma(merma = 0, col1 = 0, col2 = 0) {

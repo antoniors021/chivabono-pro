@@ -393,6 +393,16 @@ function renderSimulador() {
   kpiInv.textContent = fmt(c.inv); kpiRenov.textContent = fmt(c.renov); kpiGan.textContent = fmt(c.gan);
   kpiMeta.textContent = fmt(c.meta); kpiPlay.textContent = `${fmt(c.ingPlay)} · Base: ${fmt(c.baseBol)}`;
   kpiPrecioReq.textContent = fmt(c.precioReq); kpiBolDisp.textContent = `${c.bolDisp} boletos disponibles`;
+  const avisoAsistir = document.getElementById('avisoAsistirSim');
+  if (avisoAsistir) {
+    if (c.excesoAsistir) {
+      avisoAsistir.textContent = `Tope aplicado: Estelares (${state.anual.asistir}) limitado a ${c.maxAsistir} para conservar al menos 1 partido vendible.`;
+      avisoAsistir.classList.remove('hidden');
+    } else {
+      avisoAsistir.textContent = '';
+      avisoAsistir.classList.add('hidden');
+    }
+  }
   kpiCol1.textContent = `${c.col1} bol.`; kpiCol2.textContent = `${c.col2} bol.`;
 
   const s = state.semestral;
@@ -467,6 +477,42 @@ window.toggleColapsarCerradas = () => { window.__colapsarCerradas = !window.__co
 window.irAJornada = (id) => { document.getElementById('jornada-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 
 
+
+window.actualizarParametrosTemporada = () => {
+  if (!state.tournamentMeta) state.tournamentMeta = { id: 'general-17', name: 'Torneo General', seasonType: 'anual' };
+  const metaVal = parseDecimalMX(document.getElementById('seasonMetaInput')?.value);
+  const cantVal = Math.max(0, Math.floor(parseDecimalMX(document.getElementById('seasonCantInput')?.value)));
+  const partVal = Math.max(0, Math.floor(parseDecimalMX(document.getElementById('seasonPartidosInput')?.value)));
+  const rawAsist = Math.max(0, Math.floor(parseDecimalMX(document.getElementById('seasonAsistirInput')?.value)));
+
+  state.tournamentMeta.lockedMeta = metaVal > 0 ? metaVal : null;
+  state.tournamentMeta.overrideCant = cantVal > 0 ? cantVal : null;
+  state.tournamentMeta.overridePartidos = partVal > 0 ? partVal : null;
+  if (partVal > 0) {
+    const maxA = Math.max(0, partVal - 1);
+    state.tournamentMeta.overrideAsistir = Math.min(maxA, rawAsist);
+  } else {
+    state.tournamentMeta.overrideAsistir = rawAsist > 0 ? rawAsist : null;
+  }
+  renderVentas();
+  guardarEnNube();
+};
+
+window.limpiarOverrideTemporada = () => {
+  if (!state.tournamentMeta) return;
+  state.tournamentMeta.lockedMeta = null;
+  state.tournamentMeta.overrideCant = null;
+  state.tournamentMeta.overridePartidos = null;
+  state.tournamentMeta.overrideAsistir = null;
+  ['seasonMetaInput', 'seasonCantInput', 'seasonPartidosInput', 'seasonAsistirInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  renderVentas();
+  guardarEnNube(true);
+  showToast('Parámetros de temporada restablecidos al JSON / modelo.');
+};
+
 window.fijarMetaTemporada = () => {
   const inp = document.getElementById('seasonMetaInput');
   const val = parseDecimalMX(inp?.value);
@@ -496,9 +542,31 @@ function renderVentas() {
       ? `Origen: Meta oficial fijada (${fmt(lockedMeta)}) · Independiente de Simular`
       : `Origen: ${isSem ? 'Modelo Semestral' : 'Modelo Anual (faltante c/playeras)'}`;
   }
-  const bolDispActiva = isSem ? sc.bolDisp : c.bolDisp;
+  const baseCant = isSem ? (Number(state.semestral.cant) || 2) : (Number(state.anual.cant) || 4);
+  const basePart = isSem ? (Number(state.semestral.partidos) || state.jornadas.length || 8) : (Number(state.anual.partidos) || state.jornadas.length || 17);
+  const baseAsist = isSem ? (Number(state.semestral.asistir) || 0) : (Number(state.anual.asistir) || 0);
+
+  const cantActiva = Number(state.tournamentMeta?.overrideCant) > 0 ? Number(state.tournamentMeta.overrideCant) : baseCant;
+  const partActiva = Number(state.tournamentMeta?.overridePartidos) > 0 ? Number(state.tournamentMeta.overridePartidos) : basePart;
+  const maxAsistTemp = Math.max(0, partActiva - 1);
+  const asistRawTemp = state.tournamentMeta?.overrideAsistir != null ? Number(state.tournamentMeta.overrideAsistir) : baseAsist;
+  const asistActiva = Math.min(maxAsistTemp, Math.max(0, asistRawTemp));
+
+  const bolDispActiva = Math.max(1, cantActiva * Math.max(1, partActiva - asistActiva));
   const rest = Math.max(0, metaActiva - v.acum);
   const bolRest = Math.max(0, bolDispActiva - v.vendidos - v.merma);
+
+  const cantInp = document.getElementById('seasonCantInput');
+  if (cantInp && document.activeElement !== cantInp) cantInp.value = String(cantActiva);
+  const partInp = document.getElementById('seasonPartidosInput');
+  if (partInp && document.activeElement !== partInp) partInp.value = String(partActiva);
+  const asistInp = document.getElementById('seasonAsistirInput');
+  if (asistInp && document.activeElement !== asistInp) asistInp.value = String(asistActiva);
+
+  const hasAnyOverride = hasLockedMeta || state.tournamentMeta?.overrideCant != null || state.tournamentMeta?.overridePartidos != null || state.tournamentMeta?.overrideAsistir != null;
+  if (metaStatus && hasAnyOverride) {
+    metaStatus.textContent = `Origen: Personalizado (${fmt(metaActiva)} · ${cantActiva} abonos · ${Math.max(1, partActiva - asistActiva)} partidos vendibles) · Independiente de Simular`;
+  }
   const nuevoPrecio = bolRest > 0 ? rest / bolRest : 0;
   const pct = metaActiva > 0 ? Math.min(100, (v.acum / metaActiva) * 100) : 0;
 
