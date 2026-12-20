@@ -1,5 +1,5 @@
-export const APP_VERSION = 'v3.0';
-export const CACHE_VERSION = 'chivabono-pro-v3.0';
+export const APP_VERSION = 'v3.1-obsidian';
+export const CACHE_VERSION = 'chivabono-pro-v3.1-obsidian';
 
 export const fmtMXN = new Intl.NumberFormat('es-MX', {
   style: 'currency',
