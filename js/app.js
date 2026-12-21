@@ -538,12 +538,6 @@ window.cambiarModeloVentas = (tipo) => {
   const bSem = document.getElementById('btnVentasModeSemestral');
   if (bAnual) { bAnual.classList.toggle('active', !isSemNow); bAnual.setAttribute('aria-selected', String(!isSemNow)); }
   if (bSem) { bSem.classList.toggle('active', isSemNow); bSem.setAttribute('aria-selected', String(isSemNow)); }
-  const pb = document.getElementById('ventasPlayerasBox');
-  if (pb) {
-    pb.classList.toggle('hidden', isSemNow);
-    pb.setAttribute('data-ventas-hidden', isSemNow ? '1' : '0');
-    pb.style.cssText = isSemNow ? 'display:none !important;' : 'display:block !important;';
-  }
   renderVentas();
   guardarEnNube();
 };
@@ -667,6 +661,40 @@ window.fijarMetaTemporada = () => {
   guardarEnNube(true);
   showToast(val > 0 ? `Meta oficial fijada en ${fmt(val)}.` : 'Meta oficial liberada (usa modelo/JSON).');
 };
+
+
+function syncVentasPlayerasBox(isSem, incPlay, pCantRaw, pPrecRaw, pDescRaw, ingPlayVentas) {
+  const playBox = document.getElementById('ventasPlayerasBox');
+  const playFields = document.getElementById('ventasPlayerasFields');
+  const playChk = document.getElementById('seasonIncludePlayerasInput');
+  const playCantInp = document.getElementById('seasonPlayerasInput');
+  const playPrecInp = document.getElementById('seasonPrecioPlayInput');
+  const playDescInp = document.getElementById('seasonDescPlayInput');
+  const playRes = document.getElementById('ventasPlayerasResumen');
+  const playFormula = document.getElementById('ventasPlayerasFormula');
+
+  if (playBox) {
+    playBox.classList.toggle('hidden', isSem);
+    playBox.style.display = isSem ? 'none' : 'block';
+    playBox.querySelectorAll('input, select, textarea').forEach(inp => { inp.disabled = isSem; });
+  }
+  if (playChk && document.activeElement !== playChk) playChk.checked = !isSem && incPlay;
+  const showFields = !isSem && incPlay;
+  if (playFields) {
+    playFields.classList.toggle('hidden', !showFields);
+    playFields.style.display = showFields ? 'grid' : 'none';
+  }
+  if (playFormula) {
+    playFormula.classList.toggle('hidden', isSem);
+    playFormula.textContent = `${Number(pCantRaw) || 0} × ${fmt(Number(pPrecRaw) || 0)} × (1 - ${Number(pDescRaw) || 0}%) = ${fmt(ingPlayVentas)}`;
+  }
+  if (playCantInp && document.activeElement !== playCantInp) playCantInp.value = String(pCantRaw ?? 0);
+  if (playPrecInp && document.activeElement !== playPrecInp) playPrecInp.value = String(pPrecRaw ?? 0);
+  if (playDescInp && document.activeElement !== playDescInp) playDescInp.value = String(pDescRaw ?? 0);
+  if (playRes) {
+    playRes.textContent = showFields ? `Descontado: -${fmt(ingPlayVentas)}` : `Disponible: ${fmt(ingPlayVentas)}`;
+  }
+}
 
 function renderVentas() {
   const tMeta = state.tournamentMeta || { name: 'Torneo General', seasonType: 'anual' };
