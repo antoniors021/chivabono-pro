@@ -607,7 +607,7 @@
     }
   
     
-    /* Fix v4.2.4: ocultamiento estricto de playeras en Semestral y chip de superavit */
+    /* Fix v4.2.5: ocultamiento estricto de playeras en Semestral y chip de superavit */
     #tab-ventas #ventasPlayerasBox.hidden,
     #tab-ventas #ventasPlayerasBox[hidden],
     #tab-ventas #ventasPlayerasBox[data-ventas-hidden="1"],
@@ -617,7 +617,7 @@
       visibility: hidden !important;
     }
   
-    /* Fix v4.2.4: contencion estricta en escritorio para evitar desborde bajo el rail */
+    /* Fix v4.2.5: contencion estricta en escritorio para evitar desborde bajo el rail */
     @media (min-width: 1024px) {
       #appContainer {
         padding-left: 240px !important;
@@ -634,7 +634,7 @@
       }
     }
   
-    /* Fix v4.2.4: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
+    /* Fix v4.2.5: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
     #tab-asientos .bg-slate-50 { padding: 1rem !important; }
     #tab-asientos .bg-slate-50 > button { margin-top: 0.65rem !important; }
     #listaAsientos > div { padding: 1rem 1.1rem !important; }
@@ -678,7 +678,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.4</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.5</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
@@ -752,11 +752,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.1">
               <div class="space-y-1.5">
                 <select id="newZona" onchange="onCambiarZonaAsiento(this.value)" aria-label="Zona" class="w-full text-sm p-3.1 rounded-xl border border-slate-300 bg-white">
-                  <option value="Lateral Superior">Lateral Superior</option>
-                  <option value="Lat. Sup. Poniente (T2-05)">Lat. Sup. Poniente (T2-05)</option>
-                  <option value="Lateral Sup. Poniente">Lateral Sup. Poniente</option>
-                  <option value="Cabecera Superior">Cabecera Superior</option>
-                  <option value="Cabecera Inferior">Cabecera Inferior</option>
+                  <option value="Lateral Superior Poniente">Lateral Superior Poniente</option>
+                  <option value="Lateral Superior Oriente">Lateral Superior Oriente</option>
+                  <option value="Cabecera Superior Norte">Cabecera Superior Norte</option>
+                  <option value="Cabecera Superior Sur">Cabecera Superior Sur</option>
+                  <option value="Lateral Inferior Poniente">Lateral Inferior Poniente</option>
+                  <option value="Lateral Inferior Oriente">Lateral Inferior Oriente</option>
+                  <option value="Cabecera Inferior Norte">Cabecera Inferior Norte</option>
+                  <option value="Cabecera Inferior Sur">Cabecera Inferior Sur</option>
                   <option value="__custom__">Otra zona (escribir)...</option>
                 </select>
                 <input id="newZonaCustom" type="text" placeholder="Especifica la zona..." class="hidden w-full text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
