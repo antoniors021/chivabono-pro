@@ -317,8 +317,7 @@ function sincronizarDesdeAsientos() {
     const sumCosto = lista.reduce((s, a) => s + Number(a.costo || 0), 0);
     const avgCosto = Math.round((sumCosto / lista.length) * 100) / 100;
     const todosSem = lista.every(a => String(a.tipo).toLowerCase() === 'semestral');
-    if (!state.tournamentMeta) state.tournamentMeta = { id: 'general', name: 'Torneo General', seasonType: 'anual' };
-    state.tournamentMeta.seasonType = todosSem ? 'semestral' : 'anual';
+    if (!state.tournamentMeta) state.tournamentMeta = { id: 'general', name: 'Torneo General', seasonType: 'anual', cycleHalf: 'ANUAL', cycleKey: '2026-S2-ANUAL' };
     if (todosSem) { state.semestral.cant = lista.length; state.semestral.precio = avgCosto; }
     else { state.anual.cant = lista.length; state.anual.precio = avgCosto; }
   }
@@ -455,7 +454,10 @@ window.confirmarImportarCalendario = () => {
   if (!pendingCalendarImport) return;
   window.exportarJSON();
   const t = pendingCalendarImport.tournament || {};
-  state.tournamentMeta = { id: t.id || `torneo-${Date.now()}`, name: t.name || 'Torneo Importado', seasonType: t.seasonType || 'semestral', venue: t.venue || 'Estadio Akron', mode: t.mode || 'asistencia_y_prueba' };
+  const impType = t.seasonType || 'semestral';
+  const impHalf = derivarCycleHalf(pendingCalendarImport.matches?.[0]?.date || '', impType === 'anual' ? 'ANUAL' : 'S1');
+  const impKey = construirCycleKey(impType, impHalf, pendingCalendarImport.matches?.[0]?.date || '');
+  state.tournamentMeta = { id: impKey, cycleKey: impKey, cycleHalf: impHalf, name: t.name || 'Torneo Importado', seasonType: impType, venue: t.venue || 'Estadio Akron', mode: t.mode || 'asistencia_y_prueba', lockedMeta: null, overrideCant: null, overridePartidos: null, overrideAsistir: null };
   const cantBase = (t.seasonType === 'semestral') ? (state.semestral.cant || 2) : (state.anual.cant || 2);
   state.jornadas = pendingCalendarImport.matches.map((m, idx) => {
     const jLabel = m.jornada || `J${idx + 1}`;
@@ -477,6 +479,89 @@ window.irAJornada = (id) => { document.getElementById('jornada-' + id)?.scrollIn
 
 
 
+
+function derivarCycleHalf(dateStr = '', fallback = 'ANUAL') {
+  const m = String(dateStr || '').match(/^\d{4}-(\d{2})-\d{2}/);
+  if (!m) return fallback;
+  const mes = Number(m[1]);
+  if (mes >= 1 && mes <= 6) return 'S1';
+  if (mes >= 7 && mes <= 12) return 'S2';
+  return fallback;
+}
+
+function construirCycleKey(seasonType = 'anual', cycleHalf = 'ANUAL', dateStr = '') {
+  const yearMatch = String(dateStr || '').match(/^(\d{4})-/);
+  const year = yearMatch ? yearMatch[1] : String(new Date().getFullYear());
+  if (seasonType === 'anual' || cycleHalf === 'ANUAL') {
+    const nextYear = String(Number(year) + 1).slice(-2);
+    return `${year}-${nextYear}-ANUAL`;
+  }
+  const half = (cycleHalf === 'S1' || cycleHalf === 'S2') ? cycleHalf : derivarCycleHalf(dateStr, 'S1');
+  return `${year}-${half}`;
+}
+
+window.cambiarModeloVentas = (tipo) => {
+  if (!state.tournamentMeta) state.tournamentMeta = { id: 'general-17', name: 'Torneo General', seasonType: 'anual', cycleHalf: 'ANUAL', cycleKey: '2026-S2-ANUAL' };
+  state.tournamentMeta.seasonType = tipo === 'semestral' ? 'semestral' : 'anual';
+  if (state.tournamentMeta.seasonType === 'anual') state.tournamentMeta.cycleHalf = 'ANUAL';
+  else if (state.tournamentMeta.cycleHalf === 'ANUAL') state.tournamentMeta.cycleHalf = 'S1';
+  state.tournamentMeta.cycleKey = construirCycleKey(state.tournamentMeta.seasonType, state.tournamentMeta.cycleHalf, state.jornadas?.[0]?.date || '');
+  renderVentas();
+  guardarEnNube();
+};
+
+window.agregarLiguillaPartido = () => {
+  const fase = document.getElementById('ligFaseInput')?.value.trim() || 'Fase Final';
+  const rival = document.getElementById('ligRivalInput')?.value.trim() || 'Rival Liguilla';
+  const cant = Math.max(1, Number(document.getElementById('ligCantInput')?.value) || 1);
+  const costo = parseDecimalMX(document.getElementById('ligCostoInput')?.value);
+  const motivo = document.getElementById('ligMotivoInput')?.value || 'Vendido';
+  const venta = motivo === 'Vendido' ? parseDecimalMX(document.getElementById('ligVentaInput')?.value) : 0;
+  if (!Array.isArray(state.liguilla)) state.liguilla = [];
+  const cycleKey = state.tournamentMeta?.cycleKey || '2027-S1';
+  state.liguilla.unshift({ id: Date.now(), cycleKey, fase, rival, cant, costo, motivo, venta, createdAt: new Date().toISOString() });
+  ['ligFaseInput', 'ligRivalInput', 'ligCantInput', 'ligCostoInput', 'ligVentaInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  renderLiguilla();
+  guardarEnNube();
+};
+
+window.borrarLiguillaPartido = (id) => {
+  state.liguilla = (state.liguilla || []).filter(x => x.id !== id);
+  renderLiguilla();
+  guardarEnNube();
+};
+
+function renderLiguilla() {
+  const list = state.liguilla || [];
+  let inv = 0, ing = 0;
+  for (const x of list) { inv += Number(x.costo) || 0; ing += Number(x.venta) || 0; }
+  const neto = ing - inv;
+  const badge = document.getElementById('liguillaResumenBadge');
+  if (badge) badge.textContent = `Inv: ${fmt(inv)} · Ing: ${fmt(ing)} · Neto: ${fmt(neto)}`;
+  const host = document.getElementById('listaLiguilla');
+  if (!host) return;
+  host.innerHTML = list.length ? list.map(x => `
+    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+      <div>
+        <div class="font-bold text-sm text-slate-900">${escapeHtml(x.fase)} · ${escapeHtml(x.rival)} <span class="text-slate-400 font-normal">(${escapeHtml(x.cycleKey || '')})</span></div>
+        <div class="text-slate-500">${x.cant} bol. · ${escapeHtml(x.motivo)} · Costo: ${fmt(x.costo)} · Venta: ${fmt(x.venta)}</div>
+      </div>
+      <button type="button" onclick="borrarLiguillaPartido(${x.id})" class="text-rose-400 px-2 min-h-0">✕</button>
+    </div>
+  `).join('') : '<div class="text-xs text-slate-400 text-center py-2">Sin partidos de Liguilla registrados.</div>';
+}
+
+window.cerrarCicloAHistorico = () => {
+  if (!confirm('¿Consolidar este ciclo en el Histórico de Mercado y descargar respaldo JSON?')) return;
+  for (const j of (state.jornadas || [])) registrarEnHistoricoMercado(j);
+  window.exportarJSON();
+  window.exportarHistoricoMercadoJSON();
+  showToast('Ciclo consolidado en histórico y respaldado en JSON.');
+};
+
 window.actualizarParametrosTemporada = () => {
   if (!state.tournamentMeta) state.tournamentMeta = { id: 'general-17', name: 'Torneo General', seasonType: 'anual' };
   const metaVal = parseDecimalMX(document.getElementById('seasonMetaInput')?.value);
@@ -484,6 +569,11 @@ window.actualizarParametrosTemporada = () => {
   const partVal = Math.max(0, Math.floor(parseDecimalMX(document.getElementById('seasonPartidosInput')?.value)));
   const rawAsist = Math.max(0, Math.floor(parseDecimalMX(document.getElementById('seasonAsistirInput')?.value)));
 
+  const displayName = document.getElementById('seasonDisplayNameInput')?.value.trim();
+  const cycleHalf = document.getElementById('seasonCycleHalfInput')?.value || 'ANUAL';
+  if (displayName) state.tournamentMeta.name = displayName;
+  state.tournamentMeta.cycleHalf = cycleHalf;
+  state.tournamentMeta.cycleKey = construirCycleKey(state.tournamentMeta.seasonType || 'anual', cycleHalf, state.jornadas?.[0]?.date || '');
   state.tournamentMeta.lockedMeta = metaVal > 0 ? metaVal : null;
   state.tournamentMeta.overrideCant = cantVal > 0 ? cantVal : null;
   state.tournamentMeta.overridePartidos = partVal > 0 ? partVal : null;
