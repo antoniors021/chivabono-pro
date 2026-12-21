@@ -607,7 +607,7 @@
     }
   
     
-    /* Fix v4.2.0: ocultamiento estricto de playeras en Semestral y chip de superavit */
+    /* Fix v4.2.1: ocultamiento estricto de playeras en Semestral y chip de superavit */
     #tab-ventas #ventasPlayerasBox.hidden,
     #tab-ventas #ventasPlayerasBox[hidden],
     #tab-ventas #ventasPlayerasBox[data-ventas-hidden="1"],
@@ -615,6 +615,23 @@
     #tab-ventas #ventasPlayerasFields[hidden] {
       display: none !important;
       visibility: hidden !important;
+    }
+  
+    /* Fix v4.2.1: contencion estricta en escritorio para evitar desborde bajo el rail */
+    @media (min-width: 1024px) {
+      #appContainer {
+        padding-left: 240px !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+      }
+      #appContainer > main,
+      #appContainer section[id^="tab-"],
+      #appContainer section[id^="tab-"] > div {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+      }
     }
   </style>
 </head>
@@ -646,7 +663,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.0</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.1</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
@@ -818,7 +835,7 @@
             </div>
             <div class="text-right text-xs text-slate-300 shrink-0 space-y-0.5">
               <div>Restan <strong id="vBolRest">0</strong> bol.</div>
-              <div class="text-slate-400">No vendidos / Merma <strong id="vMerma" class="text-rose-400">0</strong> · <span id="vUsoPropio" class="text-sky-300">Uso 0</span></div>
+              <div class="text-slate-400">Merma <strong id="vMerma" class="text-rose-400">0</strong> · <span id="vCortesia" class="text-amber-300">Cortesía 0</span> · <span id="vUsoPropio" class="text-sky-300">Uso 0</span></div>
             </div>
           </div>
           <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden"><div id="vBarra" class="bg-emerald-500 h-2 transition-all" style="width: 0%"></div></div>
@@ -828,19 +845,7 @@
             <span>Scroll para ver jornadas</span>
           </div>
         </div>
-            </div>
-            <div class="text-right text-xs text-slate-300 shrink-0">
-              <div>Restan <strong id="vBolRest">0</strong> bol.</div>
-              <div class="text-slate-400">Merma <strong id="vMerma" class="text-rose-400">0</strong></div>
-            </div>
-          </div>
-          <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden"><div id="vBarra" class="bg-emerald-500 h-2 transition-all" style="width: 0%"></div></div>
-          <div class="text-[11px] text-slate-400 flex flex-wrap justify-between gap-2">
-            <span>Acumulado: <strong id="vAcum" class="text-slate-200">$0.00</strong></span>
-            <span id="vSuperavit" class="hidden text-emerald-300 font-bold"></span>
-            <span>Scroll para ver jornadas</span>
-          </div>
-        </div>
+
 
         <!-- Parámetros Oficiales de Temporada (Fuente de verdad en Ventas) -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
