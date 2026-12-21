@@ -749,12 +749,22 @@ function renderVentas() {
   const pPrecRaw = state.tournamentMeta?.overridePrecioPlay ?? state.anual?.precioPlay ?? 0;
   const pDescRaw = state.tournamentMeta?.overrideDescPlay ?? state.anual?.descPlay ?? 0;
   const ingPlayVentas = !isSem ? (Number(pCantRaw) || 0) * (Number(pPrecRaw) || 0) * (1 - Math.min(100, Math.max(0, Number(pDescRaw) || 0)) / 100) : 0;
-  const metaAnualBase = hasLockedMeta ? lockedMeta : c.meta;
-  const metaAnualVentas = Math.max(0, metaAnualBase - (incPlay ? ingPlayVentas : 0));
-  const metaActiva = isSem ? sc.meta : metaAnualVentas;
+  const nameInp = document.getElementById('seasonDisplayNameInput');
+  if (nameInp && document.activeElement !== nameInp) {
+    nameInp.value = tMeta.name || '';
+  }
+  const halfSel = document.getElementById('seasonCycleHalfInput');
+  if (halfSel && document.activeElement !== halfSel) {
+    halfSel.value = tMeta.cycleHalf || (isSem ? 'S1' : 'ANUAL');
+  }
+
+  const metaBase = hasLockedMeta ? lockedMeta : (isSem ? sc.meta : c.meta);
+  const metaActiva = isSem
+    ? Math.max(0, metaBase)
+    : Math.max(0, metaBase - (incPlay ? ingPlayVentas : 0));
   const metaInp = document.getElementById('seasonMetaInput');
-  if (metaInp && document.activeElement !== metaInp && hasLockedMeta) {
-    metaInp.value = String(lockedMeta);
+  if (metaInp && document.activeElement !== metaInp) {
+    metaInp.value = hasLockedMeta ? String(lockedMeta) : String(Number(metaActiva.toFixed(2)));
   }
   const metaStatus = document.getElementById('seasonMetaStatus');
   if (metaStatus) {
