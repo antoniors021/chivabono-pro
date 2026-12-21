@@ -305,7 +305,10 @@ window.migrarFuturos = () => {
 };
 window.cambiarOrigenSimulador = () => { state.simOrigen = simOrigen.value; sincronizarDesdeAsientos(); renderAll(); guardarEnNube(); };
 window.cambiarTipoModelo = (tipo) => {
-  state.simSeasonType = tipo === 'semestral' ? 'semestral' : 'anual';
+  const isSemNow = tipo === 'semestral';
+  state.simSeasonType = isSemNow ? 'semestral' : 'anual';
+  document.getElementById('btnModeAnual')?.classList.toggle('active', !isSemNow);
+  document.getElementById('btnModeSemestral')?.classList.toggle('active', isSemNow);
   renderSimulador();
   guardarEnNube();
 };
@@ -503,7 +506,10 @@ function construirCycleKey(seasonType = 'anual', cycleHalf = 'ANUAL', dateStr = 
 
 window.cambiarModeloVentas = (tipo) => {
   if (!state.tournamentMeta) state.tournamentMeta = { id: 'general-17', name: 'Torneo General', seasonType: 'anual', cycleHalf: 'ANUAL', cycleKey: '2026-S2-ANUAL' };
-  state.tournamentMeta.seasonType = tipo === 'semestral' ? 'semestral' : 'anual';
+  const isSemNow = tipo === 'semestral';
+  state.tournamentMeta.seasonType = isSemNow ? 'semestral' : 'anual';
+  document.getElementById('btnVentasModeAnual')?.classList.toggle('active', !isSemNow);
+  document.getElementById('btnVentasModeSemestral')?.classList.toggle('active', isSemNow);
   if (state.tournamentMeta.seasonType === 'anual') state.tournamentMeta.cycleHalf = 'ANUAL';
   else if (state.tournamentMeta.cycleHalf === 'ANUAL') state.tournamentMeta.cycleHalf = 'S1';
   state.tournamentMeta.cycleKey = construirCycleKey(state.tournamentMeta.seasonType, state.tournamentMeta.cycleHalf, state.jornadas?.[0]?.date || '');
