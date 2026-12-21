@@ -607,7 +607,7 @@
     }
   
     
-    /* Fix v4.2.8: ocultamiento estricto de playeras en Semestral y chip de superavit */
+    /* Fix v4.2.9: ocultamiento estricto de playeras en Semestral y chip de superavit */
     #tab-ventas #ventasPlayerasBox.hidden,
     #tab-ventas #ventasPlayerasBox[hidden],
     #tab-ventas #ventasPlayerasBox[data-ventas-hidden="1"],
@@ -617,7 +617,7 @@
       visibility: hidden !important;
     }
   
-    /* Fix v4.2.8: contencion estricta en escritorio para evitar desborde bajo el rail */
+    /* Fix v4.2.9: contencion estricta en escritorio para evitar desborde bajo el rail */
     @media (min-width: 1024px) {
       #appContainer {
         padding-left: 240px !important;
@@ -634,7 +634,7 @@
       }
     }
   
-    /* Fix v4.2.8: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
+    /* Fix v4.2.9: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
     #tab-asientos .bg-slate-50 { padding: 1rem !important; }
     #tab-asientos .bg-slate-50 > button { margin-top: 0.65rem !important; }
     #listaAsientos > div { padding: 1rem 1.1rem !important; }
@@ -678,7 +678,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.8</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.9</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
@@ -686,23 +686,23 @@
         <div class="flex items-center gap-1.5 shrink-0 relative">
           <button onclick="toggleLetraGrande()" id="btnLetra" title="Agrandar letra" aria-label="Agrandar o reducir letra" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">A+</button>
           
-          <button onclick="toggleTema()" id="btnTemaDesk" title="Alternar Modo Nocturno / Claro" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">☀️</button>
-          <button onclick="forzarActualizacionApp()" title="Forzar actualización y limpiar caché (v3.5)" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">🔄</button>
-          <button onclick="exportarJSON()" title="Exportar respaldo JSON" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">⬇️</button>
-          <label title="Importar respaldo JSON o Calendario JSON" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer items-center">
+          <button onclick="toggleTema()" id="btnTemaDesk" title="Alternar Modo Nocturno / Claro" class="hidden sm:flex px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">☀️</button>
+          <button onclick="forzarActualizacionApp()" title="Forzar actualización y limpiar caché (v3.5)" class="hidden sm:flex px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">🔄</button>
+          <button onclick="exportarJSON()" title="Exportar respaldo JSON" class="hidden sm:flex px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm items-center">⬇️</button>
+          <label title="Importar respaldo JSON o Calendario JSON" class="hidden sm:flex px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm cursor-pointer items-center">
             ⬆️<input type="file" accept=".json" onchange="importarJSON(event)" class="hidden" />
           </label>
-          <button id="btnLogout" title="Cerrar sesión" class="hidden sm:flex px-3.1 py-2 rounded-xl bg-slate-800 hover:bg-red-800 text-sm items-center">🚪</button>
+          <button id="btnLogout" title="Cerrar sesión" class="hidden sm:flex px-3 py-2 rounded-xl bg-slate-800 hover:bg-red-800 text-sm items-center">🚪</button>
           <button onclick="toggleMenuHeader()" title="Más opciones" aria-label="Más opciones" class="sm:hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base">⋮</button>
           <div id="menuHeader" class="hidden sm:hidden absolute right-0 top-12 w-48 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1 z-50 text-sm">
-            <button onclick="toggleTema(); toggleMenuHeader();" id="btnTemaMobile" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2">☀️ Modo Claro</button>
-            <button onclick="toggleMenuHeader(); forzarActualizacionApp();" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2">🔄 Forzar actualización</button>
-            <button onclick="exportarJSON(); toggleMenuHeader();" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2">⬇️ Exportar JSON</button>
-            <label class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-slate-800 flex items-center gap-2 cursor-pointer">
+            <button onclick="toggleTema(); toggleMenuHeader();" id="btnTemaMobile" class="w-full text-left px-3 py-3 rounded-xl hover:bg-slate-800 flex items-center gap-2">☀️ Modo Claro</button>
+            <button onclick="toggleMenuHeader(); forzarActualizacionApp();" class="w-full text-left px-3 py-3 rounded-xl hover:bg-slate-800 flex items-center gap-2">🔄 Forzar actualización</button>
+            <button onclick="exportarJSON(); toggleMenuHeader();" class="w-full text-left px-3 py-3 rounded-xl hover:bg-slate-800 flex items-center gap-2">⬇️ Exportar JSON</button>
+            <label class="w-full text-left px-3 py-3 rounded-xl hover:bg-slate-800 flex items-center gap-2 cursor-pointer">
               ⬆️ Importar JSON
               <input type="file" accept=".json" onchange="importarJSON(event); toggleMenuHeader();" class="hidden" />
             </label>
-            <button onclick="toggleMenuHeader(); document.getElementById('btnLogout').click();" class="w-full text-left px-3 py-3.1 rounded-xl hover:bg-red-900/60 text-red-300 flex items-center gap-2">🚪 Cerrar sesión</button>
+            <button onclick="toggleMenuHeader(); document.getElementById('btnLogout').click();" class="w-full text-left px-3 py-3 rounded-xl hover:bg-red-900/60 text-red-300 flex items-center gap-2">🚪 Cerrar sesión</button>
           </div>
         </div>
       </div>
@@ -747,11 +747,11 @@
             </div>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 space-y-3.1">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 space-y-3">
             <div class="text-sm font-bold text-slate-700">+ Agregar Asiento</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="space-y-1.5">
-                <select id="newZona" onchange="onCambiarZonaAsiento(this.value)" aria-label="Zona" class="w-full text-sm p-3.1 rounded-xl border border-slate-300 bg-white">
+                <select id="newZona" onchange="onCambiarZonaAsiento(this.value)" aria-label="Zona" class="w-full text-sm p-3.5 rounded-xl border border-slate-300 bg-white">
                   <option value="Lateral Superior Poniente">Lateral Superior Poniente</option>
                   <option value="Lateral Superior Oriente">Lateral Superior Oriente</option>
                   <option value="Cabecera Superior Norte">Cabecera Superior Norte</option>
@@ -762,25 +762,25 @@
                   <option value="Cabecera Inferior Sur">Cabecera Inferior Sur</option>
                   <option value="__custom__">Otra zona (escribir)...</option>
                 </select>
-                <input id="newZonaCustom" type="text" placeholder="Especifica la zona..." class="hidden w-full text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
+                <input id="newZonaCustom" type="text" placeholder="Especifica la zona..." class="hidden w-full text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
               </div>
-              <input id="newAsiento" type="text" placeholder="Asiento (ej. I-1)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <input id="newTitular" type="text" placeholder="Cuenta (ej. Selene)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <select id="newTipo" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white">
+              <input id="newAsiento" type="text" placeholder="Asiento (ej. I-1)" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="newTitular" type="text" placeholder="Cuenta (ej. Selene)" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <select id="newTipo" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white">
                 <option value="Anual">Anual</option>
                 <option value="Semestral">Semestral</option>
               </select>
-              <select id="newEstatus" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white">
+              <select id="newEstatus" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white">
                 <option value="Futuro">Futuro</option>
                 <option value="Actual">Actual</option>
                 <option value="Historico">Histórico</option>
               </select>
-              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="newCosto" type="number" step="0.01" placeholder="Costo MXN" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
             </div>
-            <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3.1 rounded-xl">Guardar Asiento</button>
+            <button onclick="agregarAsiento()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3 rounded-xl">Guardar Asiento</button>
           </div>
 
-          <div id="listaAsientos" class="space-y-3.1"></div>
+          <div id="listaAsientos" class="space-y-3"></div>
         </div>
       </section>
 
@@ -814,17 +814,17 @@
 
           <div class="grid-anual-inputs mb-4">
             <div><label class="text-xs font-semibold text-slate-600">Precio Abono Anual</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualPrecio" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" /><span class="money-tag">MXN</span></div></div>
-            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" min="0" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
-            <div class="playera-field"><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Cantidad Abonos</label><input id="anualCant" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Inflación (%)</label><input id="anualInf" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Rendimiento (%)</label><input id="anualRend" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Partidos Regular</label><input id="anualPartidos" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div><label class="text-xs font-semibold text-slate-600">Estelares (Asistir)</label><input id="anualAsistir" type="number" min="0" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div class="playera-field"><label class="text-xs font-semibold text-slate-600">Playeras a Vender</label><input id="anualPlayeras" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
             <div class="playera-field"><label class="text-xs font-semibold text-slate-600">Precio Playera</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualPrecioPlay" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" /><span class="money-tag">MXN</span></div></div>
-            <div class="col-span-2 playera-field"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
+            <div class="col-span-2 playera-field"><label class="text-xs font-semibold text-slate-600">Descuento Reventa Playera (%)</label><input id="anualDescPlay" type="number" oninput="actualizarAnual()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" /></div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3.1">
+          <div class="grid grid-cols-2 gap-3.5">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Inversión Inicial</div><div id="kpiInv" class="font-bold text-base text-slate-900">$0.00</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Fondo Renovación</div><div id="kpiRenov" class="font-bold text-base text-slate-900">$0.00</div></div>
             <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><div class="text-xs text-emerald-700">Ganancia Neta Libre</div><div id="kpiGan" class="font-bold text-base text-emerald-800">$0.00</div></div>
@@ -840,7 +840,7 @@
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
           <h3 class="font-bold text-red-800 text-base">⚠️ Escenarios Catastróficos (Colchones)</h3>
           <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualCons" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" class="w-full font-bold text-base" /><span class="money-tag">MXN</span></div></div>
-          <div class="grid grid-cols-2 gap-3.1">
+          <div class="grid grid-cols-2 gap-3.5">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 1 (Inv.)</div><div id="kpiCol1" class="text-xl font-bold text-red-700">0 bol.</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 2 (Renov.)</div><div id="kpiCol2" class="text-xl font-bold text-red-700">0 bol.</div></div>
           </div>
@@ -889,11 +889,11 @@
           <div class="grid-anual-inputs">
             <div>
               <label class="text-xs font-semibold text-slate-600">Nombre visible del ciclo</label>
-              <input id="seasonDisplayNameInput" type="text" placeholder="Ej. Clausura 2027" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.1 rounded-xl border border-slate-300 bg-white font-semibold text-base" />
+              <input id="seasonDisplayNameInput" type="text" placeholder="Ej. Clausura 2027" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-base" />
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">Ventana canónica (S1 Ene-Jun / S2 Jul-Dic)</label>
-              <select id="seasonCycleHalfInput" onchange="actualizarParametrosTemporada()" class="w-full mt-1 p-3.1 rounded-xl border border-slate-300 bg-white font-semibold text-base">
+              <select id="seasonCycleHalfInput" onchange="actualizarParametrosTemporada()" class="w-full mt-1 p-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-base">
                 <option value="S1">S1 · Enero – Junio</option>
                 <option value="S2">S2 · Julio – Diciembre</option>
                 <option value="ANUAL">ANUAL · Ciclo completo (S1 + S2)</option>
@@ -905,15 +905,15 @@
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">Abonos de Temporada</label>
-              <input id="seasonCantInput" type="number" min="1" step="1" placeholder="Ej. 2" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" />
+              <input id="seasonCantInput" type="number" min="1" step="1" placeholder="Ej. 2" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" />
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">Partidos de Temporada</label>
-              <input id="seasonPartidosInput" type="number" min="1" step="1" placeholder="Ej. 8" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" />
+              <input id="seasonPartidosInput" type="number" min="1" step="1" placeholder="Ej. 8" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" />
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">Estelares a Asistir (Tope: Partidos - 1)</label>
-              <input id="seasonAsistirInput" type="number" min="0" step="1" placeholder="Ej. 2" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.1 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" />
+              <input id="seasonAsistirInput" type="number" min="0" step="1" placeholder="Ej. 2" oninput="actualizarParametrosTemporada()" class="w-full mt-1 p-3.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-base" />
             </div>
           </div>
           <div id="ventasPlayerasBox" class="rounded-xl border border-emerald-500/30 bg-slate-50 p-3 space-y-2.5">
@@ -1021,12 +1021,12 @@
           <h2 class="font-bold text-lg text-slate-900">👥 Compradores Frecuentes (CRM)</h2>
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="crmNombre" type="text" placeholder="Nombre del comprador" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmContacto" type="text" placeholder="WhatsApp / Correo Boletomóvil" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmPartido" type="text" placeholder="Jornada / Rival (ej. J3 Tigres)" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="crmMonto" type="number" step="0.01" placeholder="Monto MXN" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
             </div>
-            <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-3.1 rounded-xl">+ Registrar Comprador</button>
+            <button onclick="agregarComprador()" class="w-full bg-slate-900 text-white text-sm font-bold py-3 rounded-xl">+ Registrar Comprador</button>
           </div>
           <div id="listaCrm" class="space-y-2"></div>
         </div>
@@ -1039,18 +1039,18 @@
             <div><div class="lbl">Saldo Actual</div><div id="fSaldo" class="val text-amber-300">$0.00</div></div>
           </div>
 
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3.1">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3">
             <div class="text-sm font-bold text-slate-700">+ Registrar Movimiento</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.1">
-              <input id="fFecha" type="date" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <input id="fConcepto" type="text" placeholder="Concepto (ej. J1 vs América)" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" />
-              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
-              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
-              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-3.1 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input id="fFecha" type="date" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fConcepto" type="text" placeholder="Concepto (ej. J1 vs América)" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" />
+              <input id="fIngreso" type="number" step="0.01" placeholder="Depósito MXN" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="fRendimiento" type="number" step="0.01" placeholder="Rendimiento MXN" class="text-sm p-3.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
+              <input id="fRetiro" type="number" step="0.01" placeholder="Retiro MXN" class="sm:col-span-2 text-sm p-3.5 rounded-xl border border-slate-300 bg-white" inputmode="decimal">
             </div>
-            <button onclick="agregarFlujo()" class="w-full bg-slate-900 text-white text-sm font-bold py-3.1 rounded-xl">Agregar Movimiento</button>
+            <button onclick="agregarFlujo()" class="w-full bg-slate-900 text-white text-sm font-bold py-3 rounded-xl">Agregar Movimiento</button>
           </div>
-          <div id="listaFlujo" class="space-y-3.1"></div>
+          <div id="listaFlujo" class="space-y-3"></div>
         </div>
       </section>
 
@@ -1115,11 +1115,11 @@
     <!-- Navegación Inferior -->
     <nav id="bottomNav" aria-label="Navegación inferior" class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-30 shadow-lg">
       <div class="max-w-5xl mx-auto grid grid-cols-5 text-center font-bold text-slate-500">
-        <button onclick="showTab('asientos')" id="nav-asientos" class="py-3.1 tab-active">💺<br>Asientos</button>
-        <button onclick="showTab('simulador')" id="nav-simulador" class="py-3.1">📊<br>Simular</button>
-        <button onclick="showTab('ventas')" id="nav-ventas" class="py-3.1">🎟️<br>Ventas</button>
-        <button onclick="showTab('flujo')" id="nav-flujo" class="py-3.1">💰<br>Flujo</button>
-        <button onclick="showTab('notas')" id="nav-notas" class="py-3.1">📘<br>Historial</button>
+        <button onclick="showTab('asientos')" id="nav-asientos" class="py-3 tab-active">💺<br>Asientos</button>
+        <button onclick="showTab('simulador')" id="nav-simulador" class="py-3">📊<br>Simular</button>
+        <button onclick="showTab('ventas')" id="nav-ventas" class="py-3">🎟️<br>Ventas</button>
+        <button onclick="showTab('flujo')" id="nav-flujo" class="py-3">💰<br>Flujo</button>
+        <button onclick="showTab('notas')" id="nav-notas" class="py-3">📘<br>Historial</button>
       </div>
     </nav>
   </div>
