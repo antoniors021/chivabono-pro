@@ -607,7 +607,7 @@
     }
   
     
-    /* Fix v4.2.6: ocultamiento estricto de playeras en Semestral y chip de superavit */
+    /* Fix v4.2.8: ocultamiento estricto de playeras en Semestral y chip de superavit */
     #tab-ventas #ventasPlayerasBox.hidden,
     #tab-ventas #ventasPlayerasBox[hidden],
     #tab-ventas #ventasPlayerasBox[data-ventas-hidden="1"],
@@ -617,7 +617,7 @@
       visibility: hidden !important;
     }
   
-    /* Fix v4.2.6: contencion estricta en escritorio para evitar desborde bajo el rail */
+    /* Fix v4.2.8: contencion estricta en escritorio para evitar desborde bajo el rail */
     @media (min-width: 1024px) {
       #appContainer {
         padding-left: 240px !important;
@@ -634,7 +634,7 @@
       }
     }
   
-    /* Fix v4.2.6: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
+    /* Fix v4.2.8: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
     #tab-asientos .bg-slate-50 { padding: 1rem !important; }
     #tab-asientos .bg-slate-50 > button { margin-top: 0.65rem !important; }
     #listaAsientos > div { padding: 1rem 1.1rem !important; }
@@ -678,7 +678,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.6</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.8</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
@@ -794,7 +794,6 @@
               <span id="semaforoDetalle" class="text-[11px] text-slate-400"></span>
             </div>
           </div>
-          <p class="text-xs text-slate-400">Vista compacta: se retiraron las gráficas para priorizar lectura y simulación.</p>
         </div>
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
@@ -902,7 +901,7 @@
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">Meta Oficial Temporada (MXN)</label>
-              <div class="money-wrap mt-1"><span class="money-sym">$</span><input id="seasonMetaInput" type="number" step="0.01" placeholder="Ej. 11459.70" oninput="actualizarParametrosTemporada()" class="w-full font-bold text-base" inputmode="decimal" /><span class="money-tag">MXN</span></div>
+              <div class="money-wrap mt-1"><span class="money-sym">$</span><input id="seasonMetaInput" type="text" inputmode="decimal" placeholder="Ej. 11,459.70" oninput="actualizarParametrosTemporada()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this); actualizarParametrosTemporada();" class="w-full font-bold text-base" /><span class="money-tag">MXN</span></div>
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">Abonos de Temporada</label>
