@@ -550,6 +550,14 @@ window.cambiarModeloVentas = (tipo) => {
   const bSem = document.getElementById('btnVentasModeSemestral');
   if (bAnual) { bAnual.classList.toggle('active', !isSemNow); bAnual.setAttribute('aria-selected', String(!isSemNow)); }
   if (bSem) { bSem.classList.toggle('active', isSemNow); bSem.setAttribute('aria-selected', String(isSemNow)); }
+  syncVentasPlayerasBox(
+    isSemNow,
+    Boolean(state.tournamentMeta?.includePlayeras),
+    state.tournamentMeta?.overridePlayeras ?? state.anual?.playeras ?? 0,
+    state.tournamentMeta?.overridePrecioPlay ?? state.anual?.precioPlay ?? 0,
+    state.tournamentMeta?.overrideDescPlay ?? state.anual?.descPlay ?? 0,
+    0
+  );
   renderVentas();
   guardarEnNube();
 };
@@ -803,6 +811,7 @@ function renderVentas() {
   if (cntEl) cntEl.textContent = `${jornadasFiltradas.length} de ${state.jornadas.length}`;
   const maxBolCard = isSem ? (state.semestral.cant || 2) : (state.anual.cant || 4);
   listaJornadas.innerHTML = jornadasFiltradas.map(j => renderJornadaCard(j, { maxBolCard, colapsarCerradas, filtroVentas })).join('');
+  syncVentasPlayerasBox(isSem, incPlay, pCantRaw, pPrecRaw, pDescRaw, ingPlayVentas);
 }
 
 window.cambiarRival = (id, val) => { const j = state.jornadas.find(x => x.id === id); if (j) { j.rival = val; registrarEnHistoricoMercado(j); } guardarEnNube(); };
@@ -919,6 +928,7 @@ function syncHeaderOffset() {
 window.addEventListener('resize', syncHeaderOffset);
 window.addEventListener('scroll', syncHeaderOffset, { passive: true });
 
+window.renderVentas = renderVentas;
 function renderAll() {
   renderAsientos(); renderSimulador(); renderVentas(); renderCrm(); renderFlujo(); renderHistorial(); syncHeaderOffset();
 }
