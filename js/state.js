@@ -1,5 +1,5 @@
-export const APP_VERSION = 'v4.2.1';
-export const CACHE_VERSION = 'chivabono-pro-v4.2.1';
+export const APP_VERSION = 'v4.2.3';
+export const CACHE_VERSION = 'chivabono-pro-v4.2.3';
 
 export const fmtMXN = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -116,12 +116,29 @@ export function getDefaultState() {
     crm: [],
     flujo: [],
     histAnual: [{ temp: '2026/2027', inv: 32728, renov: 36328.08, ing: 52692.08 }],
+    reglasLogisticas: [
+      'Zonas objetivo: T2-04, T2-05, T2-06, T2-45, T2-46 y T2-47 (Lateral Superior Poniente, cero sol vespertino).',
+      'Filas: De la Fila I hacia arriba (protección contra lluvia y viento).',
+      'Plan B (Sin sol): Cabecera Superior Norte (T2-08 a T2-19).',
+      'Boletomóvil: Límite 4 abonos por cuenta. Precio definido libre de comisión (Boletomóvil suma comisión e IVA al comprador); liquidación 72 h hábiles tras el evento.',
+      'Regla anti-fraude: Nunca transferir en Boletomóvil hasta ver el SPEI liquidado en cuenta.'
+    ],
     preciosOficiales: [
-      { ciclo: '2023/2024', precio: 5885 },
-      { ciclo: '2024/2025', precio: 6530 },
-      { ciclo: '2025/2026', precio: 6630 },
-      { ciclo: '2026/2027', precio: 7365 },
-      { ciclo: '2027/2028', precio: 8181.48 }
+      { ciclo: '2023/2024', zona: 'Cabecera Superior', precio: 4985, estimado: false },
+      { ciclo: '2024/2025', zona: 'Cabecera Superior', precio: 5520, estimado: false },
+      { ciclo: '2025/2026', zona: 'Cabecera Superior', precio: 5620, estimado: false },
+      { ciclo: '2026/2027', zona: 'Cabecera Superior', precio: 6320, estimado: false },
+      { ciclo: '2027/2028', zona: 'Cabecera Superior', precio: 7107.19, estimado: true },
+      { ciclo: '2023/2024', zona: 'Lateral Superior', precio: 5885, estimado: false },
+      { ciclo: '2024/2025', zona: 'Lateral Superior', precio: 6530, estimado: false },
+      { ciclo: '2025/2026', zona: 'Lateral Superior', precio: 6630, estimado: false },
+      { ciclo: '2026/2027', zona: 'Lateral Superior', precio: 7365, estimado: false },
+      { ciclo: '2027/2028', zona: 'Lateral Superior', precio: 8181.48, estimado: true },
+      { ciclo: '2023/2024', zona: 'Cabecera Inferior', precio: 6985, estimado: false },
+      { ciclo: '2024/2025', zona: 'Cabecera Inferior', precio: 7690, estimado: false },
+      { ciclo: '2025/2026', zona: 'Cabecera Inferior', precio: 8100, estimado: false },
+      { ciclo: '2026/2027', zona: 'Cabecera Inferior', precio: 8920, estimado: false },
+      { ciclo: '2027/2028', zona: 'Cabecera Inferior', precio: 9823.01, estimado: true }
     ]
   };
 }
@@ -139,6 +156,15 @@ export function deepMergeState(def, loaded) {
   merged.crm = Array.isArray(loaded.crm) ? loaded.crm : [];
   merged.flujo = Array.isArray(loaded.flujo) ? loaded.flujo : [];
   merged.histAnual = Array.isArray(loaded.histAnual) ? loaded.histAnual : def.histAnual;
-  merged.preciosOficiales = Array.isArray(loaded.preciosOficiales) ? loaded.preciosOficiales : def.preciosOficiales;
+  if (Array.isArray(loaded.preciosOficiales) && loaded.preciosOficiales.length > 0) {
+    merged.preciosOficiales = loaded.preciosOficiales.map(p => ({
+      ciclo: String(p.ciclo || ''),
+      zona: String(p.zona || 'Lateral Superior'),
+      precio: Number(p.precio) || 0,
+      estimado: Boolean(p.estimado || p.ciclo === '2027/2028')
+    }));
+  } else {
+    merged.preciosOficiales = def.preciosOficiales;
+  }
   return merged;
 }
