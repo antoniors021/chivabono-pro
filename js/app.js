@@ -404,7 +404,7 @@ window.formatMoneyMXInput = (el) => {
 window.unformatMoneyMXInput = (el) => {
   if (!el) return;
   const raw = el.dataset.rawValue ?? String(parseDecimalMX(el.value));
-  el.value = raw === '0' && el.value === '' ? '' : String(parseDecimalMX(el.value));
+  const parsed = parseDecimalMX(el.value); el.value = parsed === 0 && raw === '0' ? '' : String(parsed);
 };
 
 function renderSimulador() {
@@ -764,7 +764,9 @@ function renderVentas() {
     : Math.max(0, metaBase - (incPlay ? ingPlayVentas : 0));
   const metaInp = document.getElementById('seasonMetaInput');
   if (metaInp && document.activeElement !== metaInp) {
-    metaInp.value = hasLockedMeta ? String(lockedMeta) : String(Number(metaActiva.toFixed(2)));
+    const valToShow = hasLockedMeta ? Number(lockedMeta) : Number(metaActiva || 0);
+    metaInp.dataset.rawValue = String(valToShow);
+    metaInp.value = new Intl.NumberFormat('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(valToShow);
   }
   const metaStatus = document.getElementById('seasonMetaStatus');
   if (metaStatus) {
@@ -848,6 +850,16 @@ function renderVentas() {
   if (cntEl) cntEl.textContent = `${jornadasFiltradas.length} de ${state.jornadas.length}`;
   const maxBolCard = isSem ? (state.semestral.cant || 2) : (state.anual.cant || 4);
   listaJornadas.innerHTML = jornadasFiltradas.map(j => renderJornadaCard(j, { maxBolCard, colapsarCerradas, filtroVentas })).join('');
+  const bVentasAnual = document.getElementById('btnVentasModeAnual');
+  const bVentasSem = document.getElementById('btnVentasModeSemestral');
+  if (bVentasAnual) {
+    bVentasAnual.classList.toggle('active', !isSem);
+    bVentasAnual.setAttribute('aria-selected', String(!isSem));
+  }
+  if (bVentasSem) {
+    bVentasSem.classList.toggle('active', isSem);
+    bVentasSem.setAttribute('aria-selected', String(isSem));
+  }
   syncVentasPlayerasBox(isSem, incPlay, pCantRaw, pPrecRaw, pDescRaw, ingPlayVentas);
 }
 
