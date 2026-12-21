@@ -1,5 +1,5 @@
-export const APP_VERSION = 'v3.5-clean';
-export const CACHE_VERSION = 'chivabono-pro-v3.5-clean';
+export const APP_VERSION = 'v3.6.0';
+export const CACHE_VERSION = 'chivabono-pro-v3.6.0';
 
 export const fmtMXN = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -87,7 +87,12 @@ export function getDefaultState() {
       seasonType: 'anual',
       venue: 'Estadio Akron',
       mode: 'control_y_prueba',
-      lockedMeta: null
+      lockedMeta: null,
+      cycleKey: '2026-S2-ANUAL',
+      cycleHalf: 'ANUAL',
+      overrideCant: null,
+      overridePartidos: null,
+      overrideAsistir: null
     },
     simOrigen: 'Futuro',
     anual: { precio: 8182, cant: 4, inf: 11, rend: 50, partidos: 17, asistir: 4, playeras: 3, precioPlay: 1800, descPlay: 20, cons: 750 },
@@ -101,6 +106,7 @@ export function getDefaultState() {
       { id: 6, zona: 'Lat. Sup. Poniente (T2-05)', asiento: 'I-4', titular: 'Selene', tipo: 'Anual', estatus: 'Futuro', costo: 8182 }
     ],
     jornadas,
+    liguilla: [],
     marketHistory: [],
     crm: [],
     flujo: [],
@@ -123,6 +129,7 @@ export function deepMergeState(def, loaded) {
   merged.semestral = { ...def.semestral, ...(loaded.semestral || {}) };
   merged.asientos = Array.isArray(loaded.asientos) ? loaded.asientos : def.asientos;
   merged.jornadas = Array.isArray(loaded.jornadas) ? loaded.jornadas.map((j, i) => normalizeJornada(j, i)) : def.jornadas;
+  merged.liguilla = Array.isArray(loaded.liguilla) ? loaded.liguilla : [];
   merged.marketHistory = Array.isArray(loaded.marketHistory) ? loaded.marketHistory : [];
   merged.crm = Array.isArray(loaded.crm) ? loaded.crm : [];
   merged.flujo = Array.isArray(loaded.flujo) ? loaded.flujo : [];
