@@ -582,9 +582,17 @@ window.actualizarParametrosTemporada = () => {
 
   const displayName = document.getElementById('seasonDisplayNameInput')?.value.trim();
   const cycleHalf = document.getElementById('seasonCycleHalfInput')?.value || 'ANUAL';
+  const includePlay = Boolean(document.getElementById('seasonIncludePlayerasInput')?.checked);
+  const playCant = Math.max(0, Math.floor(parseDecimalMX(document.getElementById('seasonPlayerasInput')?.value)));
+  const playPrecio = parseDecimalMX(document.getElementById('seasonPrecioPlayInput')?.value);
+  const playDesc = Math.min(100, Math.max(0, parseDecimalMX(document.getElementById('seasonDescPlayInput')?.value)));
   if (displayName) state.tournamentMeta.name = displayName;
   state.tournamentMeta.cycleHalf = cycleHalf;
   state.tournamentMeta.cycleKey = construirCycleKey(state.tournamentMeta.seasonType || 'anual', cycleHalf, state.jornadas?.[0]?.date || '');
+  state.tournamentMeta.includePlayeras = includePlay;
+  state.tournamentMeta.overridePlayeras = includePlay ? playCant : 0;
+  state.tournamentMeta.overridePrecioPlay = includePlay ? playPrecio : 0;
+  state.tournamentMeta.overrideDescPlay = includePlay ? playDesc : 0;
   state.tournamentMeta.lockedMeta = metaVal > 0 ? metaVal : null;
   state.tournamentMeta.overrideCant = cantVal > 0 ? cantVal : null;
   state.tournamentMeta.overridePartidos = partVal > 0 ? partVal : null;
@@ -631,7 +639,13 @@ function renderVentas() {
   const v = getVentasStats(state.jornadas);
   const lockedMeta = Number(state.tournamentMeta?.lockedMeta);
   const hasLockedMeta = Number.isFinite(lockedMeta) && lockedMeta > 0;
-  const metaActiva = hasLockedMeta ? lockedMeta : (isSem ? sc.meta : c.faltante);
+  const incPlay = !isSem && Boolean(state.tournamentMeta?.includePlayeras);
+  const pCant = incPlay ? (state.tournamentMeta?.overridePlayeras ?? state.anual.playeras ?? 0) : 0;
+  const pPrec = incPlay ? (state.tournamentMeta?.overridePrecioPlay ?? state.anual.precioPlay ?? 0) : 0;
+  const pDesc = incPlay ? (state.tournamentMeta?.overrideDescPlay ?? state.anual.descPlay ?? 0) : 0;
+  const ingPlayVentas = incPlay ? (Number(pCant) || 0) * (Number(pPrec) || 0) * (1 - Math.min(100, Math.max(0, Number(pDesc) || 0)) / 100) : 0;
+  const metaAnualVentas = Math.max(0, c.meta - ingPlayVentas);
+  const metaActiva = hasLockedMeta ? lockedMeta : (isSem ? sc.meta : metaAnualVentas);
   const metaInp = document.getElementById('seasonMetaInput');
   if (metaInp && document.activeElement !== metaInp && hasLockedMeta) {
     metaInp.value = String(lockedMeta);
