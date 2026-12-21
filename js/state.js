@@ -1,5 +1,5 @@
-export const APP_VERSION = 'v3.6.0';
-export const CACHE_VERSION = 'chivabono-pro-v3.6.0';
+export const APP_VERSION = 'v3.6.1';
+export const CACHE_VERSION = 'chivabono-pro-v3.6.1';
 
 export const fmtMXN = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -95,6 +95,7 @@ export function getDefaultState() {
       overrideAsistir: null
     },
     simOrigen: 'Futuro',
+    simSeasonType: 'anual',
     anual: { precio: 8182, cant: 4, inf: 11, rend: 50, partidos: 17, asistir: 4, playeras: 3, precioPlay: 1800, descPlay: 20, cons: 750 },
     semestral: { precio: 4547.5, cant: 2, inf: 8, rend: 15, partidos: 8, asistir: 2 },
     asientos: [

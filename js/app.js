@@ -305,9 +305,9 @@ window.migrarFuturos = () => {
 };
 window.cambiarOrigenSimulador = () => { state.simOrigen = simOrigen.value; sincronizarDesdeAsientos(); renderAll(); guardarEnNube(); };
 window.cambiarTipoModelo = (tipo) => {
-  if (!state.tournamentMeta) state.tournamentMeta = { id: 'general', name: 'Torneo General', seasonType: tipo };
-  state.tournamentMeta.seasonType = tipo === 'semestral' ? 'semestral' : 'anual';
-  renderSimulador(); renderVentas(); guardarEnNube();
+  state.simSeasonType = tipo === 'semestral' ? 'semestral' : 'anual';
+  renderSimulador();
+  guardarEnNube();
 };
 
 function sincronizarDesdeAsientos() {
@@ -409,7 +409,8 @@ function renderSimulador() {
   const sc = calcSemestral(state.semestral, state.jornadas);
   semInv.textContent = fmt(sc.inv); semMeta.textContent = fmt(sc.meta); semPrecioReq.textContent = fmt(sc.precioReq);
 
-  const isSemMode = (state.tournamentMeta?.seasonType === 'semestral');
+  const simMode = state.simSeasonType || state.tournamentMeta?.seasonType || 'anual';
+  const isSemMode = (simMode === 'semestral');
   const tit = document.getElementById('simModeloTitulo');
   if (tit) tit.textContent = isSemMode ? 'Modelo Semestral' : 'Modelo Anual';
   document.getElementById('btnModeAnual')?.classList.toggle('active', !isSemMode);
@@ -750,8 +751,15 @@ window.exportarJSON = () => { const a = document.createElement('a'); a.href = UR
 window.exportarHistoricoMercadoJSON = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), activeTournament: state.tournamentMeta || null, marketHistory: state.marketHistory || [], currentMatches: state.jornadas || [] }, null, 2)], { type: 'application/json' })); a.download = 'Chivabono_Historico_Mercado.json'; a.click(); };
 window.exportarHistoricoMercadoCSV = () => {
   const headers = ['Torneo','Jornada','Rival','Fecha','Horario','Categoria','Rango_Min','Rango_Max','Precio_Base_Neto','Precio_Mercado_Observado','Venta_Promedio_Real','Boletos_Uso_Propio','Notas'];
-  const rows = (state.marketHistory || []).map(h => [h.tournamentName||'',h.jornada||'',h.rival||'',h.date||'',h.schedule||'',h.tier||'',h.suggestedMin??'',h.suggestedMax??'',h.myListedBasePrice??'',h.observedMarketPrice??'',h.realAvgSalePrice??'',h.usoPropioTickets??0,`"${String(h.notes||'').replace(/"/g,'""')}"`].join(','));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'Chivabono_Historico_Mercado.csv'; a.click();
+  const rows = (state.marketHistory || []).map(h => [h.tournamentName||'',h.jornada||'',h.rival||'',h.date||'',h.schedule||'',h.tier||'',h.suggestedMin??'',h.suggestedMax??'',h.myListedBasePrice??'',h.observedMarketPrice??'',h.realAvgSalePrice??'',h.usoPropioTickets??0,`"${String(h.notes||'').replace(/"/g,'""')}"`].map(v => {
+    const s = String(v ?? '');
+    return /[;"\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+  }).join(';'));
+  const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csvContent], { type: 'text/csv;charset=utf-8;' }));
+  a.download = 'Chivabono_Historico_Mercado.csv';
+  a.click();
 };
 window.importarJSON = (ev) => {
   const file = ev.target.files[0]; if (!file) return;
