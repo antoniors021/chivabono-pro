@@ -674,25 +674,33 @@ function syncVentasPlayerasBox(isSem, incPlay, pCantRaw, pPrecRaw, pDescRaw, ing
   const playFormula = document.getElementById('ventasPlayerasFormula');
 
   if (playBox) {
+    playBox.hidden = isSem;
     playBox.classList.toggle('hidden', isSem);
-    playBox.style.display = isSem ? 'none' : 'block';
+    playBox.setAttribute('data-ventas-hidden', isSem ? '1' : '0');
+    playBox.style.setProperty('display', isSem ? 'none' : 'block', 'important');
     playBox.querySelectorAll('input, select, textarea').forEach(inp => { inp.disabled = isSem; });
   }
-  if (playChk && document.activeElement !== playChk) playChk.checked = !isSem && incPlay;
   const showFields = !isSem && incPlay;
+  if (playChk && document.activeElement !== playChk) playChk.checked = showFields;
   if (playFields) {
+    playFields.hidden = !showFields;
     playFields.classList.toggle('hidden', !showFields);
-    playFields.style.display = showFields ? 'grid' : 'none';
+    playFields.style.setProperty('display', showFields ? 'grid' : 'none', 'important');
   }
+  const cantVal = Number(pCantRaw) || 0;
+  const precVal = Number(pPrecRaw) || 0;
+  const descVal = Math.min(100, Math.max(0, Number(pDescRaw) || 0));
+  const ingCalc = cantVal * precVal * (1 - descVal / 100);
   if (playFormula) {
+    playFormula.hidden = isSem;
     playFormula.classList.toggle('hidden', isSem);
-    playFormula.textContent = `${Number(pCantRaw) || 0} × ${fmt(Number(pPrecRaw) || 0)} × (1 - ${Number(pDescRaw) || 0}%) = ${fmt(ingPlayVentas)}`;
+    playFormula.textContent = `${cantVal} × ${fmt(precVal)} × (1 - ${descVal}%) = ${fmt(ingCalc)}`;
   }
-  if (playCantInp && document.activeElement !== playCantInp) playCantInp.value = String(pCantRaw ?? 0);
-  if (playPrecInp && document.activeElement !== playPrecInp) playPrecInp.value = String(pPrecRaw ?? 0);
-  if (playDescInp && document.activeElement !== playDescInp) playDescInp.value = String(pDescRaw ?? 0);
+  if (playCantInp && document.activeElement !== playCantInp) playCantInp.value = String(cantVal);
+  if (playPrecInp && document.activeElement !== playPrecInp) playPrecInp.value = String(precVal);
+  if (playDescInp && document.activeElement !== playDescInp) playDescInp.value = String(descVal);
   if (playRes) {
-    playRes.textContent = showFields ? `Descontado: -${fmt(ingPlayVentas)}` : `Disponible: ${fmt(ingPlayVentas)}`;
+    playRes.textContent = showFields ? `Descontado: -${fmt(ingCalc)}` : `Disponible: ${fmt(ingCalc)}`;
   }
 }
 
