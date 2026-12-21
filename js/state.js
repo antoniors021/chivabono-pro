@@ -1,5 +1,5 @@
-export const APP_VERSION = 'v4.2.4';
-export const CACHE_VERSION = 'chivabono-pro-v4.2.4';
+export const APP_VERSION = 'v4.2.5';
+export const CACHE_VERSION = 'chivabono-pro-v4.2.5';
 
 export const fmtMXN = new Intl.NumberFormat('es-MX', {
   style: 'currency',
@@ -157,12 +157,20 @@ export function deepMergeState(def, loaded) {
   merged.flujo = Array.isArray(loaded.flujo) ? loaded.flujo : [];
   merged.histAnual = Array.isArray(loaded.histAnual) ? loaded.histAnual : def.histAnual;
   if (Array.isArray(loaded.preciosOficiales) && loaded.preciosOficiales.length > 0) {
-    merged.preciosOficiales = loaded.preciosOficiales.map(p => ({
+    const normLoaded = loaded.preciosOficiales.map(p => ({
       ciclo: String(p.ciclo || ''),
       zona: String(p.zona || 'Lateral Superior'),
       precio: Number(p.precio) || 0,
       estimado: Boolean(p.estimado || p.ciclo === '2027/2028')
     }));
+    const zonasPresentes = new Set(normLoaded.map(p => p.zona));
+    const missingZones = ['Cabecera Superior', 'Lateral Superior', 'Cabecera Inferior'].filter(z => !zonasPresentes.has(z));
+    if (missingZones.length > 0) {
+      const defaultsToAdd = def.preciosOficiales.filter(p => missingZones.includes(p.zona));
+      merged.preciosOficiales = [...normLoaded, ...defaultsToAdd];
+    } else {
+      merged.preciosOficiales = normLoaded;
+    }
   } else {
     merged.preciosOficiales = def.preciosOficiales;
   }
