@@ -409,10 +409,25 @@ function renderSimulador() {
   kpiCol1.textContent = `${c.col1} bol.`; kpiCol2.textContent = `${c.col2} bol.`;
 
   const s = state.semestral;
-  setInputIfNotFocused(semPrecio, s.precio); setInputIfNotFocused(semCant, s.cant); setInputIfNotFocused(semInf, s.inf);
-  setInputIfNotFocused(semRend, s.rend); setInputIfNotFocused(semPartidos, s.partidos); setInputIfNotFocused(semAsistir, s.asistir);
+  const semPrecioEl = document.getElementById('semPrecio');
+  const semCantEl = document.getElementById('semCant');
+  const semInfEl = document.getElementById('semInf');
+  const semRendEl = document.getElementById('semRend');
+  const semPartEl = document.getElementById('semPartidos');
+  const semAsistEl = document.getElementById('semAsistir');
+  if (semPrecioEl) setInputIfNotFocused(semPrecioEl, s.precio);
+  if (semCantEl) setInputIfNotFocused(semCantEl, s.cant);
+  if (semInfEl) setInputIfNotFocused(semInfEl, s.inf);
+  if (semRendEl) setInputIfNotFocused(semRendEl, s.rend);
+  if (semPartEl) setInputIfNotFocused(semPartEl, s.partidos);
+  if (semAsistEl) setInputIfNotFocused(semAsistEl, s.asistir);
   const sc = calcSemestral(state.semestral, state.jornadas);
-  semInv.textContent = fmt(sc.inv); semMeta.textContent = fmt(sc.meta); semPrecioReq.textContent = fmt(sc.precioReq);
+  const semInvEl = document.getElementById('semInv');
+  const semMetaEl = document.getElementById('semMeta');
+  const semReqEl = document.getElementById('semPrecioReq');
+  if (semInvEl) semInvEl.textContent = fmt(sc.inv);
+  if (semMetaEl) semMetaEl.textContent = fmt(sc.meta);
+  if (semReqEl) semReqEl.textContent = fmt(sc.precioReq);
 
   const simMode = state.simSeasonType || state.tournamentMeta?.seasonType || 'anual';
   const isSemMode = (simMode === 'semestral');
