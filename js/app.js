@@ -790,6 +790,10 @@ function renderVentas() {
     supEl.textContent = parts.join(' · ');
     supEl.classList.toggle('hidden', parts.length === 0);
   }
+  const metaEl = document.getElementById('vMeta');
+  if (metaEl) metaEl.textContent = fmt(metaActiva);
+  const usoEl = document.getElementById('vUsoPropio');
+  if (usoEl) usoEl.textContent = `Uso ${Number(v.usoPropio || 0)}`;
   vRestante.textContent = fmt(rest); vNuevoPrecio.textContent = fmt(nuevoPrecio); vBarra.style.width = pct + '%';
   vAcum.textContent = fmt(v.acum); vBolRest.textContent = bolRest; vMerma.textContent = v.merma;
 
