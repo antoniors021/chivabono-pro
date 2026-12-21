@@ -607,7 +607,7 @@
     }
   
     
-    /* Fix v4.2.1: ocultamiento estricto de playeras en Semestral y chip de superavit */
+    /* Fix v4.2.3: ocultamiento estricto de playeras en Semestral y chip de superavit */
     #tab-ventas #ventasPlayerasBox.hidden,
     #tab-ventas #ventasPlayerasBox[hidden],
     #tab-ventas #ventasPlayerasBox[data-ventas-hidden="1"],
@@ -617,7 +617,7 @@
       visibility: hidden !important;
     }
   
-    /* Fix v4.2.1: contencion estricta en escritorio para evitar desborde bajo el rail */
+    /* Fix v4.2.3: contencion estricta en escritorio para evitar desborde bajo el rail */
     @media (min-width: 1024px) {
       #appContainer {
         padding-left: 240px !important;
@@ -633,6 +633,21 @@
         box-sizing: border-box !important;
       }
     }
+  
+    /* Fix v4.2.3: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
+    #tab-asientos .bg-slate-50 { padding: 1rem !important; }
+    #tab-asientos .bg-slate-50 > button { margin-top: 0.65rem !important; }
+    #listaAsientos > div { padding: 1rem 1.1rem !important; }
+    .btn-del-safe {
+      width: 46px; height: 46px; min-height: 46px !important;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      background: rgba(244, 63, 94, 0.14);
+      color: #FDA4AF;
+    }
+    #tab-simulador .grid.grid-cols-2 { gap: 0.9rem !important; }
+    #tab-simulador .grid.grid-cols-2 > div { padding: 0.95rem 1.05rem !important; }
+    #tab-notas .bg-white.text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
   </style>
 </head>
 <body class="pb-28 text-slate-800">
@@ -663,7 +678,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.1</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.3</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
@@ -812,7 +827,7 @@
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
           <h3 class="font-bold text-red-800 text-base">⚠️ Escenarios Catastróficos (Colchones)</h3>
-          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><input id="anualCons" type="number" step="0.01" oninput="actualizarAnual()" class="w-full mt-1 p-3.1 rounded-xl border border-red-300 bg-red-50 font-bold text-base" inputmode="decimal"></div>
+          <div><label class="text-xs font-semibold text-slate-600">Precio Conservador por Boleto (MXN)</label><div class="money-wrap mt-1"><span class="money-sym">$</span><input id="anualCons" type="text" inputmode="decimal" oninput="actualizarAnual()" onfocus="unformatMoneyMXInput(this)" onblur="formatMoneyMXInput(this)" class="w-full font-bold text-base" /><span class="money-tag">MXN</span></div></div>
           <div class="grid grid-cols-2 gap-3.1">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 1 (Inv.)</div><div id="kpiCol1" class="text-xl font-bold text-red-700">0 bol.</div></div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><div class="text-xs text-slate-500">Colchón 2 (Renov.)</div><div id="kpiCol2" class="text-xl font-bold text-red-700">0 bol.</div></div>
@@ -1049,20 +1064,37 @@
         </div>
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <div class="flex justify-between items-center">
-            <h2 class="font-bold text-lg text-slate-900">Precios Oficiales</h2>
-            <button onclick="agregarPrecioOficial()" class="text-xs bg-slate-900 text-white px-3 py-2 rounded-xl font-bold">+ Año</button>
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h2 class="font-bold text-lg text-slate-900">Precios Oficiales por Zona</h2>
+              <p class="text-xs text-slate-500">Matriz histórica 2023/2024 – 2027/2028 (ciclos estimados marcados).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filtroZonaPrecio" onchange="filtrarZonaPrecios(this.value)" aria-label="Filtrar por zona" class="text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50 font-semibold min-h-0">
+                <option value="Todas">Todas las zonas</option>
+                <option value="Lateral Superior">Lateral Superior</option>
+                <option value="Cabecera Superior">Cabecera Superior</option>
+                <option value="Cabecera Inferior">Cabecera Inferior</option>
+              </select>
+              <button onclick="agregarPrecioOficial()" class="text-xs bg-slate-900 text-white px-3 py-2 rounded-xl font-bold min-h-0">+ Ciclo</button>
+            </div>
           </div>
           <div id="listaPreciosOficiales" class="space-y-2"></div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3.1 text-sm text-slate-700">
-          <h2 class="font-bold text-slate-900 text-base">Reglas Logísticas y Boletomóvil</h2>
-          <p>• <strong>Zonas objetivo:</strong> T2-04, T2-05, T2-06, T2-45, T2-46 y T2-47 (Lateral Superior Poniente, cero sol vespertino).</p>
-          <p>• <strong>Filas:</strong> De la Fila I hacia arriba (protección contra lluvia y viento).</p>
-          <p>• <strong>Plan B (Sin sol):</strong> Cabecera Superior Norte (T2-08 a T2-19).</p>
-          <p>• <strong>Boletomóvil:</strong> Límite 4 abonos por cuenta. Precio definido libre de comisión (Boletomóvil suma comisión e IVA al comprador); liquidación 72 h hábiles tras el evento.</p>
-          <p>• <strong>Regla anti-fraude:</strong> Nunca transferir en Boletomóvil hasta ver el SPEI liquidado en cuenta.</p>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 text-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-slate-900 text-lg">Reglas Logísticas y Boletomóvil</h2>
+              <p class="text-xs text-slate-500">Edición controlada: se guarda en tu estado/Firestore al pulsar Guardar (sin editar HTML directo).</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="btnToggleEditReglas" onclick="toggleEditarReglas()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-xl font-bold min-h-0">✏️ Editar reglas</button>
+              <button type="button" id="btnGuardarReglas" onclick="guardarReglasLogisticas()" class="hidden text-xs bg-emerald-600 hover:bg-emerald-500 text-slate-950 px-3 py-2 rounded-xl font-bold min-h-0">💾 Guardar</button>
+            </div>
+          </div>
+          <div id="reglasVista" class="space-y-2 text-base leading-relaxed"></div>
+          <textarea id="reglasEditor" rows="7" class="hidden w-full rounded-xl border border-slate-300 bg-white text-base leading-relaxed"></textarea>
         </div>
       </section>
 
