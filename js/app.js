@@ -302,9 +302,21 @@ function renderAsientos() {
     </div>`;
   }).join('');
 }
+
+window.onCambiarZonaAsiento = (val) => {
+  const customInp = document.getElementById('newZonaCustom');
+  if (!customInp) return;
+  const isCustom = val === '__custom__';
+  customInp.classList.toggle('hidden', !isCustom);
+  if (isCustom) customInp.focus();
+};
+
 window.agregarAsiento = () => {
   const asiento = newAsiento.value.trim(); if (!asiento) return alert('Escribe el número de asiento');
-  state.asientos.push({ id: Date.now(), zona: newZona.value.trim() || 'Lateral Sup. Poniente', asiento, titular: newTitular.value.trim() || 'Antonio', tipo: newTipo.value, estatus: newEstatus.value, costo: Number(newCosto.value) || 0 });
+  const zonaSel = newZona.value;
+  const zonaCustomVal = document.getElementById('newZonaCustom')?.value.trim() || '';
+  const zonaFinal = zonaSel === '__custom__' ? (zonaCustomVal || 'Lateral Superior') : (zonaSel || 'Lateral Superior');
+  state.asientos.push({ id: Date.now(), zona: zonaFinal, asiento, titular: newTitular.value.trim() || 'Antonio', tipo: newTipo.value, estatus: newEstatus.value, costo: Number(newCosto.value) || 0 });
   newAsiento.value = ''; sincronizarDesdeAsientos(); renderAll(); guardarEnNube();
 };
 window.eliminarAsiento = (id) => { state.asientos = state.asientos.filter(a => a.id !== id); sincronizarDesdeAsientos(); renderAll(); guardarEnNube(); };
