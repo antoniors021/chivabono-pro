@@ -73,7 +73,9 @@ function showToast(msg, canUndo = false) {
 
 window.deshacerUltimaAccion = () => {
   if (!lastUndoSnapshot) return;
+  const keepRev = Number(state._rev || 0);
   state = deepMergeState(getDefaultState(), lastUndoSnapshot);
+  state._rev = Math.max(keepRev, Number(state._rev || 0));
   lastUndoSnapshot = null;
   cloudParseError = false;
   renderAll();
@@ -85,7 +87,13 @@ function setUndoSnapshot() {
   lastUndoSnapshot = JSON.parse(JSON.stringify(state));
 }
 
+let cloudReady = false;
 async function flushGuardarEnNube() {
+  saveTimer = null;
+  if (!cloudReady) {
+    setSyncStatus('● Cargando datos...', 'text-amber-400');
+    return;
+  }
   if (cloudParseError) {
     setSyncStatus('● Guardado bloqueado (JSON corrupto)', 'text-red-400');
     return;
@@ -195,7 +203,10 @@ onAuthStateChanged(auth, (user) => {
           const incomingRev = Number(snap.data().rev ?? loaded._rev ?? 0);
           const currentRev = Number(state._rev ?? 0);
           if (currentRev > 0 && incomingRev > 0 && incomingRev < currentRev) return;
+          const prevRev = Number(state._rev ?? 0);
           state = deepMergeState(getDefaultState(), loaded);
+          if (prevRev > (Number(state._rev ?? 0))) state._rev = prevRev;
+          cloudReady = true;
           cloudParseError = false;
         } catch {
           cloudParseError = true;
@@ -204,6 +215,7 @@ onAuthStateChanged(auth, (user) => {
           return;
         }
       }
+      cloudReady = true;
       setSyncStatus(navigator.onLine ? '● Sincronizado' : '● Sin conexión (caché)', navigator.onLine ? 'text-emerald-400' : 'text-amber-400');
       renderAll();
     }, (error) => {
@@ -674,13 +686,13 @@ function syncVentasPlayerasBox(isSem, incPlay, pCantRaw, pPrecRaw, pDescRaw, ing
   const playFormula = document.getElementById('ventasPlayerasFormula');
 
   if (playBox) {
-    playBox.hidden = isSem;
-    playBox.classList.toggle('hidden', isSem);
+    playBox.hidden = Boolean(isSem);
+    playBox.classList.toggle('hidden', Boolean(isSem));
     playBox.setAttribute('data-ventas-hidden', isSem ? '1' : '0');
     playBox.style.setProperty('display', isSem ? 'none' : 'block', 'important');
-    playBox.querySelectorAll('input, select, textarea').forEach(inp => { inp.disabled = isSem; });
+    playBox.querySelectorAll('input, select, textarea').forEach(inp => { inp.disabled = Boolean(isSem); });
   }
-  const showFields = !isSem && incPlay;
+  const showFields = !isSem && Boolean(incPlay);
   if (playChk && document.activeElement !== playChk) playChk.checked = showFields;
   if (playFields) {
     playFields.hidden = !showFields;
@@ -692,8 +704,8 @@ function syncVentasPlayerasBox(isSem, incPlay, pCantRaw, pPrecRaw, pDescRaw, ing
   const descVal = Math.min(100, Math.max(0, Number(pDescRaw) || 0));
   const ingCalc = cantVal * precVal * (1 - descVal / 100);
   if (playFormula) {
-    playFormula.hidden = isSem;
-    playFormula.classList.toggle('hidden', isSem);
+    playFormula.hidden = Boolean(isSem);
+    playFormula.classList.toggle('hidden', Boolean(isSem));
     playFormula.textContent = `${cantVal} × ${fmt(precVal)} × (1 - ${descVal}%) = ${fmt(ingCalc)}`;
   }
   if (playCantInp && document.activeElement !== playCantInp) playCantInp.value = String(cantVal);
@@ -760,6 +772,16 @@ function renderVentas() {
   const pct = metaActiva > 0 ? Math.min(100, (v.acum / metaActiva) * 100) : 0;
 
   vTorneoLabel.textContent = `${tMeta.name} (${tMeta.seasonType}) · ${state.jornadas.length} partidos`;
+  const surplus = Math.max(0, (Number(v.acum) || 0) - metaActiva);
+  const ligNeto = (state.liguilla || []).reduce((s, x) => s + ((Number(x.venta) || 0) - (Number(x.costo) || 0)), 0);
+  const supEl = document.getElementById('vSuperavit');
+  if (supEl) {
+    const parts = [];
+    if (surplus > 0) parts.push(`Superávit: +${fmt(surplus)}`);
+    if (ligNeto !== 0) parts.push(`Liguilla neto: ${ligNeto >= 0 ? '+' : ''}${fmt(ligNeto)}`);
+    supEl.textContent = parts.join(' · ');
+    supEl.classList.toggle('hidden', parts.length === 0);
+  }
   vRestante.textContent = fmt(rest); vNuevoPrecio.textContent = fmt(nuevoPrecio); vBarra.style.width = pct + '%';
   vAcum.textContent = fmt(v.acum); vBolRest.textContent = bolRest; vMerma.textContent = v.merma;
 
@@ -850,9 +872,10 @@ window.exportarJSON = () => { const a = document.createElement('a'); a.href = UR
 window.exportarHistoricoMercadoJSON = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), activeTournament: state.tournamentMeta || null, marketHistory: state.marketHistory || [], currentMatches: state.jornadas || [] }, null, 2)], { type: 'application/json' })); a.download = 'Chivabono_Historico_Mercado.json'; a.click(); };
 window.exportarHistoricoMercadoCSV = () => {
   const headers = ['Torneo','Jornada','Rival','Fecha','Horario','Categoria','Rango_Min','Rango_Max','Precio_Base_Neto','Precio_Mercado_Observado','Venta_Promedio_Real','Boletos_Uso_Propio','Notas'];
-  const rows = (state.marketHistory || []).map(h => [h.tournamentName||'',h.jornada||'',h.rival||'',h.date||'',h.schedule||'',h.tier||'',h.suggestedMin??'',h.suggestedMax??'',h.myListedBasePrice??'',h.observedMarketPrice??'',h.realAvgSalePrice??'',h.usoPropioTickets??0,`"${String(h.notes||'').replace(/"/g,'""')}"`].map(v => {
-    const s = String(v ?? '');
-    return /[;"\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+  const rows = (state.marketHistory || []).map(h => [h.tournamentName||'',h.jornada||'',h.rival||'',h.date||'',h.schedule||'',h.tier||'',h.suggestedMin??'',h.suggestedMax??'',h.myListedBasePrice??'',h.observedMarketPrice??'',h.realAvgSalePrice??'',h.usoPropioTickets??0,String(h.notes||'')].map(v => {
+    let s = String(v ?? '');
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
   }).join(';'));
   const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\r\n');
   const a = document.createElement('a');
