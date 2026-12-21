@@ -538,6 +538,12 @@ window.cambiarModeloVentas = (tipo) => {
   const bSem = document.getElementById('btnVentasModeSemestral');
   if (bAnual) { bAnual.classList.toggle('active', !isSemNow); bAnual.setAttribute('aria-selected', String(!isSemNow)); }
   if (bSem) { bSem.classList.toggle('active', isSemNow); bSem.setAttribute('aria-selected', String(isSemNow)); }
+  const pb = document.getElementById('ventasPlayerasBox');
+  if (pb) {
+    pb.classList.toggle('hidden', isSemNow);
+    pb.setAttribute('data-ventas-hidden', isSemNow ? '1' : '0');
+    pb.style.cssText = isSemNow ? 'display:none !important;' : 'display:block !important;';
+  }
   renderVentas();
   guardarEnNube();
 };
