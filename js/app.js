@@ -420,7 +420,10 @@ function renderSimulador() {
   if (tit) tit.textContent = isSemMode ? 'Modelo Semestral' : 'Modelo Anual';
   document.getElementById('btnModeAnual')?.classList.toggle('active', !isSemMode);
   document.getElementById('btnModeSemestral')?.classList.toggle('active', isSemMode);
-  document.querySelectorAll('.playera-field').forEach(el => el.classList.toggle('hidden', isSemMode));
+  document.querySelectorAll('.playera-field').forEach(el => {
+    el.classList.toggle('hidden', isSemMode);
+    el.style.display = isSemMode ? 'none' : '';
+  });
   if (!document.getElementById('tab-simulador').classList.contains('hidden')) renderCharts();
 }
 
