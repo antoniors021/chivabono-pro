@@ -315,7 +315,7 @@ window.agregarAsiento = () => {
   const asiento = newAsiento.value.trim(); if (!asiento) return alert('Escribe el número de asiento');
   const zonaSel = newZona.value;
   const zonaCustomVal = document.getElementById('newZonaCustom')?.value.trim() || '';
-  const zonaFinal = zonaSel === '__custom__' ? (zonaCustomVal || 'Lateral Superior') : (zonaSel || 'Lateral Superior');
+  const zonaFinal = zonaSel === '__custom__' ? (zonaCustomVal || 'Lateral Superior Poniente') : (zonaSel || 'Lateral Superior Poniente');
   state.asientos.push({ id: Date.now(), zona: zonaFinal, asiento, titular: newTitular.value.trim() || 'Antonio', tipo: newTipo.value, estatus: newEstatus.value, costo: Number(newCosto.value) || 0 });
   newAsiento.value = ''; sincronizarDesdeAsientos(); renderAll(); guardarEnNube();
 };
