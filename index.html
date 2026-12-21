@@ -607,7 +607,7 @@
     }
   
     
-    /* Fix v4.2.9: ocultamiento estricto de playeras en Semestral y chip de superavit */
+    /* Fix v4.3.0: ocultamiento estricto de playeras en Semestral y chip de superavit */
     #tab-ventas #ventasPlayerasBox.hidden,
     #tab-ventas #ventasPlayerasBox[hidden],
     #tab-ventas #ventasPlayerasBox[data-ventas-hidden="1"],
@@ -617,7 +617,7 @@
       visibility: hidden !important;
     }
   
-    /* Fix v4.2.9: contencion estricta en escritorio para evitar desborde bajo el rail */
+    /* Fix v4.3.0: contencion estricta en escritorio para evitar desborde bajo el rail */
     @media (min-width: 1024px) {
       #appContainer {
         padding-left: 240px !important;
@@ -634,7 +634,7 @@
       }
     }
   
-    /* Fix v4.2.9: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
+    /* Fix v4.3.0: respiro en Asientos, separacion en KPIs de Simular y legibilidad en Historial */
     #tab-asientos .bg-slate-50 { padding: 1rem !important; }
     #tab-asientos .bg-slate-50 > button { margin-top: 0.65rem !important; }
     #listaAsientos > div { padding: 1rem 1.1rem !important; }
@@ -648,6 +648,15 @@
     #tab-simulador .grid.grid-cols-2 { gap: 0.9rem !important; }
     #tab-simulador .grid.grid-cols-2 > div { padding: 0.95rem 1.05rem !important; }
     #tab-notas .bg-white.text-sm { font-size: 1rem !important; line-height: 1.65 !important; }
+    html.modo-claro .kpi-actual { background: #ECFDF5; border-color: #10B981; }
+    html.modo-claro .kpi-actual .kpi-label { color: #047857; }
+    html.modo-claro .kpi-actual .kpi-val { color: #064E3B; }
+    html.modo-claro .kpi-futuro { background: #F0F9FF; border-color: #0284C7; }
+    html.modo-claro .kpi-futuro .kpi-label { color: #0369A1; }
+    html.modo-claro .kpi-futuro .kpi-val { color: #0C4A6E; }
+    html.modo-claro .kpi-hist { background: #F1F5F9; border-color: #94A3B8; }
+    html.modo-claro .kpi-hist .kpi-label { color: #334155; }
+    html.modo-claro .kpi-hist .kpi-val { color: #0F172A; }
   </style>
 </head>
 <body class="pb-28 text-slate-800">
@@ -678,7 +687,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.2.9</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v4.3.0</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
