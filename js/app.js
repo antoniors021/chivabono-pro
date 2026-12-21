@@ -422,7 +422,10 @@ function renderSimulador() {
   document.getElementById('btnModeSemestral')?.classList.toggle('active', isSemMode);
   document.querySelectorAll('.playera-field').forEach(el => {
     el.classList.toggle('hidden', isSemMode);
-    el.style.display = isSemMode ? 'none' : '';
+    el.classList.toggle('is-hidden', isSemMode);
+    el.setAttribute('data-sim-hidden', isSemMode ? '1' : '0');
+    el.style.setProperty('display', isSemMode ? 'none' : '', 'important');
+    el.querySelectorAll('input, select, textarea').forEach(inp => { inp.disabled = isSemMode; });
   });
   if (!document.getElementById('tab-simulador').classList.contains('hidden')) renderCharts();
 }
@@ -655,9 +658,10 @@ function renderVentas() {
   }
   const metaStatus = document.getElementById('seasonMetaStatus');
   if (metaStatus) {
+    const playNote = incPlay ? ` · Playeras: -${fmt(ingPlayVentas)}` : '';
     metaStatus.textContent = hasLockedMeta
       ? `Origen: Meta oficial fijada (${fmt(lockedMeta)}) · Independiente de Simular`
-      : `Origen: ${isSem ? 'Modelo Semestral' : 'Modelo Anual (faltante c/playeras)'}`;
+      : `Origen: ${isSem ? 'Modelo Semestral' : 'Modelo Anual'}${playNote}`;
   }
   const baseCant = isSem ? (Number(state.semestral.cant) || 2) : (Number(state.anual.cant) || 4);
   const basePart = isSem ? (Number(state.semestral.partidos) || state.jornadas.length || 8) : (Number(state.anual.partidos) || state.jornadas.length || 17);
