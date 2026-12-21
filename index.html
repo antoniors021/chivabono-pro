@@ -548,6 +548,29 @@ window.HSASE_BlockURL = '/_cp_32a94697ca774284/dlp/block';
     .grid-anual-inputs { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0.9rem !important; }
     @media (min-width: 768px) { .grid-anual-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
     .grid-anual-inputs > div.hidden, .grid-anual-inputs > .playera-field.hidden { display: none !important; }
+  
+    /* Fix v3.6.1: toggle activo en Ventas, inputs de jornada sin recorte y legibilidad en cabecera */
+    .mode-pill button.active {
+      background: var(--accent) !important;
+      color: #052E22 !important;
+      border-color: var(--accent) !important;
+    }
+    .mode-pill button:not(.active) {
+      background: transparent !important;
+      color: var(--text-muted) !important;
+    }
+    div[id^="jornada-"] input[id^="jp-"],
+    div[id^="jornada-"] input[id^="jc-"],
+    div[id^="jornada-"] select[id^="jm-"] {
+      min-width: 0 !important;
+      padding-left: 0.55rem !important;
+      padding-right: 0.55rem !important;
+      font-size: 0.88rem !important;
+    }
+    div[id^="jornada-"] input[id^="jp-"] {
+      min-width: 5.5rem !important;
+      flex: 1 1 6rem !important;
+    }
   </style>
 </head>
 <body class="pb-28 text-slate-800">
@@ -578,7 +601,7 @@ window.HSASE_BlockURL = '/_cp_32a94697ca774284/dlp/block';
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-sm sm:text-base leading-tight whitespace-nowrap">Chivabono Pro</h1>
-              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v3.6.0</span>
+              <span id="appVersionBadge" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold shrink-0 leading-none inline-flex items-center">v3.6.1</span>
             </div>
             <p id="syncStatus" class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 pl-0.5">● En línea</p>
           </div>
