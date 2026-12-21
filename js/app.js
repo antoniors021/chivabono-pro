@@ -763,7 +763,16 @@ function renderVentas() {
 
   const bolDispActiva = Math.max(1, cantActiva * Math.max(1, partActiva - asistActiva));
   const rest = Math.max(0, metaActiva - v.acum);
-  const bolRest = Math.max(0, bolDispActiva - v.vendidos - v.merma);
+  const cortesias = (state.jornadas || []).reduce((sum, j) => {
+    for (const it of (j.items || [])) {
+      if (String(it.motivo || '').toLowerCase().includes('cortes')) {
+        sum += Number(it.cant) || 0;
+      }
+    }
+    return sum;
+  }, 0);
+  const mermaReal = Math.max(0, (Number(v.merma) || 0) - cortesias);
+  const bolRest = Math.max(0, bolDispActiva - (Number(v.vendidos) || 0) - mermaReal - cortesias);
 
   const cantInp = document.getElementById('seasonCantInput');
   if (cantInp && document.activeElement !== cantInp) cantInp.value = String(cantActiva);
@@ -794,8 +803,10 @@ function renderVentas() {
   if (metaEl) metaEl.textContent = fmt(metaActiva);
   const usoEl = document.getElementById('vUsoPropio');
   if (usoEl) usoEl.textContent = `Uso ${Number(v.usoPropio || 0)}`;
+  const cortEl = document.getElementById('vCortesia');
+  if (cortEl) cortEl.textContent = `Cortesía ${cortesias}`;
   vRestante.textContent = fmt(rest); vNuevoPrecio.textContent = fmt(nuevoPrecio); vBarra.style.width = pct + '%';
-  vAcum.textContent = fmt(v.acum); vBolRest.textContent = bolRest; vMerma.textContent = v.merma;
+  vAcum.textContent = fmt(v.acum); vBolRest.textContent = bolRest; vMerma.textContent = mermaReal;
 
   const filtroVentas = window.__filtroVentas || 'todas';
   ['todas', 'pendientes', 'con_ventas', 'uso_propio'].forEach(k => document.getElementById('flt-' + k)?.classList.toggle('active', k === filtroVentas));
