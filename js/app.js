@@ -611,9 +611,19 @@ window.actualizarParametrosTemporada = () => {
   state.tournamentMeta.cycleHalf = cycleHalf;
   state.tournamentMeta.cycleKey = construirCycleKey(state.tournamentMeta.seasonType || 'anual', cycleHalf, state.jornadas?.[0]?.date || '');
   state.tournamentMeta.includePlayeras = includePlay;
-  state.tournamentMeta.overridePlayeras = includePlay ? playCant : 0;
-  state.tournamentMeta.overridePrecioPlay = includePlay ? playPrecio : 0;
-  state.tournamentMeta.overrideDescPlay = includePlay ? playDesc : 0;
+  if (includePlay) {
+    const prevInc = Boolean(state.tournamentMeta.includePlayeras);
+    const seedCant = (playCant > 0 || document.activeElement === document.getElementById('seasonPlayerasInput')) ? playCant : (Number(state.anual?.playeras) || 0);
+    const seedPrec = (playPrecio > 0 || document.activeElement === document.getElementById('seasonPrecioPlayInput')) ? playPrecio : (Number(state.anual?.precioPlay) || 0);
+    const seedDesc = (playDesc > 0 || document.activeElement === document.getElementById('seasonDescPlayInput')) ? playDesc : (Number(state.anual?.descPlay) || 0);
+    state.tournamentMeta.overridePlayeras = seedCant;
+    state.tournamentMeta.overridePrecioPlay = seedPrec;
+    state.tournamentMeta.overrideDescPlay = seedDesc;
+  } else {
+    state.tournamentMeta.overridePlayeras = playCant;
+    state.tournamentMeta.overridePrecioPlay = playPrecio;
+    state.tournamentMeta.overrideDescPlay = playDesc;
+  }
   state.tournamentMeta.lockedMeta = metaVal > 0 ? metaVal : null;
   state.tournamentMeta.overrideCant = cantVal > 0 ? cantVal : null;
   state.tournamentMeta.overridePartidos = partVal > 0 ? partVal : null;
