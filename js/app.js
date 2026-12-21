@@ -661,12 +661,13 @@ function renderVentas() {
   const lockedMeta = Number(state.tournamentMeta?.lockedMeta);
   const hasLockedMeta = Number.isFinite(lockedMeta) && lockedMeta > 0;
   const incPlay = !isSem && Boolean(state.tournamentMeta?.includePlayeras);
-  const pCant = incPlay ? (state.tournamentMeta?.overridePlayeras ?? state.anual.playeras ?? 0) : 0;
-  const pPrec = incPlay ? (state.tournamentMeta?.overridePrecioPlay ?? state.anual.precioPlay ?? 0) : 0;
-  const pDesc = incPlay ? (state.tournamentMeta?.overrideDescPlay ?? state.anual.descPlay ?? 0) : 0;
-  const ingPlayVentas = incPlay ? (Number(pCant) || 0) * (Number(pPrec) || 0) * (1 - Math.min(100, Math.max(0, Number(pDesc) || 0)) / 100) : 0;
-  const metaAnualVentas = Math.max(0, c.meta - ingPlayVentas);
-  const metaActiva = hasLockedMeta ? lockedMeta : (isSem ? sc.meta : metaAnualVentas);
+  const pCantRaw = state.tournamentMeta?.overridePlayeras ?? state.anual?.playeras ?? 0;
+  const pPrecRaw = state.tournamentMeta?.overridePrecioPlay ?? state.anual?.precioPlay ?? 0;
+  const pDescRaw = state.tournamentMeta?.overrideDescPlay ?? state.anual?.descPlay ?? 0;
+  const ingPlayVentas = !isSem ? (Number(pCantRaw) || 0) * (Number(pPrecRaw) || 0) * (1 - Math.min(100, Math.max(0, Number(pDescRaw) || 0)) / 100) : 0;
+  const metaAnualBase = hasLockedMeta ? lockedMeta : c.meta;
+  const metaAnualVentas = Math.max(0, metaAnualBase - (incPlay ? ingPlayVentas : 0));
+  const metaActiva = isSem ? sc.meta : metaAnualVentas;
   const metaInp = document.getElementById('seasonMetaInput');
   if (metaInp && document.activeElement !== metaInp && hasLockedMeta) {
     metaInp.value = String(lockedMeta);
