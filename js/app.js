@@ -307,8 +307,10 @@ window.cambiarOrigenSimulador = () => { state.simOrigen = simOrigen.value; sincr
 window.cambiarTipoModelo = (tipo) => {
   const isSemNow = tipo === 'semestral';
   state.simSeasonType = isSemNow ? 'semestral' : 'anual';
-  document.getElementById('btnModeAnual')?.classList.toggle('active', !isSemNow);
-  document.getElementById('btnModeSemestral')?.classList.toggle('active', isSemNow);
+  const bAnual = document.getElementById('btnModeAnual');
+  const bSem = document.getElementById('btnModeSemestral');
+  if (bAnual) { bAnual.classList.toggle('active', !isSemNow); bAnual.setAttribute('aria-selected', String(!isSemNow)); }
+  if (bSem) { bSem.classList.toggle('active', isSemNow); bSem.setAttribute('aria-selected', String(isSemNow)); }
   renderSimulador();
   guardarEnNube();
 };
@@ -508,11 +510,13 @@ window.cambiarModeloVentas = (tipo) => {
   if (!state.tournamentMeta) state.tournamentMeta = { id: 'general-17', name: 'Torneo General', seasonType: 'anual', cycleHalf: 'ANUAL', cycleKey: '2026-S2-ANUAL' };
   const isSemNow = tipo === 'semestral';
   state.tournamentMeta.seasonType = isSemNow ? 'semestral' : 'anual';
-  document.getElementById('btnVentasModeAnual')?.classList.toggle('active', !isSemNow);
-  document.getElementById('btnVentasModeSemestral')?.classList.toggle('active', isSemNow);
   if (state.tournamentMeta.seasonType === 'anual') state.tournamentMeta.cycleHalf = 'ANUAL';
   else if (state.tournamentMeta.cycleHalf === 'ANUAL') state.tournamentMeta.cycleHalf = 'S1';
   state.tournamentMeta.cycleKey = construirCycleKey(state.tournamentMeta.seasonType, state.tournamentMeta.cycleHalf, state.jornadas?.[0]?.date || '');
+  const bAnual = document.getElementById('btnVentasModeAnual');
+  const bSem = document.getElementById('btnVentasModeSemestral');
+  if (bAnual) { bAnual.classList.toggle('active', !isSemNow); bAnual.setAttribute('aria-selected', String(!isSemNow)); }
+  if (bSem) { bSem.classList.toggle('active', isSemNow); bSem.setAttribute('aria-selected', String(isSemNow)); }
   renderVentas();
   guardarEnNube();
 };
