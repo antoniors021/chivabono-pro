@@ -295,10 +295,10 @@ function renderAsientos() {
   cntHistoricos.textContent = state.asientos.filter(a => a.estatus === 'Historico').length;
   listaAsientos.innerHTML = state.asientos.map(a => {
     const badge = a.estatus === 'Actual' ? 'bg-emerald-100 text-emerald-800' : a.estatus === 'Futuro' ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700';
-    return `<div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white gap-2">
-      <div><div class="flex flex-wrap items-center gap-2"><span class="font-bold text-base text-slate-900">${escapeHtml(a.asiento)}</span><span class="text-xs px-2 py-0.5 rounded-full font-semibold ${badge}">${escapeHtml(a.estatus)}</span><span class="text-xs text-slate-500">${escapeHtml(a.tipo)}</span></div>
-      <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(a.zona)} · <strong>${escapeHtml(a.titular)}</strong></div></div>
-      <div class="text-right flex items-center gap-2 shrink-0"><span class="font-bold text-sm text-slate-800">${fmt(a.costo)}</span><button onclick="if(confirm('¿Eliminar el asiento ${escapeHtml(a.asiento)}?')) eliminarAsiento(${a.id})" class="btn-del-safe" title="Eliminar">🗑️</button></div>
+    return `<div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-white gap-3">
+      <div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-lg text-slate-900">${escapeHtml(a.asiento)}</span><span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${badge}">${escapeHtml(a.estatus)}</span><span class="text-sm text-slate-500 font-semibold">${escapeHtml(a.tipo)}</span></div>
+      <div class="text-sm text-slate-500 mt-1">${escapeHtml(a.zona)} · <strong class="text-slate-200">${escapeHtml(a.titular)}</strong></div></div>
+      <div class="text-right flex items-center gap-3 shrink-0"><span class="font-extrabold text-base text-slate-800">${fmt(a.costo)}</span><button onclick="if(confirm('¿Eliminar el asiento ${escapeHtml(a.asiento)}?')) eliminarAsiento(${a.id})" class="btn-del-safe" title="Eliminar asiento" aria-label="Eliminar asiento ${escapeHtml(a.asiento)}"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
     </div>`;
   }).join('');
 }
@@ -880,16 +880,118 @@ function renderHistorial() {
     const gan = h.ing - h.renov, roi = h.inv > 0 ? ((gan / h.inv) * 100).toFixed(1) : '0.0';
     return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5"><div class="flex justify-between items-center gap-2"><input value="${escapeHtml(h.temp)}" onchange="editHist(${i},'temp',this.value)" class="font-bold text-base bg-white border border-slate-300 rounded-lg px-2.5 py-1 w-36" /><div class="flex items-center gap-2"><span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">${roi}% ROI</span><button onclick="borrarHist(${i})" class="text-red-500 text-sm px-2">✕</button></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm"><div><span class="text-xs text-slate-500">Inversión</span><input type="number" step="0.01" value="${h.inv}" onchange="editHist(${i},'inv',this.value)" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold" /></div><div><span class="text-xs text-slate-500">Renovación</span><input type="number" step="0.01" value="${h.renov}" onchange="editHist(${i},'renov',this.value)" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold" /></div><div><span class="text-xs text-slate-500">Ingreso Total</span><input type="number" step="0.01" value="${h.ing}" onchange="editHist(${i},'ing',this.value)" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold" /></div></div><div class="flex justify-between text-sm pt-2 border-t border-slate-200"><span class="text-slate-600">Ganancia Neta Libre:</span><span class="font-bold text-emerald-700">${fmt(gan)}</span></div></div>`;
   }).join('');
-  listaPreciosOficiales.innerHTML = state.preciosOficiales.map((p, i) => {
-    const prev = i > 0 ? state.preciosOficiales[i - 1].precio : 0;
-    const inc = prev > 0 ? (((p.precio - prev) / prev) * 100).toFixed(1) + '%' : '—';
-    return `<div class="flex justify-between items-center text-sm p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-bold text-slate-700">${escapeHtml(p.ciclo)}</span><div class="flex items-center gap-3"><span class="font-bold">${fmt(p.precio)}</span><span class="text-xs px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-bold">${inc}</span></div></div>`;
-  }).join('');
+  const defaultReglas = [
+    'Zonas objetivo: T2-04, T2-05, T2-06, T2-45, T2-46 y T2-47 (Lateral Superior Poniente, cero sol vespertino).',
+    'Filas: De la Fila I hacia arriba (protección contra lluvia y viento).',
+    'Plan B (Sin sol): Cabecera Superior Norte (T2-08 a T2-19).',
+    'Boletomóvil: Límite 4 abonos por cuenta. Precio definido libre de comisión (Boletomóvil suma comisión e IVA al comprador); liquidación 72 h hábiles tras el evento.',
+    'Regla anti-fraude: Nunca transferir en Boletomóvil hasta ver el SPEI liquidado en cuenta.'
+  ];
+  const reglas = Array.isArray(state.reglasLogisticas) && state.reglasLogisticas.length ? state.reglasLogisticas : defaultReglas;
+  const reglasVista = document.getElementById('reglasVista');
+  const reglasEditor = document.getElementById('reglasEditor');
+  if (reglasVista) {
+    reglasVista.innerHTML = reglas.map(r => `<p>• ${escapeHtml(r)}</p>`).join('');
+  }
+  if (reglasEditor && document.activeElement !== reglasEditor) {
+    reglasEditor.value = reglas.join('\n');
+  }
+  const filtroZona = window.__filtroZonaPrecio || 'Todas';
+  const selZona = document.getElementById('filtroZonaPrecio');
+  if (selZona && selZona.value !== filtroZona) selZona.value = filtroZona;
+  const preciosIndexed = (state.preciosOficiales || []).map((p, idx) => ({
+    ...p,
+    zona: p.zona || 'Lateral Superior',
+    idx
+  }));
+  const filtrados = filtroZona === 'Todas'
+    ? preciosIndexed
+    : preciosIndexed.filter(p => p.zona === filtroZona);
+  const byZona = {};
+  filtrados.forEach(p => {
+    if (!byZona[p.zona]) byZona[p.zona] = [];
+    byZona[p.zona].push(p);
+  });
+  const zonasOrden = Object.keys(byZona);
+  listaPreciosOficiales.innerHTML = zonasOrden.length ? zonasOrden.map(zona => {
+    const rows = byZona[zona].slice().sort((a, b) => String(a.ciclo).localeCompare(String(b.ciclo)));
+    const rowsHtml = rows.map((p, rIdx) => {
+      const prev = rIdx > 0 ? Number(rows[rIdx - 1].precio) || 0 : 0;
+      const inc = prev > 0 ? (((Number(p.precio) - prev) / prev) * 100).toFixed(1) + '%' : '—';
+      const estBadge = p.estimado ? '<span class="text-[11px] px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 font-bold">Estimado</span>' : '';
+      return `<div class="flex flex-wrap justify-between items-center gap-2 text-sm p-3 rounded-xl bg-white border border-slate-200">
+        <div class="font-bold text-slate-700 text-base">${escapeHtml(p.ciclo)}</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-extrabold text-base">${fmt(p.precio)}</span>
+          ${estBadge}
+          <span class="text-xs px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-bold">${inc}</span>
+          <button type="button" onclick="editarPrecioOficial(${p.idx})" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded-lg min-h-0">Editar</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+      <div class="text-xs font-extrabold uppercase tracking-wide text-emerald-400">${escapeHtml(zona)}</div>
+      ${rowsHtml}
+    </div>`;
+  }).join('') : '<div class="text-xs text-slate-400 text-center py-2">Sin precios registrados para esta zona.</div>';
 }
 window.agregarTemporadaHist = () => { state.histAnual.push({ temp: '2027/2028', inv: 0, renov: 0, ing: 0 }); renderHistorial(); guardarEnNube(); };
 window.editHist = (i, c, v) => { state.histAnual[i][c] = c === 'temp' ? v : (+v||0); renderHistorial(); guardarEnNube(); };
 window.borrarHist = (i) => { state.histAnual.splice(i, 1); renderHistorial(); guardarEnNube(); };
-window.agregarPrecioOficial = () => { const ciclo = prompt('Ciclo (ej. 2028/2029):'); if (!ciclo) return; const precio = Number(prompt('Precio oficial Lateral Superior (MXN):')); if (!precio) return; state.preciosOficiales.push({ ciclo, precio }); renderHistorial(); guardarEnNube(); };
+
+window.editarPrecioOficial = (i) => {
+  const p = state.preciosOficiales[i];
+  if (!p) return;
+  const zona = prompt('Zona de referencia (ej. Lateral Sup. Poniente, Cabecera Norte):', p.zona || 'Lateral Sup. Poniente');
+  if (zona === null) return;
+  const rawPrecio = prompt('Precio oficial (MXN):', String(p.precio ?? 0));
+  if (rawPrecio === null) return;
+  const precio = parseDecimalMX(rawPrecio);
+  if (!(precio > 0)) return alert('Precio inválido');
+  const estimado = confirm('¿Marcar este ciclo como ESTIMADO (aún no confirmado)? Aceptar = Estimado, Cancelar = Oficial.');
+  state.preciosOficiales[i] = { ...p, zona: zona.trim() || 'Lateral Sup. Poniente', precio, estimado };
+  renderHistorial();
+  guardarEnNube();
+};
+window.toggleEditarReglas = () => {
+  const vista = document.getElementById('reglasVista');
+  const editor = document.getElementById('reglasEditor');
+  const btnSave = document.getElementById('btnGuardarReglas');
+  if (!vista || !editor || !btnSave) return;
+  const editing = editor.classList.contains('hidden');
+  vista.classList.toggle('hidden', editing);
+  editor.classList.toggle('hidden', !editing);
+  btnSave.classList.toggle('hidden', !editing);
+  if (editing) editor.focus();
+};
+window.guardarReglasLogisticas = () => {
+  const editor = document.getElementById('reglasEditor');
+  if (!editor) return;
+  const lines = editor.value.split(/\r?\n/).map(s => s.replace(/^\s*[•\-]\s*/, '').trim()).filter(Boolean);
+  state.reglasLogisticas = lines;
+  window.toggleEditarReglas();
+  renderHistorial();
+  guardarEnNube(true);
+  showToast('Reglas logísticas guardadas.');
+};
+
+window.filtrarZonaPrecios = (zona) => {
+  window.__filtroZonaPrecio = zona || 'Todas';
+  renderHistorial();
+};
+window.agregarPrecioOficial = () => {
+  const ciclo = prompt('Ciclo (ej. 2028/2029):');
+  if (!ciclo) return;
+  const zona = prompt('Zona (ej. Lateral Superior, Cabecera Superior, Cabecera Inferior):', window.__filtroZonaPrecio && window.__filtroZonaPrecio !== 'Todas' ? window.__filtroZonaPrecio : 'Lateral Superior');
+  if (!zona) return;
+  const rawPrecio = prompt(`Precio oficial ${zona} (MXN):`);
+  const precio = parseDecimalMX(rawPrecio);
+  if (!(precio > 0)) return alert('Precio inválido');
+  const estimado = confirm('¿Marcar este ciclo como ESTIMADO? Aceptar = Estimado, Cancelar = Oficial.');
+  state.preciosOficiales.push({ ciclo: ciclo.trim(), zona: zona.trim(), precio, estimado });
+  renderHistorial();
+  guardarEnNube();
+};
 
 // Export / Import
 window.exportarJSON = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'Chivabono_PWA_Respaldo.json'; a.click(); };
