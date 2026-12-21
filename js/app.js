@@ -184,6 +184,8 @@ document.getElementById('btnLogout').addEventListener('click', async () => {
   if (confirm('¿Cerrar sesión?')) {
     if (unsubFirestore) unsubFirestore();
     clearTimeout(saveTimer); saveTimer = null;
+    cloudReady = false;
+    cloudParseError = false;
     state = getDefaultState();
     await signOut(auth);
   }
@@ -243,6 +245,7 @@ window.toggleTema = () => {
   const claro = localStorage.getItem('chivabono_tema_claro') === '1';
   localStorage.setItem('chivabono_tema_claro', claro ? '0' : '1');
   aplicarTemaGuardado();
+  actualizarSemaforoUI();
   if (!document.getElementById('tab-simulador').classList.contains('hidden')) renderCharts();
 };
 function aplicarLetraGuardada() {
@@ -297,7 +300,7 @@ function renderAsientos() {
     const badge = a.estatus === 'Actual' ? 'bg-emerald-100 text-emerald-800' : a.estatus === 'Futuro' ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700';
     return `<div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-white gap-3">
       <div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-lg text-slate-900">${escapeHtml(a.asiento)}</span><span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${badge}">${escapeHtml(a.estatus)}</span><span class="text-sm text-slate-500 font-semibold">${escapeHtml(a.tipo)}</span></div>
-      <div class="text-sm text-slate-500 mt-1">${escapeHtml(a.zona)} · <strong class="text-slate-200">${escapeHtml(a.titular)}</strong></div></div>
+      <div class="text-sm text-slate-500 mt-1">${escapeHtml(a.zona)} · <strong class="text-slate-700">${escapeHtml(a.titular)}</strong></div></div>
       <div class="text-right flex items-center gap-3 shrink-0"><span class="font-extrabold text-base text-slate-800">${fmt(a.costo)}</span><button onclick="if(confirm('¿Eliminar el asiento ${escapeHtml(a.asiento)}?')) eliminarAsiento(${a.id})" class="btn-del-safe" title="Eliminar asiento" aria-label="Eliminar asiento ${escapeHtml(a.asiento)}"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
     </div>`;
   }).join('');
@@ -353,6 +356,21 @@ function sincronizarDesdeAsientos() {
 }
 
 // Simulador & Gráficas
+function actualizarSemaforoUI() {
+  const c = calcAnual(state.anual, state.jornadas);
+  const v = getVentasStats(state.jornadas);
+  const sem = evaluarSemaforoMerma(v.merma, c.col1, c.col2);
+  const badge = document.getElementById('semaforoMermaBadge');
+  const txt = document.getElementById('semaforoTexto');
+  const det = document.getElementById('semaforoDetalle');
+  if (badge && txt && det) {
+    badge.classList.remove('semaforo-verde', 'semaforo-ambar', 'semaforo-rojo');
+    badge.classList.add('semaforo-' + sem.level);
+    txt.textContent = sem.label;
+    det.textContent = `Merma ${v.merma} / C2 ${sem.col2} / C1 ${sem.col1}`;
+  }
+}
+
 function renderCharts() {
   const c = calcAnual(state.anual, state.jornadas);
   const v = getVentasStats(state.jornadas);
@@ -510,10 +528,22 @@ window.confirmarImportarCalendario = () => {
   const impKey = construirCycleKey(impType, impHalf, pendingCalendarImport.matches?.[0]?.date || '');
   state.tournamentMeta = { id: impKey, cycleKey: impKey, cycleHalf: impHalf, name: t.name || 'Torneo Importado', seasonType: impType, venue: t.venue || 'Estadio Akron', mode: t.mode || 'asistencia_y_prueba', lockedMeta: null, overrideCant: null, overridePartidos: null, overrideAsistir: null };
   const cantBase = (t.seasonType === 'semestral') ? (state.semestral.cant || 2) : (state.anual.cant || 2);
+  const prevJornadas = Array.isArray(state.jornadas) ? state.jornadas : [];
   state.jornadas = pendingCalendarImport.matches.map((m, idx) => {
     const jLabel = m.jornada || `J${idx + 1}`;
-    const items = m.attendanceStatus === 'uso_propio' ? [{ motivo: 'Uso Propio', cant: cantBase, precio: 0 }] : [];
-    const jObj = normalizeJornada({ id: idx + 1, jornadaLabel: jLabel, rival: m.rival || `Rival ${jLabel}`, date: m.date || '', schedule: m.schedule || '', tier: ['A','B','C'].includes(m.rivalCategory) ? m.rivalCategory : 'B', items, market: m.market || {} }, idx);
+    const existing = prevJornadas.find(pj => (pj.jornadaLabel || `J${pj.id}`) === jLabel || Number(pj.id) === idx + 1);
+    const hasExistingItems = existing && Array.isArray(existing.items) && existing.items.length > 0;
+    const items = hasExistingItems
+      ? existing.items
+      : (m.attendanceStatus === 'uso_propio' ? [{ motivo: 'Uso Propio', cant: cantBase, precio: 0 }] : []);
+    const mergedMarket = {
+      suggestedMin: m.market?.suggestedMin ?? existing?.market?.suggestedMin ?? null,
+      suggestedMax: m.market?.suggestedMax ?? existing?.market?.suggestedMax ?? null,
+      myListedBasePrice: m.market?.myListedBasePrice ?? existing?.market?.myListedBasePrice ?? null,
+      observedMarketPrice: m.market?.observedMarketPrice ?? existing?.market?.observedMarketPrice ?? null,
+      notes: (m.market?.notes && m.market.notes.trim()) ? m.market.notes : (existing?.market?.notes || '')
+    };
+    const jObj = normalizeJornada({ id: idx + 1, jornadaLabel: jLabel, rival: m.rival || `Rival ${jLabel}`, date: m.date || '', schedule: m.schedule || '', tier: ['A','B','C'].includes(m.rivalCategory) ? m.rivalCategory : 'B', items, market: mergedMarket }, idx);
     registrarEnHistoricoMercado(jObj);
     return jObj;
   });
@@ -789,7 +819,7 @@ function renderVentas() {
   const rest = Math.max(0, metaActiva - v.acum);
   const cortesias = (state.jornadas || []).reduce((sum, j) => {
     for (const it of (j.items || [])) {
-      if (String(it.motivo || '').toLowerCase().includes('cortes')) {
+      if (['cortesía', 'cortesia'].includes(String(it.motivo || '').trim().toLowerCase())) {
         sum += Number(it.cant) || 0;
       }
     }
@@ -1049,7 +1079,19 @@ window.importarJSON = (ev) => {
   reader.onload = (e) => {
     try {
       const parsed = JSON.parse(e.target.result);
-      if (Array.isArray(parsed.matches) && !parsed.asientos && !parsed.jornadas) { pendingCalendarImport = parsed; showTab('ventas'); document.getElementById('importPreviewBox').classList.remove('hidden'); return; }
+      if (Array.isArray(parsed.matches) && !parsed.asientos && !parsed.jornadas) {
+        pendingCalendarImport = parsed;
+        showTab('ventas');
+        const box = document.getElementById('importPreviewBox');
+        if (box) {
+          box.classList.remove('hidden');
+          box.innerHTML = `<div class="font-bold text-amber-950">Vista previa: ${escapeHtml(parsed.tournament?.name || 'Calendario')} (${parsed.matches.length} partidos)</div>
+            <div class="flex gap-2 pt-1"><button onclick="confirmarImportarCalendario()" class="bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg min-h-0">Confirmar</button><button onclick="cancelarImportarCalendario()" class="bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg min-h-0">Cancelar</button></div>`;
+        }
+        return;
+      }
+      if (!confirm('¿Reemplazar todo el estado actual con este respaldo JSON?')) return;
+      setUndoSnapshot();
       state = deepMergeState(getDefaultState(), parsed);
       renderAll(); guardarEnNube();
     } catch { alert('Archivo inválido'); }
